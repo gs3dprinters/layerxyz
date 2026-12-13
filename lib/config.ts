@@ -22,6 +22,8 @@ export const STUDIO_INFO = {
   instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
   description:
     "Transforming ideas into physical products through creative design and advanced 3D printing. Custom sculptures, God idols, personalised gifts, CAD design, rapid prototyping, and industrial manufacturing in Tiruppur, Tamil Nadu, India.",
+  productionStatement:
+    "Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected projects.",
   city: "Tiruppur",
   state: "Tamil Nadu",
   country: "India",
@@ -29,45 +31,78 @@ export const STUDIO_INFO = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "studio@layerxyz.com",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://layerxyz.vercel.app",
   manufacturingPricing: {
-    startingLabel: "3D PRINTING STARTING AT ₹5/GRAM",
+    startingLabel: "3D Printing Starting at ₹5/gram",
     shortRate: "Starting at ₹5/gram",
     disclaimer:
-      "Final pricing depends on material selection, part geometry, infill density, print time, quantity, and post-processing or finishing requirements.",
+      "Final pricing depends on material, geometry, quantity, print time and finishing requirements.",
   },
   paymentTerms: {
     advancePercentage: 50,
     shippingPercentage: 50,
     summary: "50% advance before work begins · 50% during the shipping process",
     details:
-      "For customised projects and manufacturing runs, production begins after design confirmation and a 50% advance payment. The remaining 50% is payable during the shipping process before final delivery. Shipping charges are additional and calculated by parcel weight and destination.",
+      "For customised projects and manufacturing runs, production begins after design confirmation and a 50% advance payment. The remaining 50% is payable during the shipping process before final delivery. Shipping charges are additional and calculated based on parcel weight, dimensions, and destination.",
   },
   acceptedCadFormats: [".stl", ".step", ".stp", ".obj", ".3mf"],
   acceptedUploadFormats: [".stl", ".step", ".stp", ".obj", ".3mf", ".zip", ".pdf", ".png", ".jpg", ".jpeg", ".webp"],
   materialsSupported: [
     {
       name: "PLA",
-      category: "Standard Studio Biopolymer",
-      desc: "Clean dimensional accuracy and crisp surface aesthetics, well suited for visual prototypes, enclosures, and custom display items.",
+      category: "Standard Biopolymer",
+      desc: "Clean dimensional accuracy and crisp surface finish, well suited for visual prototypes, statues, enclosures, and display objects.",
     },
     {
       name: "PLA+",
       category: "Enhanced Toughness Polymer",
-      desc: "Higher impact strength and layer adhesion than standard PLA, suited for durable statues, functional jigs, and structural housings.",
+      desc: "Higher impact resistance and stronger layer adhesion than standard PLA, suited for durable sculptures, jigs, and structural housings.",
     },
     {
       name: "PETG",
-      category: "Durable Functional Co-Polyester",
-      desc: "Moisture resistant with strong mechanical toughness and higher thermal tolerance for industrial components and end-use brackets.",
+      category: "Durable Co-Polyester",
+      desc: "Good mechanical toughness, moisture tolerance, and moderate thermal resistance for functional mechanical components and enclosures.",
     },
     {
-      name: "Additional Materials on Request",
-      category: "Application-Specific Polymers",
-      desc: "Flexible TPU and engineering-grade filaments or resins can be sourced and quoted based on component specifications.",
+      name: "Project-Specific Filaments",
+      category: "Quoted Upon Request",
+      desc: "Other technical FDM materials can be reviewed and sourced based on project volume, geometry, and end-use requirements.",
     },
   ],
   standardStatuePricing: [
-    { height: "10 Inch", heightMm: "~250 mm", price: 8499, description: "Compact desk and shelf display scale" },
-    { height: "15 Inch", heightMm: "~380 mm", price: 13999, description: "Substantial mantelpiece and living room sculpture" },
-    { height: "18 Inch", heightMm: "~455 mm", price: 17999, description: "Statement commemorative heirloom statue" },
+    {
+      height: "10 Inch",
+      heightMm: "~250 mm",
+      price: 8499,
+      description: "Compact desk and shelf display scale",
+      includes: [
+        "3D digital portrait sculpting from your photos",
+        "Digital preview confirmation prior to printing",
+        "Studio 3D printing in durable PLA / PLA+",
+        "Support removal, sanding cleanup & pedestal base",
+      ],
+    },
+    {
+      height: "15 Inch",
+      heightMm: "~380 mm",
+      price: 13999,
+      description: "Substantial mantelpiece and living room sculpture",
+      includes: [
+        "3D digital portrait sculpting from your photos",
+        "Digital preview confirmation prior to printing",
+        "Multi-stage studio 3D printing & alignment",
+        "Support removal, surface prep & display plinth",
+      ],
+    },
+    {
+      height: "18 Inch",
+      heightMm: "~455 mm",
+      price: 17999,
+      description: "Statement commemorative heirloom statue",
+      includes: [
+        "High-detail 3D sculpting from reference photos",
+        "Digital preview confirmation prior to printing",
+        "Large-format sectional printing & precision assembly",
+        "Support cleanup, surface preparation & reinforced base",
+      ],
+    },
   ],
 };

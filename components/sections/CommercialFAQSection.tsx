@@ -22,31 +22,31 @@ const FAQS: FAQItem[] = [
   },
   {
     q: 'Do you provide painting and finishing?',
-    a: 'Yes. We offer several finish tiers: single-colour studio matte textures (warm sandstone, ebony graphite, chalk white), antique temple bronze patinas, and detailed hand-painting for commemorative figurines and deity statues.',
+    a: 'Yes. We offer single-colour studio matte finishes as well as custom painting and finishing, completed with specialist finishing partners for selected projects.',
   },
   {
     q: 'What materials do you support?',
-    a: 'Our primary production materials are Studio PLA / PLA Pro+ (for high-detail statues, gifts, and display objects) and PETG (for impact-resistant and temperature-tolerant functional parts). We also support flexible TPU and ultra-high-detail resin upon request.',
+    a: 'Our primary production materials are PLA, PLA+ (for custom statues, gifts, and display objects) and PETG (for durable functional components and enclosures). Additional FDM materials can be evaluated upon request.',
   },
   {
     q: 'Can you manufacture products in bulk?',
-    a: 'Yes. We operate a fleet of high-speed Bambu Lab 3D printers capable of handling small-to-medium batch manufacturing runs (from 10 to 500+ units) for corporate gifts, trophies, product casings, and custom merchandise.',
+    a: 'Yes. We handle single prototypes as well as flexible small and medium batch production runs for corporate gifts, trophies, product enclosures, and commercial parts.',
   },
   {
     q: 'Do you deliver across India?',
-    a: 'Yes. We ship to all pin codes across India via reliable express courier partners. Because statues and custom objects are delicate, we use custom-cut shock-absorbent foam and rigid multi-wall packaging to ensure safe, damage-free arrival.',
+    a: 'Yes. We ship across India via courier partners in cushioned packaging. Shipping charges are additional and calculated based on package weight and destination.',
   },
   {
     q: 'How does the quotation process work?',
-    a: 'For custom statues, we assess scale, complexity, and finishing requirements. For 3D printing services, we calculate material volume, print duration, and post-processing needs. We typically provide a transparent quotation within a few business hours.',
+    a: 'For custom statues, we assess scale, complexity, and finishing requirements. For 3D printing services, we calculate material weight, geometry complexity, print time, and finishing needs after reviewing your file.',
   },
   {
     q: 'What is the payment process?',
-    a: 'Our standard terms for custom fabrication and manufacturing are simple: a 50% advance payment is required before digital 3D modelling and printing begins, and the remaining 50% balance is payable during the shipping process before final delivery. Shipping charges are calculated based on parcel weight and destination.',
+    a: 'Our standard terms for custom fabrication and manufacturing are 50% advance before work begins and the remaining 50% balance during the shipping process. Shipping charges are additional.',
   },
   {
     q: 'How long does production take?',
-    a: 'Production duration depends on the scope. Ready or standard catalogue prints typically ship within 3–5 business days. Custom statues requiring 3D digital modelling, customer preview approval, and hand-finishing typically take 7–14 days. Urgent orders can be accommodated upon request.',
+    a: 'Turnaround times depend on geometry complexity, batch quantity, and finishing requirements, and an estimated delivery schedule is shared during project review.',
   },
 ];
 

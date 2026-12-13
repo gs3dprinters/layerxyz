@@ -66,6 +66,15 @@ body {
   outline-offset: 2px;
 }
 
+/* Mobile horizontal pill containers without visual scrollbar overflow */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Smooth image loading */
 img {
   content-visibility: auto;

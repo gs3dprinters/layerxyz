@@ -55,6 +55,11 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
   const [selectedMaterial, setSelectedMaterial] = useState<any>(product.materials?.[0] || null);
   const [quantity, setQuantity] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const markImageFailed = (src: string) => {
+    setFailedImages((prev) => ({ ...prev, [src]: true }));
+  };
 
   // Dynamic Price calculation based on real product size data
   const currentPrice = selectedSize ? selectedSize.price : product.price;
@@ -112,7 +117,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
         {/* ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-28 md:mb-36">
           {/* LEFT (7 cols ~58%): Large Interactive 3D Viewer or Editorial Image */}
-          <div className="lg:col-span-7 w-full sticky top-28">
+          <div className="lg:col-span-7 w-full lg:sticky lg:top-28">
             {activeMediaMode === '3d' && product.hasModel && product.modelUrl ? (
               <ProductViewer
                 modelUrl={product.modelUrl}
@@ -122,21 +127,29 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
                 posterImage={product.images?.[0]}
               />
             ) : (
-              <div className="w-full min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] rounded-3xl overflow-hidden bg-[#FAFAF8] border border-[#E8E5DE] relative flex items-center justify-center p-8 shadow-xs">
-                {product.images?.[typeof activeMediaMode === 'number' ? activeMediaMode : 0] ? (
-                  <img
-                    src={product.images[typeof activeMediaMode === 'number' ? activeMediaMode : 0]}
-                    alt={`${product.name} Studio Photograph`}
-                    className="max-h-[88%] max-w-[88%] object-contain drop-shadow-2xl transition-transform hover:scale-105 duration-700"
-                  />
-                ) : (
-                  <div
-                    className="w-48 h-48 rounded-3xl shadow-xl flex items-center justify-center text-xs font-mono text-[#6F6B63] tracking-widest uppercase border border-black/5"
-                    style={{ background: product.color || '#E8E5DE' }}
-                  >
-                    STUDIO OBJECT
-                  </div>
-                )}
+              <div className="w-full min-h-[380px] sm:min-h-[540px] lg:min-h-[620px] rounded-3xl overflow-hidden bg-[#FAFAF8] border border-[#E8E5DE] relative flex items-center justify-center p-6 sm:p-8 shadow-xs">
+                {(() => {
+                  const activeImg = product.images?.[typeof activeMediaMode === 'number' ? activeMediaMode : 0];
+                  if (activeImg && !failedImages[activeImg]) {
+                    return (
+                      <img
+                        src={activeImg}
+                        alt={`${product.name} Studio Photograph`}
+                        onError={() => markImageFailed(activeImg)}
+                        className="max-h-[88%] max-w-[88%] object-contain drop-shadow-2xl transition-transform hover:scale-105 duration-700"
+                      />
+                    );
+                  }
+                  return (
+                    <div
+                      className="w-56 h-56 rounded-3xl shadow-sm flex flex-col items-center justify-center text-center p-6 text-xs font-mono text-[#6F6B63] tracking-widest uppercase border border-black/5 bg-[#EFE8DC]"
+                    >
+                      <Sparkles className="w-5 h-5 text-[#A58B70] mb-2" />
+                      <span>LAYER XYZ EDITION</span>
+                      <span className="mt-1 text-[11px] font-sans normal-case text-[#242321]">{product.name}</span>
+                    </div>
+                  );
+                })()}
               </div>
             )}
 
@@ -400,7 +413,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
                   TIRUPPUR STUDIO
                 </span>
                 <span className="text-xs font-medium text-[#171716] leading-tight block">
-                  Bambu Lab precision fleet in Tamil Nadu.
+                  Designed &amp; 3D printed in Tiruppur.
                 </span>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#FAFAF8] border border-[#E8E5DE]/80">

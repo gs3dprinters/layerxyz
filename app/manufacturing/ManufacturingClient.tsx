@@ -328,7 +328,7 @@ export default function ManufacturingClient() {
               Services Built for B2B &amp; Product Teams
             </h2>
             <p className="text-sm sm:text-base text-[#6F6B63]">
-              Every component is produced in-house in Tiruppur with manual engineering review before printing.
+              {STUDIO_INFO.productionStatement} Every project receives manual engineering review prior to printing.
             </p>
           </div>
 

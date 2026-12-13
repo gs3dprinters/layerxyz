@@ -152,8 +152,8 @@ export default function WhatWeDoSection() {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 size={18} className="text-[#A58B70] mt-0.5 flex-shrink-0" />
                   <div>
-                    <span className="text-sm font-semibold text-[#242321] block">Bulk & Batch Production</span>
-                    <span className="text-xs text-[#6F6B63]">Multi-machine capacity for small batches (10 to 500+ units) at commercial rates.</span>
+                    <span className="text-sm font-semibold text-[#242321] block">Bulk &amp; Batch Production</span>
+                    <span className="text-xs text-[#6F6B63]">Flexible batch manufacturing capacity tailored to your commercial schedule and geometry.</span>
                   </div>
                 </div>
               </div>

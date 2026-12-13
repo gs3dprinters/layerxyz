@@ -64,7 +64,7 @@ export default function AboutPage() {
               </div>
             </div>
             <p>
-              Every piece manufactured in our Tiruppur facility is inspected, hand-finished, and packed with multi-layer shockproof cushioning to guarantee pristine arrival anywhere in India.
+              Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected projects. Every piece is inspected and packed in cushioned multi-layer cartons for delivery across India.
             </p>
           </div>
         </section>
@@ -77,9 +77,9 @@ export default function AboutPage() {
                 <Cpu size={20} />
               </div>
               <span className="text-xs font-mono text-[#8C8275] block mb-2">01 / TECHNOLOGY</span>
-              <h3 className="text-xl font-sans font-semibold text-[#242321] mb-3">Bambu Lab Fleet</h3>
+              <h3 className="text-xl font-sans font-semibold text-[#242321] mb-3">Precision FDM Printing</h3>
               <p className="text-sm text-[#6F6B63] leading-relaxed">
-                State-of-the-art additive hardware providing micro-layer tolerances, clean surface definition, and reliable batch repeatability.
+                Dedicated 3D printing equipment providing reliable dimensional consistency, clean surface definition, and repeatable batch output.
               </p>
             </div>
 
@@ -87,10 +87,10 @@ export default function AboutPage() {
               <div className="w-10 h-10 rounded-xl bg-[#E8DCCB] flex items-center justify-center text-[#242321] mb-6">
                 <Sparkles size={20} />
               </div>
-              <span className="text-xs font-mono text-[#8C8275] block mb-2">02 / SCULPTING</span>
-              <h3 className="text-xl font-sans font-semibold text-[#242321] mb-3">Digital to Physical</h3>
+              <span className="text-xs font-mono text-[#8C8275] block mb-2">02 / CRAFT &amp; PARTNERS</span>
+              <h3 className="text-xl font-sans font-semibold text-[#242321] mb-3">Studio &amp; Partner Finishing</h3>
               <p className="text-sm text-[#6F6B63] leading-relaxed">
-                We transform customer photos into expressive 3D models with confirmed preview renders before initiating production.
+                Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected painting and surface treatments.
               </p>
             </div>
 

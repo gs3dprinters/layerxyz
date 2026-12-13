@@ -25,12 +25,12 @@ const REASONS = [
   },
   {
     title: 'Customised Product Development',
-    desc: 'Dedicated prototyping, enclosure design, and bespoke sculptural development reviewed with you before printing.',
+    desc: 'Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected projects.',
     icon: Palette,
   },
   {
     title: 'Direct Customer Support',
-    desc: 'Direct communication with our Tiruppur fabrication team via WhatsApp and email throughout design and dispatch.',
+    desc: 'Direct communication with our Tiruppur team via WhatsApp and email throughout design, printing, and dispatch.',
     icon: MessageCircle,
   },
 ];
@@ -47,7 +47,7 @@ export default function WhyLayerxyzSection() {
             Why Choose Layer XYZ?
           </h2>
           <p className="text-sm sm:text-base text-[#6F6B63] leading-relaxed">
-            Combining bespoke design sensibilities with practical in-house 3D manufacturing for individuals and businesses across India.
+            Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected projects — combining bespoke craftsmanship with reliable manufacturing for customers across India.
           </p>
         </div>
 

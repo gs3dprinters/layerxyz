@@ -78,11 +78,14 @@ export function getManufacturingWhatsAppUrl(data: {
 export function getCustomStatueWhatsAppUrl(data: {
   referenceId?: string;
   name?: string;
+  phone?: string;
+  email?: string;
   statueType?: string;
   height?: string;
   finish?: string;
   location?: string;
   budget?: string;
+  photoNames?: string[];
   notes?: string;
 }): string {
   const phone = BUSINESS_WHATSAPP_NUMBER;
@@ -90,14 +93,19 @@ export function getCustomStatueWhatsAppUrl(data: {
     data.referenceId ? ` (Ref: ${data.referenceId})` : ""
   }:\n\n`;
   if (data.name) text += `• Name: ${data.name}\n`;
+  if (data.phone) text += `• Contact Number: ${data.phone}\n`;
+  if (data.email) text += `• Email: ${data.email}\n`;
   if (data.statueType) text += `• Statue Style: ${data.statueType}\n`;
   if (data.height) text += `• Desired Size: ${data.height}\n`;
   if (data.finish) text += `• Finish Preference: ${data.finish}\n`;
   if (data.location) text += `• Delivery Location: ${data.location}\n`;
   if (data.budget) text += `• Approximate Budget: ${data.budget}\n`;
+  if (data.photoNames && data.photoNames.length > 0) {
+    text += `• Reference Photos Selected (${data.photoNames.length}): ${data.photoNames.join(", ")}\n`;
+  }
   if (data.notes) text += `• Customisation Details: ${data.notes}\n`;
   text +=
-    "\nI have reference photographs ready to share. Please let me know the process, quotation, and timeline.";
+    "\nI have reference photographs ready to attach here. Please confirm pricing, shipping charges, and estimated timeline.";
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 

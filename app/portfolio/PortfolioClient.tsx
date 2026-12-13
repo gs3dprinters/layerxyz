@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, Factory } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/utils';
 
 type PortfolioCategory =
@@ -21,117 +21,126 @@ interface PortfolioEntry {
   description: string;
   image: string;
   href: string;
+  isIndustrial?: boolean;
 }
+
+const INDUSTRIAL_HIGHLIGHTS: PortfolioEntry[] = [
+  {
+    title: 'Slotted Diffuser & Vent Component',
+    category: 'Industrial Components',
+    material: 'Matte Black FDM Polymer',
+    description:
+      'Tight-tolerance circular slotted louver/vent component photographed straight after fabrication for functional airflow use.',
+    image: '/images/studio/industrial-vent-component.webp',
+    href: '/manufacturing#enquiry-form',
+    isIndustrial: true,
+  },
+  {
+    title: 'CAD-Designed Knurled Custom Cap',
+    category: 'Custom Manufacturing',
+    material: 'Textured Multi-Colour PLA+',
+    description:
+      'Custom ergonomic grip-knurled enclosure cap featuring crisp flush inlaid lettering generated during the 3D print.',
+    image: '/images/studio/prolet-custom-cap.webp',
+    href: '/manufacturing#enquiry-form',
+    isIndustrial: true,
+  },
+  {
+    title: 'Large Sectional Prototype Assembly',
+    category: 'Custom Manufacturing',
+    material: 'Modular Segmented PLA+',
+    description:
+      'Oversized multi-section print illustrating clean alignment seams for parts exceeding standard single-plate dimensions.',
+    image: '/images/studio/sectional-bust-production.webp',
+    href: '/manufacturing#enquiry-form',
+    isIndustrial: true,
+  },
+  {
+    title: 'Sliding Utility Organizer (Batch Sample)',
+    category: 'Industrial Components',
+    material: 'Black Functional Polymer',
+    description:
+      'Two-piece interlocking sliding housing engineered for clean tolerances and repeatable small-batch production.',
+    image: '/images/products/toothbrush-slider-holder/primary.webp',
+    href: '/product/toothbrush-slider-holder',
+    isIndustrial: true,
+  },
+];
 
 const ENTRIES: PortfolioEntry[] = [
   {
-    title: 'Kala Custom Children Portrait Statue',
+    title: 'Family & Children Portrait Statue',
     category: 'Custom Statues',
-    material: 'Multi-colour & Hand-Finished PLA+',
+    material: 'Multi-Colour PLA+ & Partner Painting',
     description:
-      'Full-colour physical portrait sculpture crafted from a customer photograph on an ornamental pediment plinth.',
+      'Full-colour physical portrait sculpture crafted from customer reference photographs on an ornamental pedestal plinth.',
     image: '/images/products/kala-portrait-statue/primary.webp',
     href: '/product/kala-portrait-statue',
   },
   {
-    title: 'Heritage Bust Portrait Commission (Seenisamy)',
+    title: 'Inscribed Desk Portrait Bust',
     category: 'Custom Statues',
-    material: 'Studio Matte PLA+ on Inscribed Base',
+    material: 'Single-Colour Studio Matte PLA+',
     description:
-      'Expressive facial likeness digitally sculpted from photos with raised typography engraved directly into the pedestal.',
+      'Expressive facial likeness digitally sculpted from photos with raised typography integrated directly into the base.',
     image: '/images/products/custom-portrait-sculpture/gallery-02.webp',
     href: '/product/custom-portrait-sculpture',
   },
   {
-    title: 'Painted Elder Family Tribute Bust',
+    title: 'Hand-Painted Elder Tribute Bust',
     category: 'Custom Statues',
-    material: 'Hand-Painted Studio Finish',
+    material: 'Custom Painted Studio Finish',
     description:
-      'Polychrome custom family portrait bust preserving natural facial detail and traditional saree draping.',
+      'Polychrome custom family tribute bust preserving natural facial detail and traditional saree draping.',
     image: '/images/products/custom-portrait-sculpture/primary.webp',
     href: '/product/custom-portrait-sculpture',
   },
   {
     title: 'Sacred Temple Nandi Sculpture',
     category: 'Religious Idols',
-    material: 'Chalk Matte & Bronze-Ready PLA+',
+    material: 'Studio Matte PLA+',
     description:
-      'South Indian temple iconography featuring intricate neck bell garlands, saddle drape, and balanced rectangular plinth.',
+      'Classical South Indian temple iconography featuring intricate neck bell garlands, saddle drape, and plinth.',
     image: '/images/products/heritage-nandi-sculpture/primary.webp',
     href: '/product/heritage-nandi-sculpture',
   },
   {
     title: 'Cosmic Nataraja Statement Sculpture',
     category: 'Religious Idols',
-    material: 'Studio PLA Pro+',
+    material: 'Studio PLA+',
     description:
       'Detailed Chola-inspired cosmic dance sculpture with full flame circle geometry and lotus pedestal.',
     image: '/images/products/nataraja-statement-sculpture.jpg',
     href: '/product/nataraja-statement-sculpture',
   },
   {
-    title: 'Slotted Diffuser & Vent Component',
-    category: 'Industrial Components',
-    material: 'Functional Black Polymer',
-    description:
-      'Tight-tolerance circular slotted louver/vent part fabricated for functional hardware integration.',
-    image: '/images/studio/industrial-vent-component.webp',
-    href: '/manufacturing',
-  },
-  {
-    title: 'Prolet Knurled Custom Branded Cap',
-    category: 'Custom Manufacturing',
-    material: 'Textured Multi-Color PLA+',
-    description:
-      'Custom grip-knurled enclosure cap featuring crisp flush multi-material inlaid brand lettering.',
-    image: '/images/studio/prolet-custom-cap.webp',
-    href: '/manufacturing',
-  },
-  {
-    title: 'Large-Scale Sectional Bust & Full Statue',
-    category: 'Custom Manufacturing',
-    material: 'Segmented Studio Assembly',
-    description:
-      'Oversized multi-section portrait bust engineered with clean alignment seams beside a full-figure standing leader sculpture.',
-    image: '/images/studio/sectional-bust-production.webp',
-    href: '/manufacturing',
-  },
-  {
     title: 'Silk Gold Standing Portrait Figurine',
     category: 'Personalised Gifts',
     material: 'Silk Gold Studio PLA',
     description:
-      'Trophy-grade metallic sheen portrait figurine standing on an integrated bevelled display base.',
+      'Metallic sheen portrait figurine standing on an integrated bevelled display base.',
     image: '/images/studio/gold-suit-figurine.webp',
     href: '/custom-statues',
   },
   {
-    title: 'Multi-Color Custom Avatar Miniature',
+    title: 'Multi-Colour Custom Avatar Miniature',
     category: 'Personalised Gifts',
-    material: 'Multi-Color Direct Print',
+    material: 'Multi-Colour Direct Print',
     description:
-      'Stylised custom personal character miniature produced cleanly in multi-colour filament.',
+      'Custom personal character miniature produced cleanly in multi-colour filament.',
     image: '/images/studio/multicolor-avatar-figurine.webp',
     href: '/custom-statues',
   },
-  {
-    title: 'Toothbrush Slider Holder (Matte Black)',
-    category: 'Custom Manufacturing',
-    material: '3D Printed Utility Organizer',
-    description:
-      'Slim space-saving sliding bathroom organizer engineered for clean everyday countertop storage.',
-    image: '/images/products/toothbrush-slider-holder/primary.webp',
-    href: '/product/toothbrush-slider-holder',
-  },
+  ...INDUSTRIAL_HIGHLIGHTS,
 ];
 
 const FILTERS: PortfolioCategory[] = [
   'All',
+  'Industrial Components',
+  'Custom Manufacturing',
   'Custom Statues',
   'Religious Idols',
-  'Industrial Components',
   'Personalised Gifts',
-  'Custom Manufacturing',
 ];
 
 export default function PortfolioClient() {
@@ -147,17 +156,75 @@ export default function PortfolioClient() {
       <div className="max-w-7xl mx-auto">
         <header className="mb-12 sm:mb-16 max-w-3xl">
           <span className="text-[11px] font-mono tracking-[0.25em] uppercase text-[#6F6B63] block mb-3 font-medium">
-            VERIFIED FABRICATION ARCHIVE
+            ACTUAL PRODUCTION PHOTOGRAPHS
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-semibold tracking-tight text-[#242321] mb-4">
-            Studio Portfolio.
+            Studio &amp; Industrial Portfolio.
           </h1>
           <p className="text-base sm:text-lg text-[#5A564E] leading-relaxed">
-            Genuine completed prints from our studio — spanning custom human statues, deity idols, industrial prototypes, and branded custom manufacturing parts.
+            Genuine completed prints from LAYER XYZ — spanning bespoke custom statues, religious idols, functional mechanical components, and batch manufacturing prototypes.
           </p>
         </header>
 
-        {/* Category Filter Tabs */}
+        {/* Dedicated Industrial Portfolio Section */}
+        <section className="mb-18 bg-[#242321] text-[#F5F0E8] rounded-3xl p-7 sm:p-10 border border-[#3B3833]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#3B3833]">
+            <div>
+              <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#A58B70] flex items-center gap-1.5 mb-2">
+                <Factory size={13} />
+                DEDICATED INDUSTRIAL SHOWCASE
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-sans font-semibold text-white">
+                Mechanical Parts, CAD Components &amp; Prototypes
+              </h2>
+            </div>
+            <Link
+              href="/manufacturing#enquiry-form"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F5F0E8] text-[#242321] text-xs font-mono uppercase tracking-wider font-semibold hover:bg-[#E8DCCB] transition-colors self-start md:self-auto"
+            >
+              <span>Request Manufacturing Quote</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {INDUSTRIAL_HIGHLIGHTS.map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="group bg-[#2F2D2A] rounded-2xl overflow-hidden border border-[#3E3B36] hover:border-[#A58B70] transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-[4/3] w-full bg-[#1A1918] overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#242321]/90 text-[#E8DCCB] text-[9px] font-mono uppercase tracking-wider border border-[#A58B70]/30">
+                      {item.category}
+                    </span>
+                  </div>
+                  <div className="p-4">
+                    <span className="text-[10px] font-mono text-[#A58B70] block mb-1">
+                      {item.material}
+                    </span>
+                    <h3 className="text-sm font-sans font-semibold text-white mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#C8B89F] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Full Archive Filter Tabs */}
         <div className="flex overflow-x-auto gap-2 pb-6 mb-10 border-b border-[#E8DCCB] hide-scrollbar">
           {FILTERS.map((cat) => {
             const isActive = activeFilter === cat;
@@ -178,7 +245,7 @@ export default function PortfolioClient() {
           })}
         </div>
 
-        {/* Portfolio Grid */}
+        {/* Complete Portfolio Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           {filtered.map((item) => (
             <Link
@@ -203,9 +270,9 @@ export default function PortfolioClient() {
                   <span className="text-[11px] font-mono text-[#8C8275] block mb-1">
                     {item.material}
                   </span>
-                  <h2 className="text-xl font-sans font-semibold text-[#242321] mb-2 group-hover:text-[#49392E] transition-colors">
+                  <h3 className="text-xl font-sans font-semibold text-[#242321] mb-2 group-hover:text-[#49392E] transition-colors">
                     {item.title}
-                  </h2>
+                  </h3>
                   <p className="text-xs sm:text-sm text-[#6F6B63] leading-relaxed">
                     {item.description}
                   </p>
@@ -220,19 +287,19 @@ export default function PortfolioClient() {
         </div>
 
         {/* Bottom CTA */}
-        <section className="bg-[#242321] text-[#F5F0E8] rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <section className="bg-[#FAF7F2] rounded-3xl p-8 sm:p-12 border border-[#E8DCCB] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <h3 className="text-2xl sm:text-3xl font-sans font-semibold mb-2">
-              Want to fabricate a custom statue or industrial part?
+            <h3 className="text-2xl sm:text-3xl font-sans font-semibold text-[#242321] mb-2">
+              Need a custom component or statue fabricated?
             </h3>
-            <p className="text-sm text-[#D4C5B0]">
-              Send us reference photos or CAD files for direct assessment from our Tiruppur team.
+            <p className="text-sm text-[#6F6B63]">
+              Send reference photographs or CAD files for studio evaluation from our Tiruppur team.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
               href="/manufacturing#enquiry-form"
-              className="px-6 py-3.5 rounded-full bg-[#F5F0E8] text-[#242321] text-xs font-mono uppercase tracking-wider hover:bg-[#E8DCCB] transition-colors text-center"
+              className="px-6 py-3.5 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors text-center"
             >
               Manufacturing Quote
             </Link>
