@@ -3,13 +3,12 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ShoppingBag, Menu, ChevronDown, ArrowRight, MessageCircle } from 'lucide-react';
+import { Search, ShoppingBag, Menu, ChevronDown, ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
 import { useCart } from '@/lib/cart-context';
 import { MobileMenu } from './MobileMenu';
 import { SearchOverlay } from './SearchOverlay';
 import { CATEGORIES } from '@/data/categories';
-import { getWhatsAppUrl } from '@/lib/utils';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -21,9 +20,7 @@ export function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -38,7 +35,7 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const handleMouseEnterCategories = () => {
+  const handleMouseEnterShop = () => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
@@ -46,7 +43,7 @@ export function Navbar() {
     setIsCategoriesMenuOpen(true);
   };
 
-  const handleMouseLeaveCategories = () => {
+  const handleMouseLeaveShop = () => {
     closeTimeoutRef.current = setTimeout(() => {
       setIsCategoriesMenuOpen(false);
     }, 150);
@@ -62,94 +59,94 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo & Studio Identifier */}
+          {/* Logo */}
           <div className="flex items-center gap-3 flex-shrink-0">
             <Logo />
-            <span className="hidden xl:inline-block text-[10px] font-mono tracking-widest uppercase text-[#6F6B63] pl-2 border-l border-[#D4D0C8]">
-              Tiruppur Studio
-            </span>
           </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-6 xl:space-x-7">
+          {/* Clean Responsive Desktop Nav: Home, Shop, Manufacturing, Portfolio, About Us, Contact */}
+          <nav className="hidden lg:flex items-center space-x-7" aria-label="Primary Navigation">
             <Link
               href="/"
               className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
-              HOME
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300"></span>
+              Home
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
             </Link>
 
-            {/* SHOP with Categories Mega Menu */}
+            {/* Shop + Accessible Categories Mega Menu */}
             <div
               className="relative"
-              onMouseEnter={handleMouseEnterCategories}
-              onMouseLeave={handleMouseLeaveCategories}
+              onMouseEnter={handleMouseEnterShop}
+              onMouseLeave={handleMouseLeaveShop}
             >
-              <Link
-                href="/shop"
-                onClick={() => setIsCategoriesMenuOpen(false)}
-                className={`inline-flex items-center gap-1 text-xs xl:text-sm font-medium tracking-wider transition-colors relative group py-2 ${
-                  isCategoriesMenuOpen ? 'text-[#242321]' : 'text-[#242321] hover:text-[#49392E]'
-                }`}
-              >
-                SHOP
-                <ChevronDown
-                  size={13}
-                  className={`transition-transform duration-200 ${isCategoriesMenuOpen ? 'rotate-180' : ''}`}
-                />
-                <span
-                  className={`absolute bottom-0 left-0 h-0.5 bg-[#242321] transition-all duration-300 ${
-                    isCategoriesMenuOpen ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
-                ></span>
-              </Link>
+              <div className="flex items-center gap-1">
+                <Link
+                  href="/shop"
+                  onClick={() => setIsCategoriesMenuOpen(false)}
+                  className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+                >
+                  Shop
+                  <span
+                    className={`absolute bottom-0 left-0 h-0.5 bg-[#242321] transition-all duration-300 ${
+                      isCategoriesMenuOpen ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`}
+                  />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setIsCategoriesMenuOpen((prev) => !prev)}
+                  aria-expanded={isCategoriesMenuOpen}
+                  aria-label="Toggle product categories menu"
+                  className="p-1 text-[#242321] hover:text-[#49392E]"
+                >
+                  <ChevronDown
+                    size={13}
+                    className={`transition-transform duration-200 ${
+                      isCategoriesMenuOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
 
             <Link
-              href="/custom-statues"
+              href="/manufacturing"
               className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
-              CUSTOM STATUES
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300"></span>
+              Manufacturing
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
             </Link>
 
             <Link
-              href="/3d-printing"
+              href="/portfolio"
               className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
-              3D PRINTING SERVICES
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300"></span>
-            </Link>
-
-            <Link
-              href="/work"
-              className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
-            >
-              OUR WORK
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300"></span>
+              Portfolio
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
             </Link>
 
             <Link
               href="/about"
               className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
-              ABOUT US
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300"></span>
+              About Us
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
             </Link>
 
             <Link
               href="/contact"
               className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
-              CONTACT
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300"></span>
+              Contact
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
             </Link>
           </nav>
 
-          {/* Desktop Right Actions: Search, Cart, Get a Quote Button */}
-          <div className="hidden md:flex items-center space-x-5">
+          {/* Desktop Actions */}
+          <div className="hidden lg:flex items-center space-x-5">
             <button
+              type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search objects"
               className="text-[#242321] hover:opacity-70 transition-opacity p-1.5"
@@ -157,6 +154,7 @@ export function Navbar() {
               <Search size={19} />
             </button>
             <button
+              type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="Open Cart"
               className="text-[#242321] hover:opacity-70 transition-opacity relative p-1.5"
@@ -169,10 +167,9 @@ export function Navbar() {
               )}
             </button>
 
-            {/* Prominent GET A QUOTE CTA */}
             <Link
-              href="/3d-printing"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors shadow-xs"
+              href="/manufacturing#enquiry-form"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors shadow-xs font-semibold"
             >
               <span>GET A QUOTE</span>
               <ArrowRight size={13} />
@@ -180,14 +177,15 @@ export function Navbar() {
           </div>
 
           {/* Mobile Right Actions */}
-          <div className="flex md:hidden items-center space-x-3">
+          <div className="flex lg:hidden items-center space-x-3">
             <Link
-              href="/3d-printing"
-              className="px-3 py-1.5 rounded-full bg-[#242321] text-[#F5F0E8] text-[11px] font-mono uppercase tracking-wider"
+              href="/manufacturing#enquiry-form"
+              className="px-3.5 py-1.5 rounded-full bg-[#242321] text-[#F5F0E8] text-[11px] font-mono uppercase tracking-wider font-semibold"
             >
-              Quote
+              GET A QUOTE
             </Link>
             <button
+              type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search"
               className="text-[#242321] p-1.5"
@@ -195,6 +193,7 @@ export function Navbar() {
               <Search size={20} />
             </button>
             <button
+              type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="Open Cart"
               className="text-[#242321] p-1.5 relative"
@@ -207,6 +206,7 @@ export function Navbar() {
               )}
             </button>
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open Menu"
               className="text-[#242321] p-1.5"
@@ -224,14 +224,14 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] as const }}
-              className="absolute top-full left-0 right-0 bg-[#F5F0E8]/98 backdrop-blur-2xl border-b border-[#E8DCCB] shadow-xl pt-7 pb-8 px-6 lg:px-8 z-40"
-              onMouseEnter={handleMouseEnterCategories}
-              onMouseLeave={handleMouseLeaveCategories}
+              className="hidden lg:block absolute top-full left-0 right-0 bg-[#F5F0E8]/98 backdrop-blur-2xl border-b border-[#E8DCCB] shadow-xl pt-7 pb-8 px-6 lg:px-8 z-40"
+              onMouseEnter={handleMouseEnterShop}
+              onMouseLeave={handleMouseLeaveShop}
             >
               <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-6 border-b border-[#E8DCCB]">
+                <div className="grid grid-cols-4 gap-6 pb-6 border-b border-[#E8DCCB]">
                   {CATEGORIES.map((category) => (
-                    <div key={category.slug} className="space-y-2.5">
+                    <div key={category.slug} className="space-y-2">
                       <Link
                         href={`/categories/${category.slug}`}
                         onClick={() => setIsCategoriesMenuOpen(false)}
@@ -256,31 +256,30 @@ export function Navbar() {
                   ))}
                 </div>
 
-                {/* Bottom Bar inside Mega Menu */}
-                <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                <div className="pt-4 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-6">
                     <Link
                       href="/shop"
                       onClick={() => setIsCategoriesMenuOpen(false)}
-                      className="font-mono uppercase tracking-wider text-[#242321] font-semibold hover:text-[#A58B70] transition-colors flex items-center gap-1.5"
+                      className="font-mono uppercase tracking-wider text-[#242321] font-semibold hover:text-[#A58B70] flex items-center gap-1.5"
                     >
-                      BROWSE FULL SHOP CATALOG
+                      <span>BROWSE FULL SHOP CATALOGUE</span>
                       <ArrowRight size={13} />
                     </Link>
                     <Link
                       href="/categories"
                       onClick={() => setIsCategoriesMenuOpen(false)}
-                      className="font-mono uppercase tracking-wider text-[#6F6B63] hover:text-[#242321] transition-colors"
+                      className="font-mono uppercase tracking-wider text-[#6F6B63] hover:text-[#242321]"
                     >
-                      VIEW ALL 8 CATEGORIES
+                      VIEW ALL CATEGORIES
                     </Link>
                   </div>
                   <Link
                     href="/custom-statues"
                     onClick={() => setIsCategoriesMenuOpen(false)}
-                    className="text-[#6F6B63] hover:text-[#242321] transition-colors"
+                    className="text-[#49392E] hover:text-[#242321] font-medium"
                   >
-                    Want a personalised statue from photo? Start custom order →
+                    Turn family photographs into bespoke statues →
                   </Link>
                 </div>
               </div>

@@ -11,8 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/shop',
-    '/categories',
+    '/manufacturing',
+    '/portfolio',
     '/custom-statues',
+    '/categories',
     '/3d-printing',
     '/custom',
     '/collections',
@@ -28,7 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : route === '/custom-statues' || route === '/3d-printing' ? 0.95 : 0.8,
+    priority:
+      route === ''
+        ? 1
+        : route === '/manufacturing' || route === '/custom-statues' || route === '/shop'
+        ? 0.95
+        : 0.8,
   }));
 
   const productRoutes = PRODUCTS.map((product) => ({

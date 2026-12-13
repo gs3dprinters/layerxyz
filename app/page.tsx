@@ -1,35 +1,39 @@
 import type { Metadata } from 'next';
 import HeroSection from '@/components/sections/HeroSection';
-import WhatWeDoSection from '@/components/sections/WhatWeDoSection';
-import FeaturedCollectionsSection from '@/components/sections/FeaturedCollectionsSection';
-import MadeAtLayerxyzSection from '@/components/sections/MadeAtLayerxyzSection';
+import BusinessDivisionsSection from '@/components/sections/BusinessDivisionsSection';
+import IndustrialManufacturingSection from '@/components/sections/IndustrialManufacturingSection';
+import ShopByCategorySection from '@/components/sections/ShopByCategorySection';
+import FeaturedProductsSection from '@/components/sections/FeaturedProductsSection';
+import ManufacturingFacilitySection from '@/components/sections/ManufacturingFacilitySection';
 import OurProcessSection from '@/components/sections/OurProcessSection';
+import PortfolioSection from '@/components/sections/PortfolioSection';
 import WhyLayerxyzSection from '@/components/sections/WhyLayerxyzSection';
 import ReviewsSection from '@/components/sections/ReviewsSection';
-import CommercialFAQSection from '@/components/sections/CommercialFAQSection';
 import FinalCTASection from '@/components/sections/FinalCTASection';
 
 export const metadata: Metadata = {
-  title: 'Layer XYZ — Custom 3D Printed Statues & 3D Printing Services | Tiruppur, India',
+  title: 'LAYER XYZ — Ideas. Designed. Manufactured. | Custom Products & 3D Printing India',
   description:
-    'Layer XYZ creates bespoke 3D printed statues, personalised portrait sculptures, deity idols, and precision 3D printing manufacturing services in Tiruppur, Tamil Nadu. Fast Pan-India delivery.',
+    'From custom sculptures, God idols, and personalised gifts to CAD design, rapid prototyping, and industrial bulk 3D printing starting at ₹5/gram in Tiruppur, India.',
   keywords: [
-    'Custom 3D printed statues India',
+    'LAYER XYZ',
+    'Industrial 3D printing India',
     '3D printing services Tiruppur',
-    'Custom 3D printing India',
-    '3D printed Hindu idols',
+    'Custom 3D printed statues India',
+    'Bulk 3D printing manufacturing',
+    'CAD design and 3D modelling',
+    '3D printed God idols',
     'Personalised 3D printed gifts',
-    'Bulk 3D printing services India',
-    'Custom 3D printed figurines',
-    'Layer XYZ',
-    '3D statue maker India',
   ],
+  alternates: {
+    canonical: 'https://layerxyz.vercel.app',
+  },
   openGraph: {
-    title: 'Layer XYZ — Your Imagination. Made Real.',
+    title: 'LAYER XYZ — Ideas. Designed. Manufactured.',
     description:
-      'Custom 3D printed statues, personalised gifts and precision-made products. Designed, crafted and brought to life by Layer XYZ in Tiruppur, India.',
+      'From custom sculptures to precision-engineered components, we transform ideas into physical products through advanced 3D printing and manufacturing.',
     url: 'https://layerxyz.vercel.app',
-    siteName: 'Layer XYZ',
+    siteName: 'LAYER XYZ',
     locale: 'en_IN',
     type: 'website',
   },
@@ -38,31 +42,37 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#F5F0E8] flex flex-col w-full overflow-hidden">
-      {/* 1. Hero: YOUR IMAGINATION. MADE REAL. */}
+      {/* 1. Hero: Ideas. Designed. Manufactured. */}
       <HeroSection />
 
-      {/* 2. What We Do: Dual Service Categories Split */}
-      <WhatWeDoSection />
+      {/* 2. Two Business Divisions: SHOP LAYER XYZ & LAYER XYZ MANUFACTURING */}
+      <BusinessDivisionsSection />
 
-      {/* 3. Featured Collections: 7 Curated Product Disciplines */}
-      <FeaturedCollectionsSection />
+      {/* 3. Industrial Manufacturing: Manufacturing Without Limits. */}
+      <IndustrialManufacturingSection />
 
-      {/* 4. Made at Layer XYZ: Editorial Craft Gallery with Actual Prints */}
-      <MadeAtLayerxyzSection />
+      {/* 4. Shop by Category */}
+      <ShopByCategorySection />
 
-      {/* 5. Our Process: Four-Step Visual Methodology */}
+      {/* 5. Featured Products */}
+      <FeaturedProductsSection />
+
+      {/* 6. Our Manufacturing Facility */}
+      <ManufacturingFacilitySection />
+
+      {/* 7. How It Works (4-Step Process) */}
       <OurProcessSection />
 
-      {/* 6. Why Layer XYZ: Bambu Lab Fleet, In-House Craft & Pan-India Safe Delivery */}
+      {/* 8. Portfolio */}
+      <PortfolioSection />
+
+      {/* 9. Why Choose Layer XYZ? */}
       <WhyLayerxyzSection />
 
-      {/* 7. Customer Reviews & Studio Trust */}
+      {/* 10. Testimonials (Verified Customer Reviews — Empty Ready) */}
       <ReviewsSection />
 
-      {/* 8. Commercial FAQ: 9 Specific Commercial Questions Answered */}
-      <CommercialFAQSection />
-
-      {/* 9. Final CTA: HAVE AN IDEA? LET'S MAKE IT REAL. */}
+      {/* 11. Final CTA: Have an Idea? Let's Make It Real. */}
       <FinalCTASection />
     </div>
   );

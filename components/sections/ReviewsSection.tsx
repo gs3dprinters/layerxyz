@@ -1,100 +1,56 @@
 'use client';
 
-import { Star, MessageSquareQuote, ShieldCheck, HeartHandshake, CheckCircle2 } from 'lucide-react';
-
-const REVIEWS = [
-  {
-    quote: "The facial likeness on the custom bust created from our photograph exceeded our expectations. They shared 3D preview renders before printing, and the sandstone finish feels solid and premium.",
-    author: "R. Narayanan",
-    location: "Chennai, Tamil Nadu",
-    project: "Custom Portrait Bust (10 Inch)",
-    rating: 5,
-  },
-  {
-    quote: "Ordered the sacred Nandi sculpture for our puja space. The bell garlands and plinth detail came out extraordinarily sharp. Packed securely with multi-layer cushioning — arrived in pristine condition.",
-    author: "P. Karthikeyan",
-    location: "Bengaluru, Karnataka",
-    project: "Nandi Temple Sculpture (8 Inch)",
-    rating: 5,
-  },
-  {
-    quote: "Sent over a set of mechanical STEP files for prototype enclosures. Layer XYZ provided a clear quote within hours, used high-density PETG, and held tight tolerances across all mounting holes.",
-    author: "S. Vignesh",
-    location: "Coimbatore, Tamil Nadu",
-    project: "PETG Technical Prototype Enclosure",
-    rating: 5,
-  },
-];
+import Link from 'next/link';
+import { MessageSquarePlus, MessageCircle } from 'lucide-react';
+import { getWhatsAppUrl } from '@/lib/utils';
 
 export default function ReviewsSection() {
+  const feedbackWhatsapp = getWhatsAppUrl(
+    'Hi LAYER XYZ, I received my order and would like to share a review / feedback.'
+  );
+
   return (
-    <section className="py-24 sm:py-32 px-6 sm:px-10 lg:px-16 bg-[#F5F0E8] border-b border-[#E8DCCB]">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+    <section className="py-24 sm:py-28 px-6 sm:px-10 lg:px-16 bg-[#F5F0E8] border-b border-[#E8DCCB]">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-[11px] font-mono tracking-[0.25em] uppercase text-[#6F6B63] block mb-3 font-medium">
-            CLIENT EXPERIENCES
+            CLIENT FEEDBACK
           </span>
-          <h2 className="text-4xl sm:text-5xl font-sans font-semibold tracking-tight text-[#242321] uppercase mb-4">
-            CUSTOMER TRUST & REVIEWS
+          <h2 className="text-3xl sm:text-4xl font-sans font-semibold tracking-tight text-[#242321] mb-4">
+            Verified Customer Reviews.
           </h2>
-          <p className="text-base sm:text-lg text-[#6F6B63] leading-relaxed">
-            From heirloom portrait statues to rapid technical prototypes, our focus is craftsmanship, transparent communication, and safe delivery across India.
+          <p className="text-sm sm:text-base text-[#6F6B63] leading-relaxed">
+            We publish only verified feedback from patrons and manufacturing clients who have received physical orders from our studio.
           </p>
         </div>
 
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {REVIEWS.map((review, idx) => (
-            <div
-              key={idx}
-              className="bg-[#FAF7F2] rounded-3xl p-8 border border-[#E8DCCB] hover:border-[#C4B7A5] hover:shadow-sm transition-all duration-300 flex flex-col justify-between"
+        {/* Clean Empty-Ready Container (Zero Fabricated Testimonials) */}
+        <div className="bg-[#FAF7F2] rounded-3xl p-8 sm:p-12 border border-[#E8DCCB] text-center">
+          <div className="w-12 h-12 rounded-full bg-[#E8DCCB]/70 text-[#242321] flex items-center justify-center mx-auto mb-5">
+            <MessageSquarePlus size={20} />
+          </div>
+          <h3 className="text-xl font-sans font-semibold text-[#242321] mb-2">
+            Verified Reviews Are Curated Directly From Orders
+          </h3>
+          <p className="text-xs sm:text-sm text-[#6F6B63] max-w-lg mx-auto leading-relaxed mb-7">
+            Already received a custom statue, deity idol, or 3D-printed batch order from LAYER XYZ? Share your honest experience or project photos with our team.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href={feedbackWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors"
             >
-              <div>
-                {/* 5 Stars */}
-                <div className="flex items-center gap-1 text-[#A58B70] mb-6">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} size={15} fill="currentColor" stroke="none" />
-                  ))}
-                </div>
-
-                <p className="text-sm sm:text-base text-[#242321] leading-relaxed mb-6 font-normal italic">
-                  "{review.quote}"
-                </p>
-              </div>
-
-              <div className="pt-6 border-t border-[#E8DCCB]/80 flex flex-col">
-                <span className="text-sm font-semibold text-[#242321]">
-                  {review.author}
-                </span>
-                <span className="text-xs text-[#6F6B63] mb-1">
-                  {review.location}
-                </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#A58B70] font-medium">
-                  {review.project}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Trust Badges Bar */}
-        <div className="mt-14 pt-10 border-t border-[#E8DCCB] grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div>
-            <span className="block text-xl font-bold font-sans text-[#242321]">100% In-House</span>
-            <span className="text-xs text-[#6F6B63]">Fabricated in Tiruppur</span>
-          </div>
-          <div>
-            <span className="block text-xl font-bold font-sans text-[#242321]">3D Preview</span>
-            <span className="text-xs text-[#6F6B63]">Confirmed before printing</span>
-          </div>
-          <div>
-            <span className="block text-xl font-bold font-sans text-[#242321]">Multi-Layer Packing</span>
-            <span className="text-xs text-[#6F6B63]">Damage-free Pan-India shipping</span>
-          </div>
-          <div>
-            <span className="block text-xl font-bold font-sans text-[#242321]">50% Advance</span>
-            <span className="text-xs text-[#6F6B63]">Balance during dispatch</span>
+              <MessageCircle size={14} />
+              <span>Share Review on WhatsApp</span>
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#D4C5B0] text-[#242321] text-xs font-mono uppercase tracking-wider hover:border-[#242321] transition-colors"
+            >
+              <span>Contact Studio</span>
+            </Link>
           </div>
         </div>
       </div>

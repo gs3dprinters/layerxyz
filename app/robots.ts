@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
+import { STUDIO_INFO } from "@/lib/config";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://layerxyz.com";
+  const baseUrl = STUDIO_INFO.siteUrl;
 
   return {
     rules: {

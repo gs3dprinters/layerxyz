@@ -5,10 +5,22 @@ import { Footer } from '@/components/layout/Footer';
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
 import { CartDrawer } from '@/components/layout/CartDrawer';
 import { CartProvider } from '@/lib/cart-context';
+import { STUDIO_INFO } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: 'Layerxyz — Premium 3D Printed Objects & Custom Fabrication',
-  description: 'Premium 3D printed objects and custom fabrication.',
+  metadataBase: new URL(STUDIO_INFO.siteUrl),
+  title: {
+    default: 'LAYER XYZ — Custom 3D Printed Products & Industrial 3D Printing | India',
+    template: '%s | LAYER XYZ',
+  },
+  description:
+    'From custom sculptures and God idols to precision-engineered industrial components, CAD design, and bulk 3D printing starting at ₹5/gram in Tiruppur, India.',
+  openGraph: {
+    siteName: 'LAYER XYZ',
+    locale: 'en_IN',
+    type: 'website',
+    url: STUDIO_INFO.siteUrl,
+  },
 };
 
 export default function RootLayout({
@@ -16,31 +28,43 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'LAYER XYZ',
+    url: STUDIO_INFO.siteUrl,
+    logo: `${STUDIO_INFO.siteUrl}/images/products/kala-portrait-statue/primary.webp`,
+    description: STUDIO_INFO.description,
+    email: STUDIO_INFO.email,
+    telephone: '+918610549543',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Tiruppur',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+918610549543',
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Tamil'],
+    },
+  };
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'LocalBusiness',
-              name: 'LAYERXYZ',
-              image: 'https://layerxyz.com/og-image.jpg',
-              description: 'Premium 3D Printed Objects & Custom Fabrication',
-              address: {
-                '@type': 'PostalAddress',
-                addressLocality: 'Tiruppur',
-                addressRegion: 'Tamil Nadu',
-                addressCountry: 'IN'
-              }
-            })
+            __html: JSON.stringify(organizationJsonLd),
           }}
         />
         <meta name="robots" content="index, follow" />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
       </head>
-      <body className="min-h-screen bg-[#F5F3EE] font-sans text-[#181818] antialiased">
+      <body className="min-h-screen bg-[#F5F0E8] font-sans text-[#242321] antialiased">
         <CartProvider>
           <Navbar />
           <CartDrawer />

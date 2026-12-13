@@ -7,12 +7,15 @@ interface LogoProps {
 
 export function Logo({ className }: LogoProps) {
   return (
-    <Link 
-      href="/" 
-      className={cn("font-sans font-semibold tracking-wide text-[#181818] text-xl", className)}
-      aria-label="Layerxyz Logo"
+    <Link
+      href="/"
+      className={cn(
+        'font-sans font-semibold tracking-wider text-[#242321] text-lg sm:text-xl whitespace-nowrap',
+        className
+      )}
+      aria-label="LAYER XYZ Home"
     >
-      LAYERXYZ
+      LAYER XYZ
     </Link>
   );
 }

@@ -3,11 +3,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { X, ChevronDown, MessageCircle, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { X, ChevronDown, MessageCircle, ArrowRight } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { CATEGORIES } from '@/data/categories';
 import { getWhatsAppUrl } from '@/lib/utils';
-import { STUDIO_INFO } from '@/lib/config';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -19,7 +18,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
 
   const whatsappLink = getWhatsAppUrl(
-    "Hi Layer XYZ, I'm visiting on mobile and would like to talk about a custom order or 3D printing project."
+    'Hi LAYER XYZ, I would like to discuss a custom 3D printed statue or industrial manufacturing quote.'
   );
 
   return (
@@ -30,7 +29,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             className="fixed inset-0 bg-[#242321]/40 z-40 backdrop-blur-sm"
             onClick={onClose}
           />
@@ -38,18 +37,14 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            transition={{ type: 'spring', damping: 26, stiffness: 220 }}
             className="fixed inset-y-0 right-0 w-[340px] max-w-[88vw] bg-[#F5F0E8] z-50 shadow-2xl flex flex-col justify-between"
           >
             {/* Header */}
             <div className="p-5 flex justify-between items-center border-b border-[#E8DCCB]">
-              <div>
-                <span className="font-bold tracking-wider text-sm text-[#242321] block">LAYER XYZ</span>
-                <span className="text-[10px] font-mono tracking-widest uppercase text-[#6F6B63]">
-                  Tiruppur Studio
-                </span>
-              </div>
+              <span className="font-bold tracking-wider text-sm text-[#242321]">LAYER XYZ</span>
               <button
+                type="button"
                 onClick={onClose}
                 aria-label="Close menu"
                 className="hover:opacity-70 transition-opacity text-[#242321] p-1.5"
@@ -58,31 +53,25 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               </button>
             </div>
 
-            {/* Menu Links */}
+            {/* Links */}
             <div className="flex flex-col py-5 px-6 space-y-4 flex-grow overflow-y-auto">
-              <Link
-                href="/"
-                onClick={onClose}
-                className="text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors"
-              >
+              <Link href="/" onClick={onClose} className="text-xl font-medium text-[#242321] hover:text-[#49392E]">
                 Home
               </Link>
 
-              <Link
-                href="/shop"
-                onClick={onClose}
-                className="text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors"
-              >
+              <Link href="/shop" onClick={onClose} className="text-xl font-medium text-[#242321] hover:text-[#49392E]">
                 Shop
               </Link>
 
               {/* Categories Accordion */}
               <div className="border-y border-[#E8DCCB] py-3">
                 <button
+                  type="button"
                   onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
-                  className="w-full flex items-center justify-between text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors"
+                  aria-expanded={isCategoriesOpen}
+                  className="w-full flex items-center justify-between text-lg font-medium text-[#242321]"
                 >
-                  <span>Categories</span>
+                  <span>Shop by Category</span>
                   <ChevronDown
                     size={18}
                     className={`text-[#6F6B63] transition-transform duration-200 ${
@@ -97,22 +86,22 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden pt-3 pl-2 space-y-2.5"
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden pt-3 pl-2 space-y-2"
                     >
                       <Link
                         href="/categories"
                         onClick={onClose}
                         className="text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold block pb-1 border-b border-[#E8DCCB]"
                       >
-                        All 8 Categories →
+                        All Categories →
                       </Link>
                       {CATEGORIES.map((cat) => (
                         <Link
                           key={cat.slug}
                           href={`/categories/${cat.slug}`}
                           onClick={onClose}
-                          className="text-sm font-medium text-[#49392E] hover:text-[#242321] block py-0.5"
+                          className="text-sm text-[#49392E] hover:text-[#242321] block py-0.5"
                         >
                           {cat.name}
                         </Link>
@@ -123,71 +112,56 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               </div>
 
               <Link
+                href="/manufacturing"
+                onClick={onClose}
+                className="text-xl font-medium text-[#242321] hover:text-[#49392E] flex items-center justify-between"
+              >
+                <span>Manufacturing</span>
+                <span className="text-[10px] font-mono bg-[#E8DCCB] px-2 py-0.5 rounded text-[#242321]">
+                  From ₹5/g
+                </span>
+              </Link>
+
+              <Link
                 href="/custom-statues"
                 onClick={onClose}
-                className="text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors flex items-center justify-between"
+                className="text-xl font-medium text-[#242321] hover:text-[#49392E]"
               >
-                <span>Custom Statues</span>
-                <span className="text-[10px] font-mono bg-[#E8DCCB] px-2 py-0.5 rounded text-[#242321]">
-                  Featured
-                </span>
+                Custom Statues
               </Link>
 
-              <Link
-                href="/3d-printing"
-                onClick={onClose}
-                className="text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors flex items-center justify-between"
-              >
-                <span>3D Printing Services</span>
-                <span className="text-[10px] font-mono bg-[#E8DCCB] px-2 py-0.5 rounded text-[#242321]">
-                  CAD / STL
-                </span>
+              <Link href="/portfolio" onClick={onClose} className="text-xl font-medium text-[#242321] hover:text-[#49392E]">
+                Portfolio
               </Link>
 
-              <Link
-                href="/work"
-                onClick={onClose}
-                className="text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors"
-              >
-                Our Work
-              </Link>
-
-              <Link
-                href="/about"
-                onClick={onClose}
-                className="text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors"
-              >
+              <Link href="/about" onClick={onClose} className="text-xl font-medium text-[#242321] hover:text-[#49392E]">
                 About Us
               </Link>
 
-              <Link
-                href="/contact"
-                onClick={onClose}
-                className="text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors"
-              >
+              <Link href="/contact" onClick={onClose} className="text-xl font-medium text-[#242321] hover:text-[#49392E]">
                 Contact
               </Link>
 
               <Link
                 href="/cart"
                 onClick={onClose}
-                className="text-xl font-medium text-[#242321] hover:text-[#49392E] transition-colors flex items-center justify-between pt-2 border-t border-[#E8DCCB]"
+                className="text-xl font-medium text-[#242321] hover:text-[#49392E] flex items-center justify-between pt-2 border-t border-[#E8DCCB]"
               >
                 <span>Cart</span>
-                <span className="text-sm font-mono font-semibold px-2.5 py-0.5 bg-[#242321] text-[#F5F0E8] rounded-full">
+                <span className="text-xs font-mono font-semibold px-2.5 py-0.5 bg-[#242321] text-[#F5F0E8] rounded-full">
                   {totalItems}
                 </span>
               </Link>
             </div>
 
-            {/* Bottom Actions & WhatsApp */}
-            <div className="p-5 border-t border-[#E8DCCB] bg-white/50 space-y-3">
+            {/* Bottom CTAs */}
+            <div className="p-5 border-t border-[#E8DCCB] bg-white/60 space-y-3">
               <Link
-                href="/3d-printing"
+                href="/manufacturing#enquiry-form"
                 onClick={onClose}
-                className="w-full flex items-center justify-center gap-2 bg-[#242321] text-[#F5F0E8] py-3 rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors"
+                className="w-full flex items-center justify-center gap-2 bg-[#242321] text-[#F5F0E8] py-3.5 rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#49392E]"
               >
-                <span>Get a Free Quote</span>
+                <span>GET A QUOTE</span>
                 <ArrowRight size={14} />
               </Link>
 
@@ -196,15 +170,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onClose}
-                className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-3 rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#20ba59] transition-colors shadow-xs"
+                className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-3.5 rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#20ba59]"
               >
                 <MessageCircle size={16} />
-                <span>Chat on WhatsApp</span>
+                <span>WhatsApp Studio</span>
               </a>
-
-              <div className="pt-2 text-center text-[10px] font-mono text-[#6F6B63]">
-                <span>Tiruppur Studio · Pan-India Safe Delivery</span>
-              </div>
             </div>
           </motion.div>
         </>
