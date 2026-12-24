@@ -34,7 +34,7 @@ export default function ContactPage() {
         </header>
 
         {/* Contact Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className={`grid grid-cols-1 gap-6 mb-12 ${STUDIO_INFO.email ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
           <div className="bg-[#FAF7F2] p-7 rounded-3xl border border-[#E8DCCB] shadow-xs flex flex-col justify-between">
             <div>
               <div className="w-11 h-11 rounded-2xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center mb-5">
@@ -62,32 +62,34 @@ export default function ContactPage() {
             </a>
           </div>
 
-          <div className="bg-[#FAF7F2] p-7 rounded-3xl border border-[#E8DCCB] shadow-xs flex flex-col justify-between">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-[#E8DCCB] text-[#242321] flex items-center justify-center mb-5">
-                <Mail size={20} />
+          {STUDIO_INFO.email && (
+            <div className="bg-[#FAF7F2] p-7 rounded-3xl border border-[#E8DCCB] shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="w-11 h-11 rounded-2xl bg-[#E8DCCB] text-[#242321] flex items-center justify-center mb-5">
+                  <Mail size={20} />
+                </div>
+                <h2 className="text-lg font-sans font-semibold text-[#242321] mb-1">
+                  Direct Email
+                </h2>
+                <p className="text-xs text-[#6F6B63] mb-4">
+                  For formal purchase orders, CAD assemblies, and B2B queries.
+                </p>
+                <a
+                  href={`mailto:${STUDIO_INFO.email}`}
+                  className="text-sm font-semibold font-mono text-[#242321] hover:underline block mb-5 break-all"
+                >
+                  {STUDIO_INFO.email}
+                </a>
               </div>
-              <h2 className="text-lg font-sans font-semibold text-[#242321] mb-1">
-                Direct Email
-              </h2>
-              <p className="text-xs text-[#6F6B63] mb-4">
-                For formal purchase orders, CAD assemblies, and B2B queries.
-              </p>
+
               <a
                 href={`mailto:${STUDIO_INFO.email}`}
-                className="text-sm font-semibold font-mono text-[#242321] hover:underline block mb-5 break-all"
+                className="inline-flex items-center justify-center w-full py-3 px-4 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors"
               >
-                {STUDIO_INFO.email}
+                Send an Email
               </a>
             </div>
-
-            <a
-              href={`mailto:${STUDIO_INFO.email}`}
-              className="inline-flex items-center justify-center w-full py-3 px-4 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors"
-            >
-              Send an Email
-            </a>
-          </div>
+          )}
 
           <div className="bg-[#FAF7F2] p-7 rounded-3xl border border-[#E8DCCB] shadow-xs flex flex-col justify-between">
             <div>

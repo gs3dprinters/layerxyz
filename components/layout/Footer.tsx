@@ -91,12 +91,14 @@ export function Footer() {
             >
               <span>WhatsApp: {STUDIO_INFO.phoneDisplay}</span>
             </a>
-            <a
-              href={`mailto:${STUDIO_INFO.email}`}
-              className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm"
-            >
-              {STUDIO_INFO.email}
-            </a>
+            {STUDIO_INFO.email && (
+              <a
+                href={`mailto:${STUDIO_INFO.email}`}
+                className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm"
+              >
+                {STUDIO_INFO.email}
+              </a>
+            )}
             {STUDIO_INFO.instagramUrl && (
               <a
                 href={STUDIO_INFO.instagramUrl}

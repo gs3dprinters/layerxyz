@@ -71,7 +71,7 @@ export default function HeroSection() {
           {/* Main Headline */}
           <motion.h1
             variants={itemVariants}
-            className="text-5xl sm:text-6xl lg:text-[4.65rem] font-sans font-semibold tracking-tight text-[#242321] leading-[0.98] mb-6"
+            className="text-5xl sm:text-6xl xl:text-[4.65rem] font-sans font-semibold tracking-tight text-[#242321] leading-[0.98] mb-6"
           >
             Ideas.<br />
             Designed.<br />

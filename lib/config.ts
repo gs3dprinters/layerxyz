@@ -28,7 +28,8 @@ export const STUDIO_INFO = {
   state: "Tamil Nadu",
   country: "India",
   locationDisplay: "Coimbatore, Tamil Nadu, India",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "studio@layerxyz.com",
+  /** Empty hides email across the site. Set NEXT_PUBLIC_CONTACT_EMAIL once a working mailbox exists. */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://layerxyz.vercel.app",
   manufacturingPricing: {
     startingLabel: "3D Printing Starting at ₹5/gram",

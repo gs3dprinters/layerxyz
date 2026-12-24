@@ -20,7 +20,7 @@ const REASONS = [
   },
   {
     title: 'Multiple Material Options',
-    desc: 'PLA, PLA+, PETG, and specialized materials selected according to strength, heat, and visual finish needs.',
+    desc: 'PLA, PLA+, PETG, ABS, and specialized materials selected according to strength, heat, and visual finish needs.',
     icon: Sparkles,
   },
   {
@@ -30,7 +30,7 @@ const REASONS = [
   },
   {
     title: 'Direct Customer Support',
-    desc: 'Direct communication with our Coimbatore team via WhatsApp and email throughout design, printing, and dispatch.',
+    desc: 'Direct communication with our Coimbatore team on WhatsApp throughout design, printing, and dispatch.',
     icon: MessageCircle,
   },
 ];
