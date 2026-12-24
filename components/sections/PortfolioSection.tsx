@@ -51,10 +51,10 @@ const INDUSTRIAL_PORTFOLIO = [
     href: '/manufacturing#enquiry-form',
   },
   {
-    title: 'Sliding Everyday Utility Organizer',
+    title: 'Toothbrush Slider Holder',
     category: 'Batch Manufacturing Sample',
     material: 'Durable Black Polymer',
-    desc: 'Two-piece sliding enclosure accessory designed for repeatable small-batch production and consistent fit.',
+    desc: 'Two-piece sliding holder designed for repeatable small-batch production and consistent fit. Also available in our shop.',
     image: '/images/products/toothbrush-slider-holder/primary.webp',
     href: '/product/toothbrush-slider-holder',
   },

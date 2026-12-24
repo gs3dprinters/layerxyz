@@ -143,52 +143,13 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Desktop Actions */}
-          <div className="hidden lg:flex items-center space-x-5">
-            <button
-              type="button"
-              onClick={() => setIsSearchOpen(true)}
-              aria-label="Search objects"
-              className="text-[#242321] hover:opacity-70 transition-opacity p-1.5"
-            >
-              <Search size={19} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsCartOpen(true)}
-              aria-label="Open Cart"
-              className="text-[#242321] hover:opacity-70 transition-opacity relative p-1.5"
-            >
-              <ShoppingBag size={19} />
-              {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#242321] text-[#F5F0E8] text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                  {totalItems}
-                </span>
-              )}
-            </button>
-
-            <Link
-              href="/manufacturing#enquiry-form"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors shadow-xs font-semibold"
-            >
-              <span>GET A QUOTE</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-
-          {/* Mobile Right Actions */}
-          <div className="flex lg:hidden items-center space-x-3">
-            <Link
-              href="/manufacturing#enquiry-form"
-              className="px-3.5 py-1.5 rounded-full bg-[#242321] text-[#F5F0E8] text-[11px] font-mono uppercase tracking-wider font-semibold"
-            >
-              GET A QUOTE
-            </Link>
+          {/* Right Actions (one set for all screen sizes) */}
+          <div className="flex items-center gap-3 lg:gap-5">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search"
-              className="text-[#242321] p-1.5"
+              className="text-[#242321] hover:opacity-70 transition-opacity p-1.5"
             >
               <Search size={20} />
             </button>
@@ -196,7 +157,7 @@ export function Navbar() {
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="Open Cart"
-              className="text-[#242321] p-1.5 relative"
+              className="text-[#242321] hover:opacity-70 transition-opacity relative p-1.5"
             >
               <ShoppingBag size={20} />
               {totalItems > 0 && (
@@ -205,11 +166,21 @@ export function Navbar() {
                 </span>
               )}
             </button>
+
+            {/* Single Get a Quote button: first on mobile, last on desktop */}
+            <Link
+              href="/manufacturing#enquiry-form"
+              className="order-first lg:order-none inline-flex items-center gap-1.5 px-3.5 py-1.5 lg:px-5 lg:py-2.5 rounded-full bg-[#242321] text-[#F5F0E8] text-[11px] lg:text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors lg:shadow-xs font-semibold"
+            >
+              <span>GET A QUOTE</span>
+              <ArrowRight size={13} className="hidden lg:inline" />
+            </Link>
+
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open Menu"
-              className="text-[#242321] p-1.5"
+              className="lg:hidden text-[#242321] p-1.5"
             >
               <Menu size={22} />
             </button>

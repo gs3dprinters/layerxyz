@@ -10,13 +10,9 @@ import { ArrowRight, Box, Eye, Layers, Factory } from 'lucide-react';
 const HeroSculpture = dynamic(() => import('@/3d/HeroSculpture'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full flex items-center justify-center">
-      <div className="flex items-center gap-3">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#242321] animate-ping" />
-        <span className="text-[11px] font-mono tracking-[0.25em] uppercase text-[#242321] font-medium">
-          PREPARING 3D SCULPTURE
-        </span>
-      </div>
+    <div className="w-full h-full flex items-center justify-center" role="status">
+      <span className="w-6 h-6 rounded-full border-2 border-[#D4C5B0] border-t-[#242321] animate-spin" />
+      <span className="sr-only">Loading 3D model</span>
     </div>
   ),
 });
@@ -209,7 +205,7 @@ export default function HeroSection() {
           <div className="absolute top-4 left-4 z-10 pointer-events-none hidden sm:block">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-[#E8DCCB] text-[10px] font-mono tracking-widest uppercase text-[#242321]">
               <Layers size={11} className="text-[#A58B70]" />
-              {viewMode === '3d' ? 'Interactive Studio Object' : 'Verified Studio Prints'}
+              {viewMode === '3d' ? 'Drag to Rotate' : 'Real Studio Prints'}
             </span>
           </div>
         </div>

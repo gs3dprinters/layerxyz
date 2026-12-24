@@ -25,7 +25,7 @@ const REASONS = [
   },
   {
     title: 'Customised Product Development',
-    desc: 'Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected projects.',
+    desc: 'From one-off gifts to branded parts, each product is shaped around how it will be used, displayed, or packed.',
     icon: Palette,
   },
   {
@@ -47,7 +47,7 @@ export default function WhyLayerxyzSection() {
             Why Choose Layer XYZ?
           </h2>
           <p className="text-sm sm:text-base text-[#6F6B63] leading-relaxed">
-            Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected projects — combining bespoke craftsmanship with reliable manufacturing for customers across India.
+            Bespoke craftsmanship combined with reliable manufacturing, for individual customers and businesses across India.
           </p>
         </div>
 
