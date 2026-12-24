@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -20,6 +20,13 @@ const HeroSculpture = dynamic(() => import('@/3d/HeroSculpture'), {
 export default function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState<'3d' | 'photo'>('3d');
+  const [has3d, setHas3d] = useState(true);
+
+  // Without 3D there is nothing to switch to, so show photos and hide the switch
+  const showPhotosOnly = useCallback(() => {
+    setHas3d(false);
+    setViewMode('photo');
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: shouldReduceMotion ? 1 : 0 },
@@ -126,36 +133,38 @@ export default function HeroSection() {
       <div className="w-full lg:w-[50%] flex flex-col items-center justify-center relative mt-4 lg:mt-0">
         <div className="relative w-full max-w-xl aspect-square sm:aspect-[4/4.2] bg-[#EFE8DC]/60 rounded-3xl overflow-hidden border border-[#D4C5B0] shadow-xs flex items-center justify-center">
           {/* Interactive Mode Switch */}
-          <div className="absolute top-4 right-4 z-20 flex items-center gap-1 bg-[#F5F0E8]/90 backdrop-blur-md p-1 rounded-full border border-[#D4C5B0] text-[10px] font-mono uppercase tracking-wider">
-            <button
-              type="button"
-              onClick={() => setViewMode('3d')}
-              className={`px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
-                viewMode === '3d'
-                  ? 'bg-[#242321] text-[#F5F0E8] font-semibold'
-                  : 'text-[#6F6B63] hover:text-[#242321]'
-              }`}
-            >
-              <Box size={12} />
-              <span>3D View</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('photo')}
-              className={`px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
-                viewMode === 'photo'
-                  ? 'bg-[#242321] text-[#F5F0E8] font-semibold'
-                  : 'text-[#6F6B63] hover:text-[#242321]'
-              }`}
-            >
-              <Eye size={12} />
-              <span>Real Prints</span>
-            </button>
-          </div>
+          {has3d && (
+            <div className="absolute top-4 right-4 z-20 flex items-center gap-1 bg-[#F5F0E8]/90 backdrop-blur-md p-1 rounded-full border border-[#D4C5B0] text-[10px] font-mono uppercase tracking-wider">
+              <button
+                type="button"
+                onClick={() => setViewMode('3d')}
+                className={`px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
+                  viewMode === '3d'
+                    ? 'bg-[#242321] text-[#F5F0E8] font-semibold'
+                    : 'text-[#6F6B63] hover:text-[#242321]'
+                }`}
+              >
+                <Box size={12} />
+                <span>3D View</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('photo')}
+                className={`px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 ${
+                  viewMode === 'photo'
+                    ? 'bg-[#242321] text-[#F5F0E8] font-semibold'
+                    : 'text-[#6F6B63] hover:text-[#242321]'
+                }`}
+              >
+                <Eye size={12} />
+                <span>Real Prints</span>
+              </button>
+            </div>
+          )}
 
           {viewMode === '3d' ? (
             <div className="w-full h-full relative">
-              <HeroSculpture />
+              <HeroSculpture onUnavailable={showPhotosOnly} />
             </div>
           ) : (
             <div className="relative w-full h-full p-6 grid grid-cols-2 gap-3 bg-[#FAF7F2]">

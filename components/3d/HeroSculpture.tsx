@@ -5,11 +5,15 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-export function HeroSculpture() {
+export function HeroSculpture({ onUnavailable }: { onUnavailable?: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    if (hasError) onUnavailable?.();
+  }, [hasError, onUnavailable]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -28,7 +32,15 @@ export function HeroSculpture() {
     const defaultCamDistance = isMobile ? 4.3 : 3.3;
     camera.position.set(0, 0.35, defaultCamDistance);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // Throws on devices without 3D graphics support, which would take the whole page down
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch {
+      setHasError(true);
+      setLoading(false);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
