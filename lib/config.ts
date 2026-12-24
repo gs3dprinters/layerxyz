@@ -106,3 +106,21 @@ export const STUDIO_INFO = {
     },
   ],
 };
+
+/** Settings for the /instant-quote page. Change the rate here and the whole page follows. */
+export const INSTANT_QUOTE = {
+  ratePerGram: 5.5,
+  /** Grams per cm³ */
+  densities: { "PLA+": 1.24, PLA: 1.24, PETG: 1.27 },
+  /** Percent of the inside that is filled */
+  infillOptions: [
+    { value: 15, label: "15%", use: "Display pieces, gifts and statues" },
+    { value: 30, label: "30%", use: "Everyday parts that get handled" },
+    { value: 50, label: "50%", use: "Brackets and parts under load" },
+    { value: 100, label: "100%", use: "Completely solid" },
+  ],
+  /** Two printed outlines at a 0.4 mm nozzle */
+  wallThicknessMm: 0.87,
+  buildVolumeMm: 256,
+  maxFileMb: 100,
+};

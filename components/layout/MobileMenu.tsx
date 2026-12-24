@@ -123,6 +123,14 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               </Link>
 
               <Link
+                href="/instant-quote"
+                onClick={onClose}
+                className="text-xl font-medium text-[#242321] hover:text-[#49392E]"
+              >
+                Instant Price
+              </Link>
+
+              <Link
                 href="/custom-statues"
                 onClick={onClose}
                 className="text-xl font-medium text-[#242321] hover:text-[#49392E]"

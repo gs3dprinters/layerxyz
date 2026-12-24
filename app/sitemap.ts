@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/custom-statues',
     '/categories',
     '/3d-printing',
+    '/instant-quote',
     '/custom',
     '/collections',
     '/3d-studio',

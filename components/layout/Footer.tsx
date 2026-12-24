@@ -67,6 +67,9 @@ export function Footer() {
             <Link href="/manufacturing#enquiry-form" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
               CAD Design
             </Link>
+            <Link href="/instant-quote" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
+              Instant 3D Print Price
+            </Link>
             <Link href="/custom-statues" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
               Custom Statues
             </Link>

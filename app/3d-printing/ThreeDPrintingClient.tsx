@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   UploadCloud,
   Check,
@@ -201,13 +202,21 @@ export default function ThreeDPrintingClient() {
                 Final pricing depends on material, geometry, quantity, print time and finishing requirements. Every file is reviewed manually before providing your exact quote.
               </p>
             </div>
-            <a
-              href="#quote-form"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#F5F0E8] text-[#242321] text-xs font-mono uppercase tracking-wider font-semibold hover:bg-[#E8DCCB] transition-colors whitespace-nowrap shadow-xs"
-            >
-              <span>Request a Quote</span>
-              <ArrowRight size={14} />
-            </a>
+            <div className="flex flex-col gap-3 flex-shrink-0">
+              <Link
+                href="/instant-quote"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-[#F5F0E8]/50 text-[#F5F0E8] text-xs font-mono uppercase tracking-wider font-semibold hover:bg-[#3B3833] transition-colors whitespace-nowrap"
+              >
+                See your price now
+              </Link>
+              <a
+                href="#quote-form"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#F5F0E8] text-[#242321] text-xs font-mono uppercase tracking-wider font-semibold hover:bg-[#E8DCCB] transition-colors whitespace-nowrap shadow-xs"
+              >
+                <span>Request a Quote</span>
+                <ArrowRight size={14} />
+              </a>
+            </div>
           </div>
         </header>
 
