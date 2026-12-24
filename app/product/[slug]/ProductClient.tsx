@@ -410,10 +410,10 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
               </div>
               <div className="p-3.5 rounded-2xl bg-[#FAFAF8] border border-[#E8E5DE]/80">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#8E8B83] block mb-1">
-                  TIRUPPUR STUDIO
+                  COIMBATORE STUDIO
                 </span>
                 <span className="text-xs font-medium text-[#171716] leading-tight block">
-                  Designed &amp; 3D printed in Tiruppur.
+                  Designed &amp; 3D printed in Coimbatore.
                 </span>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#FAFAF8] border border-[#E8E5DE]/80">
@@ -513,7 +513,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
               />
               <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end text-xs font-mono text-[#6F6B63] pointer-events-none">
                 <span className="uppercase tracking-widest">{product.name}</span>
-                <span>Tiruppur Studio Edition</span>
+                <span>Coimbatore Studio Edition</span>
               </div>
             </div>
           </section>

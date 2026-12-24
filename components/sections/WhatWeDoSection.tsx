@@ -120,7 +120,7 @@ export default function WhatWeDoSection() {
               </h3>
 
               <p className="text-sm sm:text-base text-[#6F6B63] leading-relaxed mb-8">
-                Have your own CAD model, STL or 3MF file? Our Tiruppur studio operates high-precision Bambu Lab 3D printers producing single prototypes to batch manufacturing runs.
+                Have your own CAD model, STL or 3MF file? Our Coimbatore studio operates high-precision Bambu Lab 3D printers producing single prototypes to batch manufacturing runs.
               </p>
 
               {/* Showcase items */}

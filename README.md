@@ -1,7 +1,7 @@
 # Layerxyz — Custom 3D Printing & Fabrication Studio
 
 > **We turn digital ideas into physical objects.**  
-> Professional custom 3D printing and fabrication studio based in Tiruppur, Tamil Nadu, India.
+> Professional custom 3D printing and fabrication studio based in Coimbatore, Tamil Nadu, India.
 
 ---
 
@@ -25,7 +25,7 @@ Layerxyz is a modern web application and digital showroom designed for high-end 
 - **4-Stage Fabrication Pipeline**: Upload → Prepare → Slicing & Printing → Hand-Finished Surface Conditioning.
 - **Substrates & Materials**: Studio specifications for PLA / PLA Pro+, PETG, and Custom Finishing.
 - **Multi-Step Project Inquiries**: 5-step configurator at `/start-a-project`.
-- **Local & Global SEO**: Dynamic sitemap (`/sitemap.xml`), `robots.txt`, OpenGraph cards, and schema.org `LocalBusiness` structured data for Tiruppur, Tamil Nadu.
+- **Local & Global SEO**: Dynamic sitemap (`/sitemap.xml`), `robots.txt`, OpenGraph cards, and schema.org `LocalBusiness` structured data for Coimbatore, Tamil Nadu.
 
 ---
 
@@ -75,7 +75,7 @@ npm run start
 │   │   └── [slug]/page.tsx   # Dynamic project detail routes
 │   ├── services/page.tsx     # Services & capabilities breakdown
 │   ├── process/page.tsx      # Fabrication methodology & finishing
-│   ├── about/page.tsx        # Studio philosophy & Tiruppur roots
+│   ├── about/page.tsx        # Studio philosophy & Coimbatore roots
 │   └── start-a-project/      # 5-step project quote configurator
 ├── components/
 │   ├── 3d/                   # Three.js canvases & controls

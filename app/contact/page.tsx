@@ -7,7 +7,7 @@ import ContactFormClient from './ContactFormClient';
 export const metadata = {
   title: 'Contact Studio — Custom Products & Manufacturing Enquiries',
   description:
-    'Get in touch with LAYER XYZ studio in Tiruppur, Tamil Nadu for custom 3D printed statues, 3D printing quotations starting at ₹5/gram, and bulk manufacturing.',
+    'Get in touch with LAYER XYZ studio in Coimbatore, Tamil Nadu for custom 3D printed statues, 3D printing quotations starting at ₹5/gram, and bulk manufacturing.',
   alternates: {
     canonical: 'https://layerxyz.vercel.app/contact',
   },

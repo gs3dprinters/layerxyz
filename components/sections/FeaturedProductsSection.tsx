@@ -32,7 +32,7 @@ export default function FeaturedProductsSection() {
               Featured Products.
             </h2>
             <p className="text-sm sm:text-base text-[#6F6B63] mt-3 max-w-xl">
-              Explore ready-to-order objects, personalised sculptures, and studio editions crafted to order in Tiruppur.
+              Explore ready-to-order objects, personalised sculptures, and studio editions crafted to order in Coimbatore.
             </p>
           </div>
           <Link

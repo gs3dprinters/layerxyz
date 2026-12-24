@@ -293,7 +293,7 @@ export default function PortfolioClient() {
               Need a custom component or statue fabricated?
             </h3>
             <p className="text-sm text-[#6F6B63]">
-              Send reference photographs or CAD files for studio evaluation from our Tiruppur team.
+              Send reference photographs or CAD files for studio evaluation from our Coimbatore team.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">

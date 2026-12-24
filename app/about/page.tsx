@@ -3,9 +3,9 @@ import { ArrowRight, Cpu, Layers, Sparkles, ShieldCheck, Truck, MessageCircle } 
 import { getWhatsAppUrl } from '@/lib/utils';
 
 export const metadata = {
-  title: 'About Layer XYZ — 3D Printing & Custom Manufacturing Studio | Tiruppur',
+  title: 'About Layer XYZ — 3D Printing & Custom Manufacturing Studio | Coimbatore',
   description:
-    'Layer XYZ is a Tiruppur-based 3D printing and custom manufacturing studio focused on transforming ideas into physical products. Serving customers across India.',
+    'Layer XYZ is a Coimbatore-based 3D printing and custom manufacturing studio focused on transforming ideas into physical products. Serving customers across India.',
 };
 
 export default function AboutPage() {
@@ -23,10 +23,10 @@ export default function AboutPage() {
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-semibold tracking-tight text-[#242321] mb-8 leading-[1.05] uppercase">
             YOUR IMAGINATION.<br />
-            <span className="text-[#49392E]">MADE REAL IN TIRUPPUR.</span>
+            <span className="text-[#49392E]">MADE REAL IN COIMBATORE.</span>
           </h1>
           <div className="text-lg sm:text-2xl text-[#49392E] leading-relaxed max-w-3xl font-normal">
-            Layer XYZ is a Tiruppur-based 3D printing and custom manufacturing studio focused on transforming ideas into physical products. We combine digital design, 3D printing, assembly and finishing to create personalised products, sculptures and functional objects.
+            Layer XYZ is a Coimbatore-based 3D printing and custom manufacturing studio focused on transforming ideas into physical products. We combine digital design, 3D printing, assembly and finishing to create personalised products, sculptures and functional objects.
           </div>
         </header>
 
@@ -64,7 +64,7 @@ export default function AboutPage() {
               </div>
             </div>
             <p>
-              Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected projects. Every piece is inspected and packed in cushioned multi-layer cartons for delivery across India.
+              Designed and 3D printed in our Coimbatore studio, with specialist finishing partners for selected projects. Every piece is inspected and packed in cushioned multi-layer cartons for delivery across India.
             </p>
           </div>
         </section>
@@ -90,7 +90,7 @@ export default function AboutPage() {
               <span className="text-xs font-mono text-[#8C8275] block mb-2">02 / CRAFT &amp; PARTNERS</span>
               <h3 className="text-xl font-sans font-semibold text-[#242321] mb-3">Studio &amp; Partner Finishing</h3>
               <p className="text-sm text-[#6F6B63] leading-relaxed">
-                Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected painting and surface treatments.
+                Designed and 3D printed in our Coimbatore studio, with specialist finishing partners for selected painting and surface treatments.
               </p>
             </div>
 
@@ -114,7 +114,7 @@ export default function AboutPage() {
               STUDIO LOCATION
             </span>
             <h3 className="text-2xl font-sans font-semibold text-[#242321] mb-2">
-              Tiruppur, Tamil Nadu, India
+              Coimbatore, Tamil Nadu, India
             </h3>
             <p className="text-sm text-[#6F6B63]">
               Manufactured locally in Tamil Nadu and shipped securely nationwide across India.

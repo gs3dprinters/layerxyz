@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: '%s | LAYER XYZ',
   },
   description:
-    'From custom sculptures and God idols to precision-engineered industrial components, CAD design, and bulk 3D printing starting at ₹5/gram in Tiruppur, India.',
+    'From custom sculptures and God idols to precision-engineered industrial components, CAD design, and bulk 3D printing starting at ₹5/gram in Coimbatore, India.',
   openGraph: {
     siteName: 'LAYER XYZ',
     locale: 'en_IN',
@@ -39,7 +39,7 @@ export default function RootLayout({
     telephone: '+918610549543',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Tiruppur',
+      addressLocality: 'Coimbatore',
       addressRegion: 'Tamil Nadu',
       addressCountry: 'IN',
     },

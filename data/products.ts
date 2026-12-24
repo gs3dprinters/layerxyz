@@ -280,7 +280,7 @@ const BASE_PRODUCTS: Product[] = [
     madeToOrder: true,
     badge: 'CUSTOM',
     details: {
-      description: 'A figurative portrait sculpture produced in our Tiruppur studio from reference photographs.',
+      description: 'A figurative portrait sculpture produced in our Coimbatore studio from reference photographs.',
       shipping: 'Made to order. Delivery time varies by object, size, finishing requirements and destination.',
       care: 'Display on a flat, stable surface. Dust with a soft micro-fiber cloth.',
       specifications: 'Source: Reference Photos · Production: 3D printed to order · Finishing: Studio hand-finished',

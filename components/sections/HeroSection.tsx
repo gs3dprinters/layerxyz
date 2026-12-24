@@ -115,7 +115,7 @@ export default function HeroSection() {
               <span className="text-[11px] text-[#6F6B63] block">Starting at ₹5/gram</span>
             </div>
             <div>
-              <span className="block text-xs font-semibold text-[#242321]">Tiruppur Studio</span>
+              <span className="block text-xs font-semibold text-[#242321]">Coimbatore Studio</span>
               <span className="text-[11px] text-[#6F6B63] block">Pan-India Delivery</span>
             </div>
           </motion.div>

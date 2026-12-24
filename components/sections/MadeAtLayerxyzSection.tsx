@@ -105,7 +105,7 @@ export default function MadeAtLayerxyzSection() {
                 MADE AT LAYER XYZ
               </h2>
               <p className="text-base sm:text-lg text-[#6F6B63] max-w-2xl mt-4 leading-relaxed font-normal">
-                An editorial showcase of genuine completed works produced at our studio in Tiruppur. We combine digital 3D sculpting, high-precision additive fabrication, and meticulous hand-finishing.
+                An editorial showcase of genuine completed works produced at our studio in Coimbatore. We combine digital 3D sculpting, high-precision additive fabrication, and meticulous hand-finishing.
               </p>
             </div>
             <Link

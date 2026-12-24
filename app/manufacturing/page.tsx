@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     'Your manufacturing partner from CAD to reality. Bulk FDM 3D printing starting at ₹5/gram, CAD modelling, reverse engineering, rapid prototyping, and custom components in PLA, PLA+, PETG & ABS.',
   keywords: [
     'Industrial 3D printing India',
-    'Bulk 3D printing Tiruppur',
+    'Bulk 3D printing Coimbatore',
     '3D printing starting at 5 rupees per gram',
     'CAD modelling and reverse engineering India',
     'Rapid prototyping services Tamil Nadu',

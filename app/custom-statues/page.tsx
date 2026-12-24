@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     'Turn your memories into something extraordinary. Custom human statues, family portraits, couple statues, personalised gifts, and religious idols sculpted and finished by LAYER XYZ.',
   keywords: [
     'Custom 3D printed statues India',
-    'Custom portrait bust Tiruppur',
+    'Custom portrait bust Coimbatore',
     'Family and couple 3D statue',
     '3D printed Hindu deity idols',
   ],

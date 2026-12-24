@@ -14,11 +14,11 @@ import FinalCTASection from '@/components/sections/FinalCTASection';
 export const metadata: Metadata = {
   title: 'LAYER XYZ — Ideas. Designed. Manufactured. | Custom Products & 3D Printing India',
   description:
-    'From custom sculptures, God idols, and personalised gifts to CAD design, rapid prototyping, and industrial bulk 3D printing starting at ₹5/gram in Tiruppur, India.',
+    'From custom sculptures, God idols, and personalised gifts to CAD design, rapid prototyping, and industrial bulk 3D printing starting at ₹5/gram in Coimbatore, India.',
   keywords: [
     'LAYER XYZ',
     'Industrial 3D printing India',
-    '3D printing services Tiruppur',
+    '3D printing services Coimbatore',
     'Custom 3D printed statues India',
     'Bulk 3D printing manufacturing',
     'CAD design and 3D modelling',

@@ -26,7 +26,7 @@ export function WhatsAppButton() {
             className="hidden sm:flex items-center bg-[#171716] text-[#F5F3EE] px-4 py-2.5 rounded-full shadow-lg border border-[#33312E] text-xs font-medium"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse" />
-            <span>Chat with our Tiruppur Studio</span>
+            <span>Chat with our Coimbatore Studio</span>
           </motion.div>
         )}
       </AnimatePresence>

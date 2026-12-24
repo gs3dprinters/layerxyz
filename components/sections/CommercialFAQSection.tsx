@@ -122,7 +122,7 @@ export default function CommercialFAQSection() {
         <div className="mt-12 text-center p-6 bg-white/60 rounded-2xl border border-[#E8DCCB] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-left">
             <span className="text-sm font-semibold text-[#242321] block">Have another question or custom request?</span>
-            <span className="text-xs text-[#6F6B63]">Our Tiruppur team answers directly on WhatsApp.</span>
+            <span className="text-xs text-[#6F6B63]">Our Coimbatore team answers directly on WhatsApp.</span>
           </div>
           <a
             href={whatsappHref}

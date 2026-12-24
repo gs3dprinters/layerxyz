@@ -35,7 +35,7 @@ export async function generateMetadata({
       '3D printing',
       'custom 3D models',
       'Layerxyz',
-      'Tiruppur',
+      'Coimbatore',
     ],
   };
 }

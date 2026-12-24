@@ -33,7 +33,7 @@ export default function ManufacturingFacilitySection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
             <span className="text-[11px] font-mono tracking-[0.25em] uppercase text-[#6F6B63] block mb-3 font-medium">
-              TIRUPPUR STUDIO OPERATIONS
+              COIMBATORE STUDIO OPERATIONS
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-semibold tracking-tight text-[#242321]">
               Our Manufacturing Facility.

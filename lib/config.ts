@@ -21,13 +21,13 @@ export const STUDIO_INFO = {
   whatsappUrl: `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}`,
   instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
   description:
-    "Transforming ideas into physical products through creative design and advanced 3D printing. Custom sculptures, God idols, personalised gifts, CAD design, rapid prototyping, and industrial manufacturing in Tiruppur, Tamil Nadu, India.",
+    "Transforming ideas into physical products through creative design and advanced 3D printing. Custom sculptures, God idols, personalised gifts, CAD design, rapid prototyping, and industrial manufacturing in Coimbatore, Tamil Nadu, India.",
   productionStatement:
-    "Designed and 3D printed in our Tiruppur studio, with specialist finishing partners for selected projects.",
-  city: "Tiruppur",
+    "Designed and 3D printed in our Coimbatore studio, with specialist finishing partners for selected projects.",
+  city: "Coimbatore",
   state: "Tamil Nadu",
   country: "India",
-  locationDisplay: "Tiruppur, Tamil Nadu, India",
+  locationDisplay: "Coimbatore, Tamil Nadu, India",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "studio@layerxyz.com",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://layerxyz.vercel.app",
   manufacturingPricing: {

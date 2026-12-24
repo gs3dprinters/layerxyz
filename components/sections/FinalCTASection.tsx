@@ -55,7 +55,7 @@ export default function FinalCTASection() {
         </div>
 
         <div className="mt-10 text-xs font-mono text-[#8C8275]">
-          Tiruppur, Tamil Nadu, India · Custom Statues &amp; Industrial 3D Printing
+          Coimbatore, Tamil Nadu, India · Custom Statues &amp; Industrial 3D Printing
         </div>
       </motion.div>
     </section>

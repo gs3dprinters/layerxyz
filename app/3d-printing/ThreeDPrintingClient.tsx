@@ -104,7 +104,7 @@ export default function ThreeDPrintingClient() {
             3D PRINTING SERVICES
           </h1>
           <p className="text-base sm:text-lg text-[#5A564E] leading-relaxed mb-8">
-            Precision FDM 3D printing designed and produced in our Tiruppur studio. Send us your 3D models or CAD files for single prototypes or scalable batch runs.
+            Precision FDM 3D printing designed and produced in our Coimbatore studio. Send us your 3D models or CAD files for single prototypes or scalable batch runs.
           </p>
 
           {/* Prominent Pricing Callout & Request a Quote CTA */}

@@ -144,7 +144,7 @@ export default function MaterialSection() {
 
         {/* Footnote Link */}
         <div className="mt-14 pt-8 border-t border-[#D4D0C8]/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6F6B63]">
-          <span>Each physical object is produced and inspected in our Tiruppur studio.</span>
+          <span>Each physical object is produced and inspected in our Coimbatore studio.</span>
           <Link href="/custom" className="text-[#171716] font-medium hover:underline inline-flex items-center gap-1.5">
             Discuss a custom finish or material commission →
           </Link>

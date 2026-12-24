@@ -52,7 +52,7 @@ Instead, the benchmark experience aligns with luxury furniture, contemporary scu
 - `/collections/[slug]` (`app/collections/[slug]/page.tsx`): 5 collection routes (`sculptures`, `figurines`, `home-objects`, `collectibles`, `limited`).
 - `/custom` (`app/custom/page.tsx`): Multi-step custom fabrication quote wizard with file dropzone.
 - `/3d-studio` (`app/3d-studio/page.tsx`): Interactive 3D showcase gallery of real Layerxyz pieces.
-- `/about` (`app/about/page.tsx`): Studio overview, craft values, and Tiruppur studio information.
+- `/about` (`app/about/page.tsx`): Studio overview, craft values, and Coimbatore studio information.
 - `/work` (`app/work/page.tsx`): Selected client portfolio & studio works index.
 - `/work/[slug]` (`app/work/[slug]/page.tsx`): 6 portfolio case studies with project narratives.
 - `/cart` (`app/cart/page.tsx`): Full cart view with WhatsApp checkout handoff.
