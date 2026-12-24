@@ -4,7 +4,7 @@ import ManufacturingClient from './ManufacturingClient';
 export const metadata: Metadata = {
   title: 'Industrial 3D Printing & Bulk Manufacturing Services | India',
   description:
-    'Your manufacturing partner from CAD to reality. Bulk FDM 3D printing starting at ₹5/gram, CAD modelling, reverse engineering, rapid prototyping, and custom components in PLA, PLA+ & PETG.',
+    'Your manufacturing partner from CAD to reality. Bulk FDM 3D printing starting at ₹5/gram, CAD modelling, reverse engineering, rapid prototyping, and custom components in PLA, PLA+, PETG & ABS.',
   keywords: [
     'Industrial 3D printing India',
     'Bulk 3D printing Tiruppur',

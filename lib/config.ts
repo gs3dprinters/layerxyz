@@ -62,6 +62,11 @@ export const STUDIO_INFO = {
       desc: "Good mechanical toughness, moisture tolerance, and moderate thermal resistance for functional mechanical components and enclosures.",
     },
     {
+      name: "ABS",
+      category: "Heat-Resistant Engineering Plastic",
+      desc: "Tough and handles more heat than PLA or PETG, suited for housings, covers, and working parts that get warm. ₹7/gram.",
+    },
+    {
       name: "Project-Specific Filaments",
       category: "Quoted Upon Request",
       desc: "Other technical FDM materials can be reviewed and sourced based on project volume, geometry, and end-use requirements.",

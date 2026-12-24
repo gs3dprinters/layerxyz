@@ -31,6 +31,11 @@ const VERIFIED_FDM_MATERIALS = [
     desc: 'Durable co-polyester offering better heat tolerance and mechanical resilience for functional brackets, covers, and end-use parts.',
   },
   {
+    name: 'ABS',
+    category: 'Heat Resistant',
+    desc: 'Tough and handles more heat than PLA or PETG, for housings, covers, and working parts that get warm. ₹7/gram.',
+  },
+  {
     name: 'Other Materials (On Request)',
     category: 'Project-Dependent',
     desc: 'Specific engineering filaments may be evaluated and sourced upon request depending on geometry, quantity, and application.',
@@ -187,13 +192,15 @@ export default function ThreeDPrintingClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {VERIFIED_FDM_MATERIALS.map((mat) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
+            {VERIFIED_FDM_MATERIALS.map((mat, index) => (
               <button
                 type="button"
                 key={mat.name}
                 onClick={() => setFormData({ ...formData, material: mat.name })}
                 className={`text-left rounded-3xl p-6 border transition-all duration-300 flex flex-col justify-between ${
+                  index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+                } ${index === VERIFIED_FDM_MATERIALS.length - 1 ? 'sm:col-span-2' : ''} ${
                   formData.material === mat.name
                     ? 'bg-[#FAF7F2] border-[#242321] shadow-md ring-2 ring-[#242321]'
                     : 'bg-white/80 border-[#E8DCCB] hover:border-[#A58B70]'

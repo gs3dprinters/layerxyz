@@ -10,7 +10,7 @@ export const FAQS: FAQItem[] = [
     id: "pricing",
     question: "How much does 3D printing cost?",
     answer:
-      "Our 3D printing services start from ₹5/g for standard materials. Please note that this is a baseline starting price. Final project quotes depend on material selection (e.g. PLA / PLA PRO+, PETG, or custom finishing), overall geometry, print duration, internal density, required finishing, and quantity. Share your file or dimensions through our project form for an exact, itemized quote.",
+      "Our 3D printing services start from ₹5/g for standard materials. Please note that this is a baseline starting price. Final project quotes depend on material selection (e.g. PLA / PLA PRO+ and PETG from ₹5/g, ABS from ₹7/g, or custom finishing), overall geometry, print duration, internal density, required finishing, and quantity. Share your file or dimensions through our project form for an exact, itemized quote.",
   },
   {
     id: "print-from-image",

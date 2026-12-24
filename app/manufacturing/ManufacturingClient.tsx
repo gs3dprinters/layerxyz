@@ -68,6 +68,8 @@ const SERVICE_OPTIONS = [
   'Other Custom Requirement',
 ];
 
+const OTHER_MATERIAL = 'Other / Request Consultation';
+
 const DESIGN_AVAILABILITY_OPTIONS = [
   'I have 3D CAD / Mesh files (STL, STEP, STP, OBJ, 3MF)',
   'I have 2D technical drawings / dimension sketches',
@@ -270,12 +272,14 @@ export default function ManufacturingClient() {
               Production Materials
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {STUDIO_INFO.materialsSupported.map((mat) => (
+              {STUDIO_INFO.materialsSupported.map((mat) => {
+                const choice = mat.name === 'Project-Specific Filaments' ? OTHER_MATERIAL : mat.name;
+                return (
                 <div
                   key={mat.name}
-                  onClick={() => setFormData({ ...formData, materialPreference: mat.name })}
-                  className={`cursor-pointer p-6 rounded-2xl border transition-all ${
-                    formData.materialPreference === mat.name
+                  onClick={() => setFormData({ ...formData, materialPreference: choice })}
+                  className={`cursor-pointer sm:last:col-span-2 p-6 rounded-2xl border transition-all ${
+                    formData.materialPreference === choice
                       ? 'bg-[#FAF7F2] border-[#242321] ring-1 ring-[#242321]'
                       : 'bg-white/80 border-[#E8DCCB] hover:border-[#A58B70]'
                   }`}
@@ -285,7 +289,7 @@ export default function ManufacturingClient() {
                     <CheckCircle2
                       size={16}
                       className={
-                        formData.materialPreference === mat.name ? 'text-[#242321]' : 'text-[#D4C5B0]'
+                        formData.materialPreference === choice ? 'text-[#242321]' : 'text-[#D4C5B0]'
                       }
                     />
                   </div>
@@ -294,7 +298,8 @@ export default function ManufacturingClient() {
                   </span>
                   <p className="text-xs text-[#6F6B63] leading-relaxed">{mat.desc}</p>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -312,7 +317,7 @@ export default function ManufacturingClient() {
             <ul className="space-y-3 text-xs sm:text-sm text-[#F5F0E8] mb-8">
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 size={15} className="text-[#A58B70] flex-shrink-0" />
-                <span>Material selection (PLA, PLA+, PETG, or specialized)</span>
+                <span>Material selection (PLA, PLA+, PETG, ABS, or specialized)</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <CheckCircle2 size={15} className="text-[#A58B70] flex-shrink-0" />
@@ -461,7 +466,8 @@ export default function ManufacturingClient() {
                     <option value="PLA">PLA</option>
                     <option value="PLA+">PLA+</option>
                     <option value="PETG">PETG</option>
-                    <option value="Other / Request Consultation">Other / Recommend Best Material</option>
+                    <option value="ABS">ABS</option>
+                    <option value={OTHER_MATERIAL}>Other / Recommend Best Material</option>
                   </select>
                 </div>
 

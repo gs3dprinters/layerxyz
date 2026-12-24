@@ -26,7 +26,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: 'What materials do you support?',
-    a: 'Our primary production materials are PLA, PLA+ (for custom statues, gifts, and display objects) and PETG (for durable functional components and enclosures). Additional FDM materials can be evaluated upon request.',
+    a: 'Our primary production materials are PLA, PLA+ (for custom statues, gifts, and display objects), PETG (for durable functional components and enclosures) and ABS (for tough parts that need to handle more heat). Additional FDM materials can be evaluated upon request.',
   },
   {
     q: 'Can you manufacture products in bulk?',

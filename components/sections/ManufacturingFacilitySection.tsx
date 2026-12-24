@@ -96,7 +96,7 @@ export default function ManufacturingFacilitySection() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {STUDIO_INFO.materialsSupported.map((mat) => (
               <div key={mat.name} className="space-y-1.5">
                 <div className="flex items-center gap-2">
