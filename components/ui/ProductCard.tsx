@@ -133,6 +133,7 @@ export function ProductCard({ product }: ProductCardProps) {
               </span>
               {product.unitLabel && (
                 <span className="text-[11px] font-mono text-[#6F6B63]">
+                  {' '}
                   {product.unitLabel}
                 </span>
               )}

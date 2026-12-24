@@ -69,7 +69,7 @@ export default function Home() {
       {/* 9. Why Choose Layer XYZ? */}
       <WhyLayerxyzSection />
 
-      {/* 10. Testimonials (Verified Customer Reviews — Empty Ready) */}
+      {/* 10. Customer feedback invitation (until real reviews are added) */}
       <ReviewsSection />
 
       {/* 11. Final CTA: Have an Idea? Let's Make It Real. */}
