@@ -185,11 +185,10 @@ export function getCustomProjectWhatsAppUrl(data: {
  * Pre-filled WhatsApp link for an order priced on /instant-quote
  */
 export function getInstantQuoteWhatsAppUrl(data: {
-  rate: string;
   total: string;
   items: { fileName: string; details: string; price: string }[];
 }): string {
-  let text = `Hi LAYER XYZ, I would like to order this 3D print, priced on your website at ${data.rate} per gram:\n\n`;
+  let text = `Hi LAYER XYZ, I would like to order this 3D print, priced on your website:\n\n`;
   data.items.forEach((item, index) => {
     text += `${index + 1}. ${item.fileName}\n   ${item.details}\n   ${item.price}\n`;
   });

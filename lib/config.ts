@@ -107,11 +107,15 @@ export const STUDIO_INFO = {
   ],
 };
 
-/** Settings for the /instant-quote page. Change the rate here and the whole page follows. */
+/** Settings for the /instant-quote page. Change a rate here and the whole page follows. */
 export const INSTANT_QUOTE = {
-  ratePerGram: 5.5,
-  /** Grams per cm³ */
-  densities: { "PLA+": 1.24, PLA: 1.24, PETG: 1.27 },
+  /** Rate in rupees per gram, density in grams per cm³. The first one is preselected. */
+  materials: {
+    "PLA+": { ratePerGram: 5, density: 1.24 },
+    PLA: { ratePerGram: 5, density: 1.24 },
+    PETG: { ratePerGram: 5, density: 1.27 },
+    ABS: { ratePerGram: 7, density: 1.04 },
+  },
   /** Percent of the inside that is filled */
   infillOptions: [
     { value: 15, label: "15%", use: "Display pieces, gifts and statues" },

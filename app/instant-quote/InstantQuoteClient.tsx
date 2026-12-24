@@ -12,7 +12,7 @@ import {
   readModelFile,
   type ParsedModel,
 } from '@/lib/model-analysis';
-import { formatRupees, getPrintPrice, type MaterialName } from '@/lib/print-price';
+import { describeRates, formatRate, formatRupees, getPrintPrice, type MaterialName } from '@/lib/print-price';
 import { getInstantQuoteWhatsAppUrl, getWhatsAppUrl } from '@/lib/utils';
 
 const UploadedModelViewer = dynamic(() => import('@/components/3d/UploadedModelViewer'), {
@@ -24,8 +24,7 @@ const UNITS = [
   { label: 'cm', mm: 10 },
   { label: 'inch', mm: 25.4 },
 ];
-const MATERIALS = Object.keys(INSTANT_QUOTE.densities) as MaterialName[];
-const RATE = formatRupees(INSTANT_QUOTE.ratePerGram);
+const MATERIALS = Object.keys(INSTANT_QUOTE.materials) as MaterialName[];
 
 interface QuoteItem {
   id: number;
@@ -135,12 +134,11 @@ export default function InstantQuoteClient() {
   const openPicker = () => inputRef.current?.click();
 
   const orderUrl = getInstantQuoteWhatsAppUrl({
-    rate: RATE,
     total: formatRupees(total),
     items: priced.map(({ item, price }) => ({
       fileName: item.fileName,
       details: `${item.quantity} pc, ${item.material}, ${item.infill}% infill, ${price.sizeLabel}`,
-      price: `about ${price.gramsEach} g each, ${formatRupees(price.total)}`,
+      price: `about ${price.gramsEach} g each at ${formatRate(item.material)} per gram, ${formatRupees(price.total)}`,
     })),
   });
 
@@ -152,8 +150,8 @@ export default function InstantQuoteClient() {
             See your 3D print price
           </h1>
           <p className="text-base sm:text-lg text-[#5A564E] leading-relaxed">
-            Add your 3D model and we work out how much it will weigh when printed. You pay {RATE} for
-            each gram.
+            Add your 3D model and we work out how much it will weigh when printed. You pay{' '}
+            {describeRates()}.
           </p>
         </header>
 
@@ -320,6 +318,7 @@ export default function InstantQuoteClient() {
                     options={MATERIALS.map((name) => ({ value: name, label: name }))}
                     value={active.item.material}
                     onChange={(material) => update({ material })}
+                    hint={`${formatRate(active.item.material)} per gram`}
                   />
                   <ChoiceRow
                     legend="Strength (infill)"
@@ -360,7 +359,7 @@ export default function InstantQuoteClient() {
                       label="Estimated weight, each"
                       value={`${active.price.gramsEach} g`}
                     />
-                    <Line label={`Price each, at ${RATE} per gram`} value={formatRupees(active.price.priceEach)} />
+                    <Line label={`Price each, at ${formatRate(active.item.material)} per gram`} value={formatRupees(active.price.priceEach)} />
                     {items.length > 1 && (
                       <Line
                         label={`This model, quantity ${active.item.quantity}`}
@@ -400,7 +399,7 @@ export default function InstantQuoteClient() {
                 <h2 className="text-lg font-semibold mb-3">How the price is worked out</h2>
                 <p className="text-sm text-[#5A564E] leading-relaxed mb-5">
                   A print has a solid outer wall and a partly filled inside. We measure your model, estimate the
-                  plastic it needs, and multiply the weight by {RATE}. Choosing a stronger or larger print adds
+                  plastic it needs, and multiply the weight by the material’s rate per gram. Choosing a stronger or larger print adds
                   weight, so the price goes up with it.
                 </p>
                 <p className="text-sm text-[#5A564E] leading-relaxed">
