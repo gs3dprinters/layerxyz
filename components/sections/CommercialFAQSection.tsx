@@ -18,7 +18,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: 'Can I provide my own STL or 3MF file?',
-    a: 'Absolutely. If you already have a 3D model in .STL, .3MF, .STEP, .STP, or .OBJ format, you can upload it directly through our 3D Printing Services page or send it via WhatsApp. We will inspect the mesh geometry, verify printability, and provide a direct quote.',
+    a: 'Absolutely. If you already have a 3D model in .STL, .3MF, .STEP, .STP, or .OBJ format, you can send it to us on WhatsApp. For .STL, .3MF and .OBJ files you can also see the price straight away on our Instant Price page. We will inspect the mesh geometry, verify printability, and provide a direct quote.',
   },
   {
     q: 'Do you provide painting and finishing?',

@@ -11,16 +11,12 @@ import {
   Box,
   Lightbulb,
   CheckCircle2,
-  UploadCloud,
-  FileCode,
-  X,
-  Lock,
   ArrowRight,
   MessageCircle,
-  Check,
   AlertCircle,
 } from 'lucide-react';
 import { STUDIO_INFO } from '@/lib/config';
+import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
 import { getManufacturingWhatsAppUrl } from '@/lib/utils';
 
 const SERVICES = [
@@ -92,46 +88,10 @@ export default function ManufacturingClient() {
     projectDescription: '',
   });
 
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [fileError, setFileError] = useState('');
   const [formError, setFormError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submissionResult, setSubmissionResult] = useState<{
-    referenceId: string;
-    emailDelivered: boolean;
-    message: string;
-    oversizedFile?: boolean;
-  } | null>(null);
+  const [isOpened, setIsOpened] = useState(false);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFileError('');
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const ext = `.${file.name.split('.').pop()?.toLowerCase() || ''}`;
-    if (!STUDIO_INFO.acceptedUploadFormats.includes(ext)) {
-      setFileError(
-        `Unsupported format (${ext}). Supported: STL, STEP, STP, OBJ, 3MF, ZIP, PDF, PNG, JPG, WEBP.`
-      );
-      e.target.value = '';
-      return;
-    }
-
-    if (file.size > 100 * 1024 * 1024) {
-      setFileError('Maximum file size is 100MB. Larger assemblies can be shared via drive link or WhatsApp.');
-      e.target.value = '';
-      return;
-    }
-
-    setSelectedFile(file);
-  };
-
-  const removeFile = () => {
-    setSelectedFile(null);
-    setFileError('');
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
 
@@ -156,80 +116,20 @@ export default function ManufacturingClient() {
       return;
     }
 
-    setIsSubmitting(true);
-
-    try {
-      const payload = new FormData();
-      payload.append('enquiryType', 'manufacturing');
-      payload.append('fullName', formData.fullName.trim());
-      payload.append('companyName', formData.companyName.trim());
-      payload.append('email', formData.email.trim());
-      payload.append('whatsapp', formData.whatsapp.trim());
-      payload.append('serviceRequired', formData.serviceRequired);
-      payload.append('materialPreference', formData.materialPreference);
-      payload.append('estimatedQuantity', formData.estimatedQuantity.trim());
-      payload.append('designAvailability', formData.designAvailability);
-      payload.append('projectDescription', formData.projectDescription.trim());
-
-      const isOversized = Boolean(selectedFile && selectedFile.size > 4 * 1024 * 1024);
-      if (selectedFile) {
-        payload.append(
-          'attachedFileName',
-          `${selectedFile.name} (${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB)`
-        );
-        if (!isOversized) {
-          payload.append('file', selectedFile);
-        }
-      }
-
-      const res = await fetch('/api/manufacturing-enquiry', {
-        method: 'POST',
-        body: payload,
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        setFormError(data.message || 'Submission failed. Please check your inputs or use WhatsApp.');
-        setIsSubmitting(false);
-        return;
-      }
-
-      try {
-        const stored = JSON.parse(localStorage.getItem('layerxyz-manufacturing-enquiries') || '[]');
-        stored.push({
-          ...formData,
-          referenceId: data.referenceId,
-          fileName: selectedFile?.name || null,
-          submittedAt: new Date().toISOString(),
-        });
-        localStorage.setItem('layerxyz-manufacturing-enquiries', JSON.stringify(stored));
-      } catch {
-        // Ignore storage errors
-      }
-
-      setSubmissionResult({
-        referenceId: data.referenceId,
-        emailDelivered: Boolean(data.emailDelivered),
-        message: data.message,
-        oversizedFile: isOversized,
-      });
-    } catch {
-      setFormError('Network error submitting form. Please retry or send your details via WhatsApp.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    openWhatsApp(whatsappUrl, 'manufacturing');
+    setIsOpened(true);
   };
 
   const whatsappUrl = getManufacturingWhatsAppUrl({
-    referenceId: submissionResult?.referenceId,
     fullName: formData.fullName,
     companyName: formData.companyName,
+    email: formData.email,
+    phone: formData.whatsapp,
     serviceRequired: formData.serviceRequired,
     materialPreference: formData.materialPreference,
     estimatedQuantity: formData.estimatedQuantity,
     designAvailability: formData.designAvailability,
     description: formData.projectDescription,
-    fileName: selectedFile?.name,
   });
 
   return (
@@ -438,45 +338,12 @@ export default function ManufacturingClient() {
       {/* MANUFACTURING ENQUIRY FORM */}
       <section id="enquiry-form" className="py-20 sm:py-24 px-6 sm:px-10 lg:px-16 scroll-mt-24">
         <div className="max-w-4xl mx-auto bg-[#FAF7F2] rounded-3xl p-7 sm:p-12 border border-[#E8DCCB] shadow-xs">
-          {submissionResult ? (
-            <div className="text-center py-8 max-w-xl mx-auto">
-              <div className="w-16 h-16 rounded-full bg-[#242321] text-[#F5F0E8] flex items-center justify-center mx-auto mb-6">
-                <Check size={28} />
-              </div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#A58B70] block mb-2 font-semibold">
-                REFERENCE ID: {submissionResult.referenceId}
-              </span>
-              <h2 className="text-3xl font-sans font-semibold text-[#242321] mb-4">
-                Manufacturing Enquiry Submitted
-              </h2>
-              <p className="text-sm text-[#5A564E] leading-relaxed mb-6">
-                {submissionResult.message}
-              </p>
-              {submissionResult.oversizedFile && selectedFile && (
-                <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 text-left">
-                  <strong>Large CAD File Note:</strong> Your file (<code>{selectedFile.name}</code>) exceeds 4MB direct web attachment limits, so we logged its name and specs with your enquiry. Please tap below to share the CAD file directly via WhatsApp or cloud link.
-                </div>
-              )}
-
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#25D366] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#20ba59] transition-colors shadow-sm"
-                >
-                  <MessageCircle size={16} />
-                  <span>Follow Up / Send Files on WhatsApp</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setSubmissionResult(null)}
-                  className="inline-flex items-center justify-center px-6 py-4 rounded-full border border-[#D4C5B0] text-xs font-mono uppercase tracking-wider text-[#242321] hover:border-[#242321] transition-colors"
-                >
-                  Submit Another Enquiry
-                </button>
-              </div>
-            </div>
+          {isOpened ? (
+            <WhatsAppNextStep
+              url={whatsappUrl}
+              attach="any CAD files or drawings"
+              onEdit={() => setIsOpened(false)}
+            />
           ) : (
             <form onSubmit={handleSubmit} className="space-y-7" noValidate>
               <div>
@@ -487,7 +354,7 @@ export default function ManufacturingClient() {
                   Request a Manufacturing Quote
                 </h2>
                 <p className="text-xs sm:text-sm text-[#6F6B63]">
-                  Submit CAD files, technical drawings, or component requirements below. Our engineering team reviews every submission manually.
+                  Describe what you need and we open WhatsApp with your details ready to send. Our engineering team reviews every submission manually.
                 </p>
               </div>
 
@@ -649,88 +516,20 @@ export default function ManufacturingClient() {
                 />
               </div>
 
-              {/* Row 6: Secure File Upload */}
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold mb-2">
-                  Upload 3D CAD Files, Technical Drawings or Reference Images (Optional)
-                </label>
-
-                {selectedFile ? (
-                  <div className="flex items-center justify-between p-4 bg-white rounded-2xl border border-[#E8DCCB]">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <FileCode size={22} className="text-[#242321] flex-shrink-0" />
-                      <div className="min-w-0">
-                        <span className="text-sm font-semibold text-[#242321] block truncate">
-                          {selectedFile.name}
-                        </span>
-                        <span className="text-xs text-[#6F6B63]">
-                          {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB
-                          {selectedFile.size > 4 * 1024 * 1024
-                            ? ' — Exceeds 4MB web upload limit; metadata logs on submit and file can be sent via WhatsApp'
-                            : ' — Ready for confidential attachment'}
-                        </span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={removeFile}
-                      className="p-2 text-[#6F6B63] hover:text-red-600 transition-colors flex-shrink-0"
-                      aria-label="Remove uploaded file"
-                    >
-                      <X size={18} />
-                    </button>
-                  </div>
-                ) : (
-                  <label className="flex flex-col items-center justify-center p-7 bg-white rounded-2xl border-2 border-dashed border-[#D4C5B0] hover:border-[#242321] transition-colors cursor-pointer text-center">
-                    <UploadCloud size={28} className="text-[#8C8275] mb-2" />
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold">
-                      Select CAD File or Drawing
-                    </span>
-                    <span className="text-[11px] text-[#6F6B63] mt-1">
-                      Supported: STL, STEP, STP, OBJ, 3MF, PDF, PNG, JPG, WEBP, ZIP
-                    </span>
-                    <input
-                      type="file"
-                      accept=".stl,.step,.stp,.obj,.3mf,.zip,.pdf,.png,.jpg,.jpeg,.webp"
-                      onChange={handleFileChange}
-                      className="hidden"
-                    />
-                  </label>
-                )}
-
-                {fileError && (
-                  <p className="text-xs text-red-600 mt-2">{fileError}</p>
-                )}
-
-                {/* Confidentiality & Privacy Notice */}
-                <div className="mt-3 p-3.5 rounded-xl bg-white/70 border border-[#E8DCCB] flex items-start gap-2.5 text-[11px] text-[#6F6B63] leading-relaxed">
-                  <Lock size={14} className="text-[#242321] mt-0.5 flex-shrink-0" />
-                  <span>
-                    <strong className="text-[#242321]">Confidential Project File Privacy:</strong> Your CAD files, drawings, and project specifications are treated as strictly confidential. Uploaded files are never stored in public folders or exposed publicly, and are reviewed exclusively by our studio engineering desk.
-                  </span>
-                </div>
-              </div>
+              <AttachInWhatsAppNote>
+                You attach CAD files, drawings or photos in WhatsApp. We keep your files and project details
+                confidential.
+              </AttachInWhatsAppNote>
 
               {/* Submit Controls */}
               <div className="pt-4 border-t border-[#E8DCCB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors shadow-sm disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors shadow-sm"
                 >
-                  <span>{isSubmitting ? 'Submitting Confidentially...' : 'Submit Manufacturing Enquiry'}</span>
-                  <ArrowRight size={14} />
+                  <MessageCircle size={16} />
+                  <span>Continue on WhatsApp</span>
                 </button>
-
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 text-xs font-mono text-[#242321] hover:text-[#49392E] transition-colors"
-                >
-                  <MessageCircle size={15} className="text-[#25D366]" />
-                  <span>Or chat directly on WhatsApp →</span>
-                </a>
               </div>
             </form>
           )}

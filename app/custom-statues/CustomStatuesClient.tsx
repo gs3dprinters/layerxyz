@@ -3,19 +3,17 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import {
-  UploadCloud,
-  Check,
   ArrowRight,
   MessageCircle,
   Sparkles,
   ShieldCheck,
-  X,
   AlertCircle,
   CheckCircle2,
   Ruler,
   Palette,
   Truck,
 } from 'lucide-react';
+import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
 import { getCustomStatueWhatsAppUrl, formatPrice } from '@/lib/utils';
 import { STUDIO_INFO } from '@/lib/config';
 
@@ -112,11 +110,6 @@ const FINISHING_EXAMPLES = [
   },
 ];
 
-interface UploadedPhoto {
-  file: File;
-  preview: string;
-}
-
 export default function CustomStatuesClient() {
   const [formData, setFormData] = useState({
     statueType: 'Custom Human Statue',
@@ -131,47 +124,10 @@ export default function CustomStatuesClient() {
     notes: '',
   });
 
-  const [photos, setPhotos] = useState<UploadedPhoto[]>([]);
-  const [isDragging, setIsDragging] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isOpened, setIsOpened] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [submissionResult, setSubmissionResult] = useState<{
-    referenceId: string;
-    message: string;
-  } | null>(null);
 
-  const processFiles = (incomingFiles: FileList | null) => {
-    if (!incomingFiles || incomingFiles.length === 0) return;
-
-    const nextPhotos: UploadedPhoto[] = [...photos];
-    for (const file of Array.from(incomingFiles)) {
-      if (nextPhotos.length >= 4) {
-        setErrorMsg('You can attach up to 4 reference photographs per enquiry (additional images can be shared on WhatsApp).');
-        break;
-      }
-      if (!file.type.startsWith('image/')) {
-        setErrorMsg(`"${file.name}" is not a supported image format (JPG, PNG, WEBP).`);
-        continue;
-      }
-      if (file.size > 15 * 1024 * 1024) {
-        setErrorMsg(`"${file.name}" exceeds 15MB. Please choose a compressed image or share via WhatsApp.`);
-        continue;
-      }
-      const preview = URL.createObjectURL(file);
-      nextPhotos.push({ file, preview });
-    }
-    setPhotos(nextPhotos);
-  };
-
-  const removePhoto = (index: number) => {
-    setPhotos((prev) => {
-      const target = prev[index];
-      if (target) URL.revokeObjectURL(target.preview);
-      return prev.filter((_, i) => i !== index);
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -188,69 +144,11 @@ export default function CustomStatuesClient() {
       return;
     }
 
-    setIsSubmitting(true);
-
-    const heightDisplay =
-      formData.height === 'Custom Size' && formData.customHeight
-        ? `Custom (${formData.customHeight})`
-        : formData.height;
-
-    try {
-      const payload = new FormData();
-      payload.append('enquiryType', 'custom-statue');
-      payload.append('fullName', formData.name.trim());
-      payload.append('whatsapp', formData.phone.trim());
-      payload.append('email', formData.email.trim());
-      payload.append('serviceRequired', formData.statueType);
-      payload.append('statueSize', heightDisplay);
-      payload.append('finishPreference', formData.finish);
-      payload.append('deliveryLocation', formData.location.trim());
-      payload.append(
-        'projectDescription',
-        `${formData.notes.trim() || 'No extra notes'}${
-          formData.budget ? ` | Budget: ${formData.budget}` : ''
-        } | Reference photos selected: ${
-          photos.length > 0 ? photos.map((p) => p.file.name).join(', ') : 'None attached in form'
-        }`
-      );
-
-      // Attach primary photo directly if within serverless 4MB payload window
-      const firstPhoto = photos[0]?.file;
-      if (photos.length > 0) {
-        payload.append(
-          'attachedFileName',
-          photos.map((p) => `${p.file.name} (${(p.file.size / 1024).toFixed(0)}KB)`).join('; ')
-        );
-        if (firstPhoto && firstPhoto.size <= 3.5 * 1024 * 1024) {
-          payload.append('file', firstPhoto);
-        }
-      }
-
-      const res = await fetch('/api/manufacturing-enquiry', {
-        method: 'POST',
-        body: payload,
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        setErrorMsg(data.message || 'Unable to submit right now. Please message us on WhatsApp.');
-        setIsSubmitting(false);
-        return;
-      }
-
-      setSubmissionResult({
-        referenceId: data.referenceId,
-        message: data.message,
-      });
-    } catch {
-      setErrorMsg('Network issue submitting enquiry. Please send your enquiry via WhatsApp directly.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    openWhatsApp(whatsappUrl, 'custom-statues');
+    setIsOpened(true);
   };
 
   const whatsappUrl = getCustomStatueWhatsAppUrl({
-    referenceId: submissionResult?.referenceId,
     name: formData.name,
     phone: formData.phone,
     email: formData.email,
@@ -262,7 +160,6 @@ export default function CustomStatuesClient() {
     finish: formData.finish,
     location: formData.location,
     budget: formData.budget,
-    photoNames: photos.map((p) => p.file.name),
     notes: formData.notes,
   });
 
@@ -588,40 +485,12 @@ export default function CustomStatuesClient() {
           id="statue-enquiry"
           className="max-w-4xl mx-auto bg-[#FAF7F2] rounded-3xl p-7 sm:p-12 border border-[#E8DCCB] shadow-xs scroll-mt-24"
         >
-          {submissionResult ? (
-            <div className="text-center py-8 max-w-lg mx-auto">
-              <div className="w-16 h-16 rounded-full bg-[#242321] text-[#F5F0E8] flex items-center justify-center mx-auto mb-6">
-                <Check size={28} />
-              </div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#A58B70] block mb-2 font-semibold">
-                REFERENCE ID: {submissionResult.referenceId}
-              </span>
-              <h2 className="text-3xl font-sans font-semibold text-[#242321] mb-4">
-                Statue Enquiry Received
-              </h2>
-              <p className="text-sm text-[#5A564E] leading-relaxed mb-8">
-                We received your request for a <strong>{formData.statueType}</strong> ({formData.height}, {formData.finish}). Click below to share your reference photos and confirm quotation details on WhatsApp.
-              </p>
-
-              <div className="space-y-3">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] text-white font-medium rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#20ba59] transition-all shadow-sm"
-                >
-                  <MessageCircle size={17} />
-                  <span>Send Photos &amp; Chat on WhatsApp</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setSubmissionResult(null)}
-                  className="w-full py-3 text-xs font-mono text-[#6F6B63] hover:text-[#242321]"
-                >
-                  Submit another enquiry
-                </button>
-              </div>
-            </div>
+          {isOpened ? (
+            <WhatsAppNextStep
+              url={whatsappUrl}
+              attach="your reference photos"
+              onEdit={() => setIsOpened(false)}
+            />
           ) : (
             <form onSubmit={handleSubmit} className="space-y-7" noValidate>
               <div>
@@ -629,7 +498,8 @@ export default function CustomStatuesClient() {
                   Custom Statue Enquiry Form
                 </h2>
                 <p className="text-xs sm:text-sm text-[#6F6B63]">
-                  Share reference photographs, preferred statue size ({formData.height}), and finish ({formData.finish}). Your enquiry sends directly to our studio and pre-fills WhatsApp with all parameters.
+                  Tell us about your statue. We open WhatsApp with your details ready to send, including your size
+                  ({formData.height}) and finish ({formData.finish}).
                 </p>
               </div>
 
@@ -724,78 +594,10 @@ export default function CustomStatuesClient() {
                 </div>
               )}
 
-              {/* Improved Multi-Photo Upload with Drag & Drop */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold">
-                    Upload Reference Photographs (Up to 4 Angles)
-                  </label>
-                  <span className="text-[11px] font-mono text-[#6F6B63]">
-                    {photos.length}/4 selected
-                  </span>
-                </div>
-
-                <label
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setIsDragging(true);
-                  }}
-                  onDragLeave={() => setIsDragging(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setIsDragging(false);
-                    processFiles(e.dataTransfer.files);
-                  }}
-                  className={`flex flex-col items-center justify-center p-7 rounded-2xl border-2 border-dashed transition-colors cursor-pointer text-center ${
-                    isDragging
-                      ? 'bg-[#E8DCCB]/40 border-[#242321]'
-                      : 'bg-white border-[#D4C5B0] hover:border-[#242321]'
-                  }`}
-                >
-                  <UploadCloud size={28} className="text-[#8C8275] mb-2" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold">
-                    Drag &amp; drop photos here, or click to select
-                  </span>
-                  <span className="text-[11px] text-[#6F6B63] mt-1">
-                    Tip: Clear front view + side profile + attire reference helps achieve best facial likeness.
-                  </span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    onChange={(e) => processFiles(e.target.files)}
-                    className="hidden"
-                  />
-                </label>
-
-                {photos.length > 0 && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
-                    {photos.map((item, index) => (
-                      <div
-                        key={item.preview}
-                        className="relative bg-white p-2 rounded-2xl border border-[#E8DCCB]"
-                      >
-                        <img
-                          src={item.preview}
-                          alt={`Reference ${index + 1}`}
-                          className="w-full h-28 object-cover rounded-xl"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => removePhoto(index)}
-                          className="absolute -top-2 -right-2 bg-[#242321] text-white p-1 rounded-full shadow-sm hover:bg-red-600"
-                          aria-label={`Remove photo ${index + 1}`}
-                        >
-                          <X size={13} />
-                        </button>
-                        <span className="block text-[10px] font-mono text-[#6F6B63] mt-1.5 truncate">
-                          {item.file.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <AttachInWhatsAppNote>
+                You attach your reference photos in WhatsApp. A clear front view, a side view and a photo of the
+                clothing give the best likeness.
+              </AttachInWhatsAppNote>
 
               {/* Finishing Preference Selector */}
               <div>
@@ -851,22 +653,11 @@ export default function CustomStatuesClient() {
               <div className="pt-4 border-t border-[#E8DCCB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors shadow-sm disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#242321] text-[#F5F0E8] text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors shadow-sm"
                 >
-                  <span>{isSubmitting ? 'Submitting...' : 'Submit Statue Enquiry'}</span>
-                  <ArrowRight size={14} />
+                  <MessageCircle size={16} />
+                  <span>Continue on WhatsApp</span>
                 </button>
-
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 text-xs font-mono text-[#242321] hover:text-[#49392E]"
-                >
-                  <MessageCircle size={15} className="text-[#25D366]" />
-                  <span>Send full details via WhatsApp →</span>
-                </a>
               </div>
             </form>
           )}

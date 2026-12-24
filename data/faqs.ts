@@ -28,7 +28,7 @@ export const FAQS: FAQItem[] = [
     id: "file-formats",
     question: "What 3D file formats do you accept?",
     answer:
-      "We accept industry-standard mesh formats including STL, OBJ, and 3MF, as well as engineering CAD solids like STEP, STP, and IGES. You can also upload archives (.ZIP) containing multiple components or reference PDFs/images.",
+      "We accept industry-standard mesh formats including STL, OBJ, and 3MF, as well as engineering CAD solids like STEP, STP, and IGES. You can also send archives (.ZIP) containing multiple components or reference PDFs/images.",
   },
   {
     id: "finishing-services",

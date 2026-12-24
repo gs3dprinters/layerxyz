@@ -4,7 +4,7 @@ import ThreeDPrintingClient from './ThreeDPrintingClient';
 export const metadata: Metadata = {
   title: '3D Printing Services Starting at ₹5/gram | LAYER XYZ Tiruppur',
   description:
-    'FDM 3D printing services starting at ₹5/gram in PLA, PLA+, and PETG. Upload STL, 3MF, STEP, or OBJ files for prototypes and batch manufacturing at our Tiruppur studio.',
+    'FDM 3D printing services starting at ₹5/gram in PLA, PLA+, and PETG. Send us STL, 3MF, STEP, or OBJ files for prototypes and batch manufacturing at our Tiruppur studio.',
   alternates: {
     canonical: 'https://layerxyz.vercel.app/3d-printing',
   },

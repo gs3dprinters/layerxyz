@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { submitQuote } from '@/lib/api';
-import { getWhatsAppUrl } from '@/lib/utils';
-import { UploadCloud, Check, ArrowRight, Layers, Ruler, Sparkles, Send, FileText } from 'lucide-react';
+import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
+import { getCustomProjectWhatsAppUrl } from '@/lib/utils';
+import { MessageCircle, Layers, Ruler, Sparkles, Send, FileText } from 'lucide-react';
 import { MATERIALS } from '@/data/materials';
 
 const PROCESS_STAGES = [
@@ -58,13 +58,20 @@ const SIZES = [
   'Custom Dimensions',
 ];
 
+const REFERENCES = [
+  '3D model file',
+  'Photographs',
+  'Sketch or drawing',
+  'Only an idea so far',
+];
+
 const DEADLINES = ['Standard Timeline', 'Within 2–3 Weeks', 'Within 1 Month', 'Urgent Inquiry'];
 
 export default function CustomProjectPage() {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     projectType: '',
-    file: null as File | null,
+    reference: '',
     size: '',
     customDimensions: '',
     material: '',
@@ -77,63 +84,37 @@ export default function CustomProjectPage() {
     email: '',
     phone: '',
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [isOpened, setIsOpened] = useState(false);
 
   const totalSteps = 5;
 
   const handleNext = () => setStep(s => Math.min(totalSteps, s + 1));
   const handlePrev = () => setStep(s => Math.max(1, s - 1));
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setFormData({ ...formData, file: e.target.files[0] });
-    }
-  };
+  const whatsappUrl = getCustomProjectWhatsAppUrl({
+    ...formData,
+    size: formData.size === 'Custom Dimensions' ? formData.customDimensions || formData.size : formData.size,
+  });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      await submitQuote(formData);
-      setIsSuccess(true);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setIsSubmitting(false);
-    }
+    openWhatsApp(whatsappUrl, 'custom-project');
+    setIsOpened(true);
   };
 
   const updateField = (field: keyof typeof formData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  if (isSuccess) {
+  if (isOpened) {
     return (
       <div className="min-h-screen bg-[#F4F1EA] flex flex-col items-center justify-center p-6 pt-32">
-        <div className="bg-white p-10 sm:p-14 rounded-3xl max-w-lg w-full text-center border border-[#E8E5DE] shadow-sm">
-          <div className="w-16 h-16 bg-[#171716] text-[#F4F1EA] rounded-full flex items-center justify-center mx-auto mb-6">
-            <Check size={28} />
-          </div>
-          <span className="text-[11px] font-mono tracking-widest uppercase text-[#8E8B83] block mb-2">
-            COMMISSION INQUIRY RECEIVED
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-sans font-semibold text-[#171716] mb-3">
-            Quote request submitted.
-          </h2>
-          <p className="text-sm text-[#6F6B63] mb-8 leading-relaxed">
-            Our studio will review your project parameters and get in touch with feasibility, pricing, and timeline guidance.
-          </p>
-          <div className="space-y-3">
-            <a 
-              href={getWhatsAppUrl(`Hi Layerxyz studio, I have just submitted a custom commission request for ${formData.projectType || 'a custom project'}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full bg-[#181817] text-[#F4F1EA] px-8 py-4 rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#2A2A28] transition-colors shadow-xs"
-            >
-              Follow up on WhatsApp →
-            </a>
-          </div>
+        <div className="bg-white px-6 sm:px-10 rounded-3xl max-w-xl w-full border border-[#E8E5DE] shadow-sm">
+          <WhatsAppNextStep
+            url={whatsappUrl}
+            attach={formData.reference && formData.reference !== REFERENCES[3] ? 'your files or photos' : undefined}
+            onEdit={() => setIsOpened(false)}
+          />
         </div>
       </div>
     );
@@ -213,7 +194,7 @@ export default function CustomProjectPage() {
               <span>Step {step} of {totalSteps}</span>
               <span>
                 {step === 1 && 'Object Type'}
-                {step === 2 && 'Reference File'}
+                {step === 2 && 'References'}
                 {step === 3 && 'Scale & Material'}
                 {step === 4 && 'Details & Timeline'}
                 {step === 5 && 'Contact & Summary'}
@@ -268,58 +249,28 @@ export default function CustomProjectPage() {
                         STAGE 02
                       </span>
                       <h2 className="text-2xl font-sans font-semibold text-[#171716]">
-                        Share reference files or 3D data
+                        What can you share with us?
                       </h2>
-                      <p className="text-xs text-[#6F6B63] mt-1">
-                        Supported: .stl, .obj, .3mf, .step, .zip, .jpg, .png, .pdf
-                      </p>
                     </div>
-                    
-                    <div className="border-2 border-dashed border-[#E8E5DE] rounded-2xl p-10 text-center hover:border-[#171716] transition-colors relative bg-[#FAFAF8]">
-                      <input 
-                        type="file" 
-                        onChange={handleFileChange} 
-                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      />
-                      {formData.file ? (
-                        <div className="flex flex-col items-center gap-3">
-                          <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-xs border border-[#E8E5DE]">
-                            <Check className="text-[#171716]" size={20} />
-                          </div>
-                          <div>
-                            <p className="font-medium text-sm text-[#171716]">{formData.file.name}</p>
-                            <p className="text-xs text-[#6F6B63]">{(formData.file.size / 1024 / 1024).toFixed(2)} MB</p>
-                          </div>
-                          <button 
-                            type="button"
-                            onClick={(e) => { e.preventDefault(); updateField('file', null); }}
-                            className="text-xs text-red-600 hover:underline z-10 relative mt-1"
-                          >
-                            Remove file
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col items-center gap-3">
-                          <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-xs border border-[#E8E5DE]">
-                            <UploadCloud className="text-[#171716]" size={20} />
-                          </div>
-                          <p className="font-medium text-sm text-[#171716]">Drop your reference or model here</p>
-                          <span className="px-5 py-2 bg-white border border-[#E8E5DE] rounded-full text-xs font-mono uppercase tracking-wider text-[#171716]">
-                            Browse Files
-                          </span>
-                        </div>
-                      )}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {REFERENCES.map(reference => (
+                        <button
+                          key={reference}
+                          type="button"
+                          onClick={() => updateField('reference', reference)}
+                          className={`p-4 text-left rounded-2xl border transition-all ${
+                            formData.reference === reference
+                              ? 'border-[#171716] bg-[#171716] text-[#F4F1EA] shadow-xs'
+                              : 'border-[#E8E5DE] bg-white hover:border-[#D4D0C8] text-[#171716]'
+                          }`}
+                        >
+                          <span className="text-sm font-medium block">{reference}</span>
+                        </button>
+                      ))}
                     </div>
-                    
-                    <div className="text-center">
-                      <button 
-                        type="button"
-                        onClick={handleNext} 
-                        className="text-xs font-mono uppercase tracking-wider text-[#6F6B63] hover:text-[#171716] underline underline-offset-4"
-                      >
-                        Don&apos;t have a file yet? Skip this step →
-                      </button>
-                    </div>
+                    <AttachInWhatsAppNote>
+                      You attach files and photos in WhatsApp at the end. Your details are filled in for you.
+                    </AttachInWhatsAppNote>
                   </div>
                 )}
 
@@ -458,7 +409,7 @@ export default function CustomProjectPage() {
                       <span className="text-[10px] font-mono uppercase tracking-widest text-[#8E8B83] block mb-1">
                         STAGE 05
                       </span>
-                      <h2 className="text-2xl font-sans font-semibold text-[#171716]">Contact Details & Submission</h2>
+                      <h2 className="text-2xl font-sans font-semibold text-[#171716]">Your contact details</h2>
                     </div>
 
                     <div className="space-y-4">
@@ -538,11 +489,11 @@ export default function CustomProjectPage() {
                 <button 
                   type="button"
                   onClick={handleSubmit}
-                  disabled={isSubmitting || !formData.name || !formData.email}
+                  disabled={!formData.name || !formData.email}
                   className="px-8 py-3.5 bg-[#181817] text-[#F4F1EA] rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#2A2A28] transition-colors disabled:opacity-40 shadow-xs flex items-center gap-2"
                 >
-                  {isSubmitting ? 'SUBMITTING...' : 'REQUEST A QUOTE'}
-                  <ArrowRight size={14} />
+                  <MessageCircle size={16} />
+                  Continue on WhatsApp
                 </button>
               )}
             </div>

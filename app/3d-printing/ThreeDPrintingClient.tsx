@@ -3,18 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  UploadCloud,
-  Check,
   ArrowRight,
   MessageCircle,
   Cpu,
   ShieldCheck,
-  FileCode,
-  X,
-  Lock,
   AlertCircle,
   CheckCircle2,
 } from 'lucide-react';
+import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
 import { getPrintingQuoteWhatsAppUrl } from '@/lib/utils';
 import { STUDIO_INFO } from '@/lib/config';
 
@@ -59,45 +55,10 @@ export default function ThreeDPrintingClient() {
     notes: '',
   });
 
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [fileError, setFileError] = useState('');
   const [formError, setFormError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submissionResult, setSubmissionResult] = useState<{
-    referenceId: string;
-    message: string;
-    oversizedFile?: boolean;
-  } | null>(null);
+  const [isOpened, setIsOpened] = useState(false);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFileError('');
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const ext = `.${file.name.split('.').pop()?.toLowerCase() || ''}`;
-    if (!STUDIO_INFO.acceptedUploadFormats.includes(ext)) {
-      setFileError(
-        `Unsupported file format (${ext}). Supported: STL, STEP, STP, OBJ, 3MF, ZIP, PDF, PNG, JPG, WEBP.`
-      );
-      e.target.value = '';
-      return;
-    }
-
-    if (file.size > 100 * 1024 * 1024) {
-      setFileError('File exceeds 100MB. Please share large archives directly via WhatsApp or cloud link.');
-      e.target.value = '';
-      return;
-    }
-
-    setSelectedFile(file);
-  };
-
-  const removeFile = () => {
-    setSelectedFile(null);
-    setFileError('');
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
 
@@ -110,62 +71,14 @@ export default function ThreeDPrintingClient() {
       return;
     }
 
-    setIsSubmitting(true);
-
-    try {
-      const payload = new FormData();
-      payload.append('enquiryType', '3d-printing');
-      payload.append('fullName', formData.name.trim());
-      payload.append('whatsapp', formData.phone.trim());
-      payload.append('email', formData.email.trim());
-      payload.append('serviceRequired', 'FDM 3D Printing Service');
-      payload.append('materialPreference', formData.material);
-      payload.append('estimatedQuantity', formData.quantity.trim() || '1');
-      payload.append(
-        'projectDescription',
-        `Dimensions: ${formData.dimensions || 'Not specified'} | Timeline: ${formData.deadline} | Notes: ${
-          formData.notes || 'None'
-        }`
-      );
-
-      const isOversized = Boolean(selectedFile && selectedFile.size > 4 * 1024 * 1024);
-      if (selectedFile) {
-        payload.append(
-          'attachedFileName',
-          `${selectedFile.name} (${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB)`
-        );
-        if (!isOversized) {
-          payload.append('file', selectedFile);
-        }
-      }
-
-      const res = await fetch('/api/manufacturing-enquiry', {
-        method: 'POST',
-        body: payload,
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        setFormError(data.message || 'Unable to submit request right now. Please try WhatsApp.');
-        setIsSubmitting(false);
-        return;
-      }
-
-      setSubmissionResult({
-        referenceId: data.referenceId,
-        message: data.message,
-        oversizedFile: isOversized,
-      });
-    } catch {
-      setFormError('Network issue submitting request. Please contact us on WhatsApp directly.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    openWhatsApp(generatedWhatsAppUrl, '3d-printing');
+    setIsOpened(true);
   };
 
   const generatedWhatsAppUrl = getPrintingQuoteWhatsAppUrl({
     name: formData.name,
-    fileType: selectedFile ? selectedFile.name : '3D files ready to share',
+    phone: formData.phone,
+    email: formData.email,
     material: formData.material,
     quantity: formData.quantity,
     dimensions: formData.dimensions,
@@ -186,7 +99,7 @@ export default function ThreeDPrintingClient() {
             3D PRINTING SERVICES
           </h1>
           <p className="text-base sm:text-lg text-[#5A564E] leading-relaxed mb-8">
-            Precision FDM 3D printing designed and produced in our Tiruppur studio. Upload your 3D models or CAD files for single prototypes or scalable batch runs.
+            Precision FDM 3D printing designed and produced in our Tiruppur studio. Send us your 3D models or CAD files for single prototypes or scalable batch runs.
           </p>
 
           {/* Prominent Pricing Callout & Request a Quote CTA */}
@@ -324,46 +237,12 @@ export default function ThreeDPrintingClient() {
           id="quote-form"
           className="bg-[#FAF7F2] rounded-3xl p-7 sm:p-12 border border-[#E8DCCB] shadow-xs scroll-mt-24"
         >
-          {submissionResult ? (
-            <div className="text-center py-8 max-w-lg mx-auto">
-              <div className="w-16 h-16 rounded-full bg-[#242321] text-[#F5F0E8] flex items-center justify-center mx-auto mb-6">
-                <Check size={28} />
-              </div>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#A58B70] block mb-2 font-semibold">
-                REFERENCE ID: {submissionResult.referenceId}
-              </span>
-              <h2 className="text-3xl font-sans font-semibold text-[#242321] mb-4">
-                Quotation Request Logged
-              </h2>
-              <p className="text-sm text-[#5A564E] leading-relaxed mb-6">
-                Thank you, <strong>{formData.name}</strong>. Your request for <strong>{formData.quantity}</strong> unit(s) in <strong>{formData.material}</strong> has been logged for review.
-              </p>
-              {submissionResult.oversizedFile && selectedFile && (
-                <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 text-left">
-                  <strong>Large File Note:</strong> <code>{selectedFile.name}</code> exceeds the 4MB web upload limit, so we recorded its filename. Please use WhatsApp below to send the heavy CAD file directly.
-                </div>
-              )}
-
-              <div className="space-y-3">
-                <a
-                  href={generatedWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] text-white font-medium rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#20ba59] transition-all shadow-sm"
-                >
-                  <MessageCircle size={18} />
-                  <span>Send Files &amp; Confirm on WhatsApp</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => setSubmissionResult(null)}
-                  className="w-full inline-flex items-center justify-center px-6 py-3 text-xs font-mono text-[#6F6B63] hover:text-[#242321] transition-colors"
-                >
-                  Submit another quotation request
-                </button>
-              </div>
-            </div>
+          {isOpened ? (
+            <WhatsAppNextStep
+              url={generatedWhatsAppUrl}
+              attach="your 3D model"
+              onEdit={() => setIsOpened(false)}
+            />
           ) : (
             <form onSubmit={handleSubmit} className="space-y-7" noValidate>
               <div>
@@ -371,7 +250,7 @@ export default function ThreeDPrintingClient() {
                   Request a 3D Printing Quotation
                 </h2>
                 <p className="text-xs sm:text-sm text-[#6F6B63]">
-                  Attach your 3D model or dimensions. All quotes are reviewed manually before production based on weight, geometry, material, and finishing needs.
+                  Fill this in and we open WhatsApp with your details ready to send. All quotes are reviewed manually before production based on weight, geometry, material, and finishing needs.
                 </p>
               </div>
 
@@ -426,61 +305,12 @@ export default function ThreeDPrintingClient() {
                 </div>
               </div>
 
-              {/* Secure File Attachment Upload */}
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold mb-2">
-                  Attach 3D Model (.STL, .3MF, .STEP, .STP, .OBJ, .ZIP)
-                </label>
-
-                {selectedFile ? (
-                  <div className="flex items-center justify-between p-4 bg-white rounded-2xl border border-[#E8DCCB]">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <FileCode size={22} className="text-[#242321] flex-shrink-0" />
-                      <div className="min-w-0">
-                        <span className="text-sm font-semibold text-[#242321] block truncate">
-                          {selectedFile.name}
-                        </span>
-                        <span className="text-xs text-[#6F6B63]">
-                          {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB
-                        </span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={removeFile}
-                      className="p-1.5 text-[#6F6B63] hover:text-red-600 transition-colors"
-                      aria-label="Remove file"
-                    >
-                      <X size={18} />
-                    </button>
-                  </div>
-                ) : (
-                  <label className="flex flex-col items-center justify-center p-7 bg-white rounded-2xl border-2 border-dashed border-[#D4C5B0] hover:border-[#242321] transition-colors cursor-pointer text-center">
-                    <UploadCloud size={28} className="text-[#8C8275] mb-2" />
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold">
-                      Click to browse your 3D model or drawing
-                    </span>
-                    <span className="text-[11px] text-[#6F6B63] mt-1">
-                      STL, 3MF, STEP, STP, OBJ, PDF, PNG, JPG, or ZIP archive
-                    </span>
-                    <input
-                      type="file"
-                      accept=".stl,.3mf,.step,.stp,.obj,.zip,.pdf,.png,.jpg,.jpeg,.webp"
-                      onChange={handleFileChange}
-                      className="hidden"
-                    />
-                  </label>
-                )}
-
-                {fileError && <p className="text-xs text-red-600 mt-2">{fileError}</p>}
-
-                <div className="mt-3 p-3.5 rounded-xl bg-white/70 border border-[#E8DCCB] flex items-start gap-2.5 text-[11px] text-[#6F6B63]">
-                  <Lock size={14} className="text-[#242321] mt-0.5 flex-shrink-0" />
-                  <span>
-                    Uploaded project files remain strictly private for quotation and print feasibility review and are never exposed publicly.
-                  </span>
-                </div>
-              </div>
+              <AttachInWhatsAppNote>
+                You attach your 3D model in WhatsApp (STL, 3MF, STEP, OBJ or ZIP). Want a price straight away?{' '}
+                <Link href="/instant-quote" className="font-semibold underline underline-offset-2">
+                  See your price now
+                </Link>
+              </AttachInWhatsAppNote>
 
               {/* Quantity, Dimensions & Estimated Timeline */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -546,23 +376,11 @@ export default function ThreeDPrintingClient() {
               <div className="pt-4 border-t border-[#E8DCCB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#242321] text-[#F5F0E8] font-medium hover:bg-[#49392E] transition-all rounded-full text-xs font-mono uppercase tracking-wider shadow-sm disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#242321] text-[#F5F0E8] font-medium hover:bg-[#49392E] transition-all rounded-full text-xs font-mono uppercase tracking-wider shadow-sm"
                 >
-                  <Cpu size={14} />
-                  <span>{isSubmitting ? 'Submitting Request...' : 'Request a Quote'}</span>
-                  <ArrowRight size={14} />
+                  <MessageCircle size={16} />
+                  <span>Continue on WhatsApp</span>
                 </button>
-
-                <a
-                  href={generatedWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 text-xs font-mono text-[#242321] hover:text-[#49392E]"
-                >
-                  <MessageCircle size={15} className="text-[#25D366]" />
-                  <span>Discuss directly on WhatsApp →</span>
-                </a>
               </div>
             </form>
           )}

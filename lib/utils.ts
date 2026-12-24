@@ -49,6 +49,8 @@ export function getManufacturingWhatsAppUrl(data: {
   referenceId?: string;
   fullName?: string;
   companyName?: string;
+  email?: string;
+  phone?: string;
   serviceRequired?: string;
   materialPreference?: string;
   estimatedQuantity?: string;
@@ -62,6 +64,8 @@ export function getManufacturingWhatsAppUrl(data: {
   }:\n\n`;
   if (data.fullName) text += `• Name: ${data.fullName}\n`;
   if (data.companyName) text += `• Company: ${data.companyName}\n`;
+  if (data.phone) text += `• Contact Number: ${data.phone}\n`;
+  if (data.email) text += `• Email: ${data.email}\n`;
   if (data.serviceRequired) text += `• Service: ${data.serviceRequired}\n`;
   if (data.materialPreference) text += `• Material: ${data.materialPreference}\n`;
   if (data.estimatedQuantity) text += `• Est. Quantity: ${data.estimatedQuantity}\n`;
@@ -114,6 +118,8 @@ export function getCustomStatueWhatsAppUrl(data: {
  */
 export function getPrintingQuoteWhatsAppUrl(data: {
   name?: string;
+  phone?: string;
+  email?: string;
   fileType?: string;
   material?: string;
   quantity?: string | number;
@@ -124,6 +130,8 @@ export function getPrintingQuoteWhatsAppUrl(data: {
   const phone = BUSINESS_WHATSAPP_NUMBER;
   let text = "Hi LAYER XYZ, I would like a quote for 3D Printing Services:\n\n";
   if (data.name) text += `• Name: ${data.name}\n`;
+  if (data.phone) text += `• Contact Number: ${data.phone}\n`;
+  if (data.email) text += `• Email: ${data.email}\n`;
   if (data.fileType) text += `• File Format: ${data.fileType}\n`;
   if (data.material) text += `• Material: ${data.material}\n`;
   if (data.quantity) text += `• Quantity: ${data.quantity}\n`;
@@ -133,6 +141,44 @@ export function getPrintingQuoteWhatsAppUrl(data: {
   text +=
     "\nI have 3D files (STL/STEP/3MF) ready to share for review. Please provide a quotation.";
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+}
+
+/**
+ * Pre-filled WhatsApp link for the step-by-step custom project form
+ */
+export function getCustomProjectWhatsAppUrl(data: {
+  projectType?: string;
+  reference?: string;
+  size?: string;
+  material?: string;
+  colorPreference?: string;
+  quantity?: string;
+  deadline?: string;
+  description?: string;
+  name?: string;
+  phone?: string;
+  email?: string;
+}): string {
+  const lines: [string, string | undefined][] = [
+    ["Project", data.projectType],
+    ["I can share", data.reference],
+    ["Size", data.size],
+    ["Material", data.material],
+    ["Colour / Finish", data.colorPreference],
+    ["Quantity", data.quantity],
+    ["Timeline", data.deadline],
+    ["Details", data.description],
+    ["Name", data.name],
+    ["Contact Number", data.phone],
+    ["Email", data.email],
+  ];
+  const details = lines
+    .filter(([, value]) => value?.trim())
+    .map(([label, value]) => `• ${label}: ${value}`)
+    .join("\n");
+  return getWhatsAppUrl(
+    `Hi LAYER XYZ, I would like a quote for a custom project:\n\n${details}\n\nPlease let me know the price and next steps.`
+  );
 }
 
 /**
