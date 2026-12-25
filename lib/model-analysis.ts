@@ -4,6 +4,8 @@
  * measuring, the price and the 3D preview all work from the same data.
  */
 
+import { traceColumns, traceSections, type Columns, type Sections } from './print-weight';
+
 export interface ModelStats {
   /** Volume and surface area in file units (³ and ²) */
   volume: number;
@@ -13,6 +15,8 @@ export interface ModelStats {
   triangles: number;
   /** True when the mesh has holes, which makes its volume unreliable */
   hasGaps: boolean;
+  columns: Columns;
+  sections: Sections;
 }
 
 export interface ParsedModel {
@@ -313,7 +317,17 @@ export function measure(p: Float32Array): ModelStats {
   area *= fused.area;
 
   const openLength = measureOpenEdges(p, triangles);
-  return { volume, area, size, min, triangles, hasGaps: openLength > Math.hypot(...size) * 0.01 };
+  const columns = traceColumns(p, min, size);
+  return {
+    volume,
+    area,
+    size,
+    min,
+    triangles,
+    hasGaps: openLength > Math.hypot(...size) * 0.01,
+    columns,
+    sections: traceSections(p, columns, min, size, volume, fused.area),
+  };
 }
 
 /**

@@ -137,8 +137,10 @@ export default function InstantQuoteClient() {
     total: formatRupees(total),
     items: priced.map(({ item, price }) => ({
       fileName: item.fileName,
-      details: `${item.quantity} pc, ${item.material}, ${item.infill}% infill, ${price.sizeLabel}`,
-      price: `about ${price.gramsEach} g each at ${formatRate(item.material)} per gram, ${formatRupees(price.total)}`,
+      details: `${item.quantity} pc, ${item.material}, ${item.infill}% infill, 0.20 mm layers, ${price.sizeLabel}`,
+      price: `about ${price.gramsEach} g each${
+        price.supportGrams > 0 ? ` (${price.supportGrams} g is supports)` : ''
+      } at ${formatRate(item.material)} per gram, ${formatRupees(price.total)}`,
     })),
   });
 
@@ -355,6 +357,12 @@ export default function InstantQuoteClient() {
 
                 <div className="mt-7 pt-6 border-t border-[#E8DCCB]">
                   <dl className="space-y-2 text-sm tabular-nums">
+                    {active.price.supportGrams > 0 && (
+                      <>
+                        <Line label="Model" value={`${active.price.modelGrams} g`} />
+                        <Line label="Supports" value={`${active.price.supportGrams} g`} />
+                      </>
+                    )}
                     <Line
                       label="Estimated weight, each"
                       value={`${active.price.gramsEach} g`}
@@ -398,9 +406,10 @@ export default function InstantQuoteClient() {
               <>
                 <h2 className="text-lg font-semibold mb-3">How the price is worked out</h2>
                 <p className="text-sm text-[#5A564E] leading-relaxed mb-5">
-                  A print has a solid outer wall and a partly filled inside. We measure your model, estimate the
-                  plastic it needs, and multiply the weight by the material’s rate per gram. Choosing a stronger or larger print adds
-                  weight, so the price goes up with it.
+                  We measure your model as it would be printed in 0.20 mm layers: solid walls, a partly filled
+                  inside, and supports under any part that leans out too far to print on its own. Then we multiply
+                  the weight by the material’s rate per gram. A stronger or larger print weighs more, so it costs
+                  more.
                 </p>
                 <p className="text-sm text-[#5A564E] leading-relaxed">
                   Your model is measured on your own device. Nothing is sent to us until you message us.
@@ -411,8 +420,8 @@ export default function InstantQuoteClient() {
         </div>
 
         <p className="mt-8 text-sm text-[#6F6B63] leading-relaxed max-w-3xl">
-          This is an estimate. We confirm the final weight and price before printing. Support material, sanding,
-          painting and delivery are not included.
+          This is an estimate for the model standing the way it is shown here. Supports are included. We confirm
+          the final weight and price before printing. Sanding, painting and delivery are not included.
         </p>
       </div>
     </div>

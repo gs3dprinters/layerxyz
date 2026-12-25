@@ -1,5 +1,6 @@
 import { INSTANT_QUOTE } from './config';
 import type { ModelStats } from './model-analysis';
+import { getPrintVolume } from './print-weight';
 
 export type MaterialName = keyof typeof INSTANT_QUOTE.materials;
 
@@ -13,6 +14,9 @@ export interface PrintSettings {
 }
 
 export interface PrintPrice {
+  modelGrams: number;
+  supportGrams: number;
+  /** Model and supports together */
   gramsEach: number;
   priceEach: number;
   total: number;
@@ -23,25 +27,20 @@ const round = (value: number, places: number) => {
   return Math.round((value + Number.EPSILON) * factor) / factor;
 };
 
-/**
- * Estimated print weight x the material's rate per gram.
- * A print is a solid outer wall around a partly filled inside, so the weight is
- * the wall at full density plus the inside at the chosen infill.
- */
+/** Estimated print weight, supports included, x the material's rate per gram. */
 export function getPrintPrice(
-  stats: Pick<ModelStats, 'volume' | 'area'>,
+  stats: ModelStats,
   { material, infill, mmPerUnit, quantity }: PrintSettings
 ): PrintPrice {
   const { ratePerGram, density } = INSTANT_QUOTE.materials[material];
-  const volume = stats.volume * mmPerUnit ** 3;
-  const area = stats.area * mmPerUnit ** 2;
-  const wall = Math.min(volume, area * INSTANT_QUOTE.wallThicknessMm);
-  const plastic = wall + (volume - wall) * (infill / 100);
-  const grams = (plastic / 1000) * density;
+  const volume = getPrintVolume(stats, mmPerUnit, infill / 100);
+  const toGrams = (mm3: number) => round((mm3 / 1000) * density, 1);
 
-  const gramsEach = Math.max(0.1, round(grams, 1));
+  const modelGrams = Math.max(0.1, toGrams(volume.model));
+  const supportGrams = toGrams(volume.support);
+  const gramsEach = round(modelGrams + supportGrams, 1);
   const priceEach = round(gramsEach * ratePerGram, 2);
-  return { gramsEach, priceEach, total: round(priceEach * quantity, 2) };
+  return { modelGrams, supportGrams, gramsEach, priceEach, total: round(priceEach * quantity, 2) };
 }
 
 const MATERIALS = Object.keys(INSTANT_QUOTE.materials) as MaterialName[];
