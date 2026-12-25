@@ -9,8 +9,10 @@ import type { ModelStats } from './model-analysis';
 export const A1_PROFILE = {
   layerHeight: 0.2,
   wallLineWidths: [0.42, 0.45],
-  topShell: 1.0, // 5 layers
-  bottomShell: 0.6, // 3 layers
+  topLayers: 5,
+  bottomLayers: 3,
+  /** Infill reaches this far into the inner wall, as a share of its line width */
+  infillOverlap: 0.15,
   support: {
     /** Surfaces flatter than this get support, measured from the print bed */
     thresholdAngle: 45,
@@ -21,11 +23,19 @@ export const A1_PROFILE = {
     branchDiameter: 2,
     /** Branches widen towards the bed by this angle */
     branchDiameterAngle: 5,
+    /** A branch spreads by this much where it stands on the bed, up to the widest foot */
+    footSpread: 1.2,
+    footAngle: 12,
+    maxFootDiameter: 7.5,
+    /** Each outline ends in a short tail that anchors the seam, counted in line spacings */
+    seamTail: 6,
     /** Lean branches use to join each other, and the most they may lean to avoid the model */
     joinAngle: 25,
     maxAngle: 45,
-    /** Branches wider than this are printed with two walls */
+    /** Branches, or groups of touching branches, larger than this circle get two walls */
     doubleWallDiameter: 10,
+    /** Every support above this height gets two walls */
+    doubleWallHeight: 100,
   },
 } as const;
 
@@ -35,25 +45,36 @@ const radians = (degrees: number) => (degrees * Math.PI) / 180;
 const filledWidth = (lineWidth: number) => lineWidth - A1_PROFILE.layerHeight * (1 - Math.PI / 4);
 
 const WALL = A1_PROFILE.wallLineWidths.reduce((sum, width) => sum + filledWidth(width), 0);
+const INFILL_LINE = filledWidth(0.45);
+
+/**
+ * Bambu Studio joins the ends of neighbouring infill lines along the wall. The joins
+ * cover about a quarter of the infill's edge, measured on sliced shapes.
+ */
+const JOINED_EDGE = 0.27;
+const NARROWEST_INFILL = 0.48;
+const MOST_TIPS = 6000;
 
 /** The model seen from above: every solid stretch along a grid of vertical lines, in file units. */
 export interface Columns {
-  grid: number;
-  stepX: number;
-  stepY: number;
+  countX: number;
+  countY: number;
+  /** Distance between lines */
+  step: number;
   /** Stretches of line `i` are start[i] up to start[i + 1] */
   start: Uint32Array;
   bottom: Float32Array;
   top: Float32Array;
-  /** Steepness (tangent of the angle from the bed) of the surface at each end */
+  /** Steepness (tangent of the angle from the bed) of the surface at the bottom end */
   bottomSlope: Float32Array;
-  topSlope: Float32Array;
 }
 
 /** Horizontal cross-sections, evenly spaced from bottom to top, in file units. */
 export interface Sections {
   area: Float64Array;
   perimeter: Float64Array;
+  /** The part of the perimeter that belongs to slanted surfaces */
+  slanted: Float64Array;
 }
 
 export interface PrintVolume {
@@ -61,8 +82,11 @@ export interface PrintVolume {
   support: number;
 }
 
-const GRID = 220;
+/** Lines along the longer side of the model */
+const GRID = 300;
 const SECTIONS = 240;
+/** Steeper than this (a tangent), solid layers behind the wall are too thin to matter */
+const NEARLY_UPRIGHT = 8;
 
 export function traceColumns(
   p: Float32Array,
@@ -70,11 +94,12 @@ export function traceColumns(
   size: [number, number, number],
   grid = GRID
 ): Columns {
-  const stepX = size[0] / grid;
-  const stepY = size[1] / grid;
+  const step = Math.max(size[0], size[1]) / grid;
+  const countX = Math.max(1, Math.ceil(size[0] / step - 1e-6));
+  const countY = Math.max(1, Math.ceil(size[1] / step - 1e-6));
   // Uneven offsets keep the lines from running exactly along model edges
-  const startX = min[0] + stepX * 0.4837;
-  const startY = min[1] + stepY * 0.5291;
+  const startX = min[0] + Math.min(step, size[0]) * 0.4837;
+  const startY = min[1] + Math.min(step, size[1]) * 0.5291;
 
   const visit = (hit: (line: number, z: number, direction: number, slope: number) => void) => {
     for (let i = 0; i + 8 < p.length; i += 9) {
@@ -84,24 +109,24 @@ export function traceColumns(
       const nz = x1 * y2 - x2 * y1;
       if (nz === 0) continue;
       const slope = Math.hypot(y1 * z2 - z1 * y2, z1 * x2 - x1 * z2) / Math.abs(nz);
-      const firstX = Math.max(0, Math.ceil((x0 + Math.min(0, x1, x2) - startX) / stepX));
-      const lastX = Math.min(grid - 1, Math.floor((x0 + Math.max(0, x1, x2) - startX) / stepX));
-      const firstY = Math.max(0, Math.ceil((y0 + Math.min(0, y1, y2) - startY) / stepY));
-      const lastY = Math.min(grid - 1, Math.floor((y0 + Math.max(0, y1, y2) - startY) / stepY));
+      const firstX = Math.max(0, Math.ceil((x0 + Math.min(0, x1, x2) - startX) / step));
+      const lastX = Math.min(countX - 1, Math.floor((x0 + Math.max(0, x1, x2) - startX) / step));
+      const firstY = Math.max(0, Math.ceil((y0 + Math.min(0, y1, y2) - startY) / step));
+      const lastY = Math.min(countY - 1, Math.floor((y0 + Math.max(0, y1, y2) - startY) / step));
       for (let gx = firstX; gx <= lastX; gx++) {
-        const dx = startX + gx * stepX - x0;
+        const dx = startX + gx * step - x0;
         for (let gy = firstY; gy <= lastY; gy++) {
-          const dy = startY + gy * stepY - y0;
+          const dy = startY + gy * step - y0;
           const s = (dx * y2 - x2 * dy) / nz;
           const t = (x1 * dy - dx * y1) / nz;
           if (s < 0 || t < 0 || s + t > 1) continue;
-          hit(gx * grid + gy, z0 + s * z1 + t * z2 - min[2], nz > 0 ? -1 : 1, slope);
+          hit(gx * countY + gy, z0 + s * z1 + t * z2 - min[2], nz > 0 ? -1 : 1, slope);
         }
       }
     }
   };
 
-  const lines = grid * grid;
+  const lines = countX * countY;
   const offset = new Uint32Array(lines + 1);
   visit((line) => offset[line + 1]++);
   for (let line = 0; line < lines; line++) offset[line + 1] += offset[line];
@@ -127,7 +152,6 @@ export function traceColumns(
   const bottom: number[] = [];
   const top: number[] = [];
   const bottomSlope: number[] = [];
-  const topSlope: number[] = [];
   const touching = Math.hypot(...size) * 1e-5;
 
   for (let line = 0; line < lines; line++) {
@@ -145,14 +169,12 @@ export function traceColumns(
         if (!wasInside && layers !== 0) {
           if (bottom.length > first && depth[k] - top[top.length - 1] <= touching) {
             top.pop();
-            topSlope.pop();
           } else {
             bottom.push(depth[k]);
             bottomSlope.push(steepness[k]);
           }
         } else if (wasInside && layers === 0) {
           top.push(depth[k]);
-          topSlope.push(steepness[k]);
         }
       }
     }
@@ -160,14 +182,13 @@ export function traceColumns(
   }
 
   return {
-    grid,
-    stepX,
-    stepY,
+    countX,
+    countY,
+    step,
     start,
     bottom: Float32Array.from(bottom),
     top: Float32Array.from(top),
     bottomSlope: Float32Array.from(bottomSlope),
-    topSlope: Float32Array.from(topSlope),
   };
 }
 
@@ -184,9 +205,14 @@ export function traceSections(
   const step = size[2] / count;
   const area = new Float64Array(count);
   const perimeter = new Float64Array(count);
+  const slanted = new Float64Array(count);
 
   for (let i = 0; i + 8 < p.length; i += 9) {
     const z = [p[i + 2] - min[2], p[i + 5] - min[2], p[i + 8] - min[2]];
+    const ux = p[i + 3] - p[i], uy = p[i + 4] - p[i + 1], uz = z[1] - z[0];
+    const vx = p[i + 6] - p[i], vy = p[i + 7] - p[i + 1], vz = z[2] - z[0];
+    const steep = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz);
+    const isSlanted = steep < Math.abs(ux * vy - uy * vx) * NEARLY_UPRIGHT;
     const first = Math.max(0, Math.ceil(Math.min(z[0], z[1], z[2]) / step - 0.5));
     const last = Math.min(count - 1, Math.floor(Math.max(z[0], z[1], z[2]) / step - 0.5));
     for (let k = first; k <= last; k++) {
@@ -207,11 +233,14 @@ export function traceSections(
           by = y;
         }
       }
-      if (points === 2) perimeter[k] += Math.hypot(bx - ax, by - ay) * outerShare;
+      if (points !== 2) continue;
+      const length = Math.hypot(bx - ax, by - ay) * outerShare;
+      perimeter[k] += length;
+      if (isSlanted) slanted[k] += length;
     }
   }
 
-  const cell = columns.stepX * columns.stepY;
+  const cell = columns.step ** 2;
   for (let k = 0; k < columns.bottom.length; k++) {
     const first = Math.max(0, Math.ceil(columns.bottom[k] / step - 0.5));
     const last = Math.min(count - 1, Math.floor(columns.top[k] / step - 0.5));
@@ -220,45 +249,173 @@ export function traceSections(
   // The grid is coarse, so the areas are scaled to add up to the exact volume
   const traced = area.reduce((sum, value) => sum + value, 0) * step;
   if (traced > 0) for (let k = 0; k < count; k++) area[k] *= volume / traced;
-  return { area, perimeter };
+  return { area, perimeter, slanted };
 }
 
-/** Plastic in mm³ for the model itself: walls, top and bottom skins, and the infill between them. */
-function modelPlastic(stats: ModelStats, scale: number, infill: number): number {
+interface Interior {
+  /** Space inside the walls, and the part of it that is left for infill, in mm³ */
+  inside: number;
+  sparse: number;
+  /** Area of the upright edge around the infill, in mm² */
+  edge: number;
+}
+
+/**
+ * Looks inside the walls. A spot is inside when the model also surrounds it at `radius`
+ * lines away in every direction. Solid layers are then taken off the top and bottom.
+ */
+function measureInterior({ columns }: ModelStats, scale: number, radius: number): Interior {
+  const { countX, countY, start, bottom, top } = columns;
+  const layer = A1_PROFILE.layerHeight / scale;
+  // Bambu Studio counts solid layers from the infill above and below as well as from the
+  // surface, so slopes get them behind the walls and not only on flat areas
+  const topInside = (A1_PROFILE.topLayers - 1) * layer;
+  const topSurface = A1_PROFILE.topLayers * layer;
+  const bottomInside = (A1_PROFILE.bottomLayers - 1) * layer;
+  const bottomSurface = A1_PROFILE.bottomLayers * layer;
+
+  const around: [number, number][] = [];
+  const seen = new Set<string>();
+  const directions = Math.min(16, 8 * radius);
+  for (let d = 0; d < directions; d++) {
+    const dx = Math.round(Math.cos((2 * Math.PI * d) / directions) * radius);
+    const dy = Math.round(Math.sin((2 * Math.PI * d) / directions) * radius);
+    if (!seen.has(`${dx},${dy}`)) around.push([dx, dy]);
+    seen.add(`${dx},${dy}`);
+  }
+
+  let inside = 0;
+  let sparse = 0;
+  let edge = 0;
+  let from: number[] = [];
+  let to: number[] = [];
+  // Infill found on the previous row and on the line before, as [low, high, low, high, …]
+  let previousRow: number[][] = [];
+  const height = (spans: number[]) => {
+    let sum = 0;
+    for (let i = 0; i < spans.length; i += 2) sum += spans[i + 1] - spans[i];
+    return sum;
+  };
+  const difference = (a: number[], b: number[]) => {
+    let shared = 0;
+    for (let i = 0; i < a.length; i += 2) {
+      for (let j = 0; j < b.length; j += 2) {
+        shared += Math.max(0, Math.min(a[i + 1], b[j + 1]) - Math.max(a[i], b[j]));
+      }
+    }
+    return height(a) + height(b) - 2 * shared;
+  };
+  const none: number[] = [];
+  for (let gx = 0; gx < countX; gx++) {
+    const row: number[][] = [];
+    for (let gy = 0; gy < countY; gy++) {
+      const index = gx * countY + gy;
+      const found: number[] = [];
+      for (let k = start[index]; k < start[index + 1]; k++) {
+        from = [bottom[k]];
+        to = [top[k]];
+        for (const [dx, dy] of around) {
+          const nx = gx + dx;
+          const ny = gy + dy;
+          if (nx < 0 || ny < 0 || nx >= countX || ny >= countY) {
+            from = [];
+            break;
+          }
+          const neighbour = nx * countY + ny;
+          const nextFrom: number[] = [];
+          const nextTo: number[] = [];
+          for (let j = 0; j < from.length; j++) {
+            for (let n = start[neighbour]; n < start[neighbour + 1]; n++) {
+              const low = Math.max(from[j], bottom[n]);
+              const high = Math.min(to[j], top[n]);
+              if (high > low) {
+                nextFrom.push(low);
+                nextTo.push(high);
+              }
+            }
+          }
+          from = nextFrom;
+          to = nextTo;
+          if (from.length === 0) break;
+        }
+        for (let j = 0; j < from.length; j++) {
+          inside += to[j] - from[j];
+          const high = Math.min(to[j] - topInside, top[k] - topSurface);
+          const low = Math.max(from[j] + bottomInside, bottom[k] + bottomSurface);
+          if (high > low) found.push(low, high);
+        }
+      }
+      sparse += height(found);
+      edge += difference(found, previousRow[gy] ?? none) + difference(found, row[gy - 1] ?? none);
+      row.push(found.length > 0 ? found : none);
+    }
+    previousRow = row;
+  }
+  const unit = columns.step ** 2 * scale ** 3;
+  return {
+    inside: inside * unit,
+    sparse: sparse * unit,
+    // Stair steps on a grid are longer than the true outline by 4/π on average
+    edge: edge * (Math.PI / 4) * columns.step * scale ** 2,
+  };
+}
+
+interface ModelParts {
+  volume: number;
+  /** Space filled with infill, and the area of its upright edge */
+  sparse: number;
+  sparseEdge: number;
+  /** Area where solid layers meet the walls */
+  solidEdge: number;
+}
+
+/** Splits the model into solid plastic and infill. */
+function measureParts(stats: ModelStats, scale: number): ModelParts {
   const { columns, sections, size } = stats;
   const count = sections.area.length;
   const step = (size[2] * scale) / count;
   const volume = stats.volume * scale ** 3;
 
-  // Share of each cross-section that the walls take up
-  const wallShare = new Float64Array(count);
-  let walls = 0;
+  // The outline of each cross-section gives the walls exactly
+  let inside = 0;
+  let solidEdge = 0;
   for (let k = 0; k < count; k++) {
     const area = sections.area[k] * scale ** 2;
     const perimeter = sections.perimeter[k] * scale;
-    if (area <= 0) continue;
-    const corners = Math.min(4, perimeter ** 2 / (4 * area)) * WALL ** 2;
-    const inside = perimeter * WALL >= 2 * area ? 0 : area - perimeter * WALL + corners;
-    wallShare[k] = 1 - Math.min(1, Math.max(0, inside / area));
-    walls += area * wallShare[k] * step;
+    if (area <= 0 || perimeter * WALL >= 2 * area) continue;
+    const corners = Math.min(4, perimeter ** 2 / (4 * area));
+    const left = Math.min(area, Math.max(0, area - perimeter * WALL + corners * WALL ** 2));
+    inside += left * step;
+    if (left > 0) {
+      const shrunk = Math.max(0, perimeter - 2 * corners * WALL) / perimeter;
+      solidEdge += sections.slanted[k] * scale * shrunk * step;
+    }
   }
 
-  // On a slope the walls already cover part of the skin
-  const skin = (thickness: number, slope: number) => Math.max(0, thickness - WALL * slope);
-  const insideShare = (z: number) =>
-    1 - wallShare[Math.min(count - 1, Math.max(0, Math.floor((z * scale) / step)))];
-  const cell = columns.stepX * columns.stepY * scale ** 2;
-  let skins = 0;
-  for (let k = 0; k < columns.bottom.length; k++) {
-    const length = (columns.top[k] - columns.bottom[k]) * scale;
-    const up = skin(A1_PROFILE.topShell, columns.topSlope[k]);
-    const down = skin(A1_PROFILE.bottomShell, columns.bottomSlope[k]);
-    const middle = insideShare((columns.top[k] + columns.bottom[k]) / 2);
-    skins += Math.min(length, up + down) * middle * cell;
-  }
+  // The grid gives the share of the inside that solid layers take up
+  const lines = WALL / (columns.step * scale);
+  // Walls wider than the whole model leave no inside at all
+  if (inside === 0 || lines > GRID) return { volume, sparse: 0, sparseEdge: 0, solidEdge: 0 };
+  const near = Math.floor(lines);
+  const mix = lines - near;
+  const [a, b] = [near, near + 1].map((radius) => measureInterior(stats, scale, radius));
+  const share = ({ inside, sparse }: Interior) => (inside > 0 ? sparse / inside : 0);
+  const sparse = inside * (share(a) * (1 - mix) + share(b) * mix);
+  const sparseEdge = a.edge * (1 - mix) + b.edge * mix;
+  // Gaps too narrow for infill are filled solid
+  if (sparse < (sparseEdge / 2) * NARROWEST_INFILL) return { volume, sparse: 0, sparseEdge: 0, solidEdge };
+  return { volume, sparse, sparseEdge, solidEdge };
+}
 
-  const solid = Math.min(volume, walls + skins);
-  return solid + (volume - solid) * infill;
+/** Plastic in mm³ for the model itself. */
+function modelPlastic(parts: ModelParts, infill: number): number {
+  const { volume, sparse, sparseEdge, solidEdge } = parts;
+  if (infill >= 1) return volume;
+  // Infill lines stop half a line short of the wall and are joined along it
+  const edge = JOINED_EDGE * INFILL_LINE - (INFILL_LINE / 2) * infill;
+  const overlap = A1_PROFILE.infillOverlap * 0.45;
+  const plastic = volume - sparse * (1 - infill) + sparseEdge * edge + solidEdge * overlap;
+  return Math.min(volume * 1.02, plastic);
 }
 
 interface Branch {
@@ -275,31 +432,38 @@ interface Branch {
  */
 function supportPlastic(stats: ModelStats, scale: number): number {
   const { columns } = stats;
-  const { grid, start } = columns;
+  const { countX, countY, start } = columns;
   const settings = A1_PROFILE.support;
-  const stepX = columns.stepX * scale;
-  const stepY = columns.stepY * scale;
+  const cell = columns.step * scale;
   // Bambu Studio adds one degree so that the threshold itself is included
   const steepest = Math.tan(radians(settings.thresholdAngle + 1));
 
   const line = filledWidth(settings.lineWidth);
   const interfaceDensity = line / (line + settings.interfaceSpacing);
   const interfaceDepth = settings.interfaceLayers * A1_PROFILE.layerHeight * interfaceDensity;
-  const pitch = Math.max(settings.branchDiameter, stepX, stepY);
+  const needsSupport = (index: number, k: number) => {
+    const below = k > start[index] ? columns.top[k - 1] : 0;
+    const gap = (columns.bottom[k] - below) * scale;
+    return columns.bottomSlope[k] < steepest && gap >= settings.topGap + A1_PROFILE.layerHeight;
+  };
+  let overhangs = 0;
+  for (let index = 0; index < countX * countY; index++) {
+    for (let k = start[index]; k < start[index + 1]; k++) if (needsSupport(index, k)) overhangs++;
+  }
+  // Very large overhangs use wider spacing to keep the page quick
+  const pitch = Math.max(settings.branchDiameter, cell, Math.sqrt((overhangs * cell ** 2) / MOST_TIPS));
 
   // Tips, at most one for each patch the width of a branch
   const tips: { x: number; y: number; z: number }[] = [];
   const taken = new Set<string>();
   let plastic = 0;
-  for (let index = 0; index < grid * grid; index++) {
+  for (let index = 0; index < countX * countY; index++) {
     for (let k = start[index]; k < start[index + 1]; k++) {
-      if (columns.bottomSlope[k] >= steepest) continue;
+      if (!needsSupport(index, k)) continue;
       const z = columns.bottom[k] * scale;
-      const below = k > start[index] ? columns.top[k - 1] * scale : 0;
-      if (z - below < settings.topGap + A1_PROFILE.layerHeight) continue;
-      plastic += interfaceDepth * stepX * stepY;
-      const x = Math.floor(index / grid) * stepX;
-      const y = (index % grid) * stepY;
+      plastic += interfaceDepth * cell ** 2;
+      const x = Math.floor(index / countY) * cell;
+      const y = (index % countY) * cell;
       const patch = `${Math.floor(x / pitch)},${Math.floor(y / pitch)},${Math.floor(z / pitch)}`;
       if (taken.has(patch)) continue;
       taken.add(patch);
@@ -310,10 +474,10 @@ function supportPlastic(stats: ModelStats, scale: number): number {
   tips.sort((a, b) => b.z - a.z);
 
   const blocked = (x: number, y: number, z: number) => {
-    const gx = Math.round(x / stepX);
-    const gy = Math.round(y / stepY);
-    if (gx < 0 || gy < 0 || gx >= grid || gy >= grid) return false;
-    const index = gx * grid + gy;
+    const gx = Math.round(x / cell);
+    const gy = Math.round(y / cell);
+    if (gx < 0 || gy < 0 || gx >= countX || gy >= countY) return false;
+    const index = gx * countY + gy;
     for (let k = start[index]; k < start[index + 1]; k++) {
       if (z >= columns.bottom[k] * scale && z <= columns.top[k] * scale) return true;
     }
@@ -323,7 +487,7 @@ function supportPlastic(stats: ModelStats, scale: number): number {
   /** Nearest open spot the branch could have leaned to on its way down */
   const findWayRound = (branch: Branch, z: number) => {
     const reach = branch.length * Math.tan(radians(settings.maxAngle));
-    const ring = Math.max(stepX, stepY);
+    const ring = Math.max(cell, 0.5);
     for (let distance = ring; distance <= reach; distance += ring) {
       const directions = Math.min(24, Math.max(8, Math.ceil((2 * Math.PI * distance) / ring)));
       for (let d = 0; d < directions; d++) {
@@ -340,6 +504,8 @@ function supportPlastic(stats: ModelStats, scale: number): number {
   const step = Math.max(A1_PROFILE.layerHeight, Math.min(1, tips[0].z / 60), tips[0].z / 300);
   const lean = Math.tan(radians(settings.joinAngle)) * step;
   const widen = Math.tan(radians(settings.branchDiameterAngle));
+  const footHeight = settings.footSpread / Math.tan(radians(settings.footAngle));
+  const doubleWallArea = (Math.PI / 4) * settings.doubleWallDiameter ** 2;
   let branches: Branch[] = [];
   let nextTip = 0;
 
@@ -364,60 +530,90 @@ function supportPlastic(stats: ModelStats, scale: number): number {
     }
     branches = standing;
 
-    const diameters = branches.map(({ length }) => settings.branchDiameter + 2 * widen * length);
-    const exposed = exposedShare(branches, diameters);
-    branches.forEach((_, index) => {
-      const diameter = diameters[index];
-      const wallsPrinted = diameter > settings.doubleWallDiameter ? 2 : 1;
-      plastic +=
-        Math.PI *
-        (diameter - settings.lineWidth * wallsPrinted) *
-        line *
-        wallsPrinted *
-        exposed[index] *
-        Math.min(step, z);
+    const height = Math.min(step, z);
+    const diameters = branches.map(({ length }) => {
+      const trunk = settings.branchDiameter + 2 * widen * length;
+      if (z >= footHeight || trunk >= settings.maxFootDiameter) return trunk;
+      const spread = 2 * settings.footSpread * (1 - z / footHeight) ** 2;
+      return Math.min(settings.maxFootDiameter, trunk + spread);
     });
+    for (const group of groupTouching(branches, diameters)) {
+      const twoWalls = group.area > doubleWallArea || z > settings.doubleWallHeight;
+      const walls = twoWalls ? 2 : 1;
+      const outline = Math.max(0, group.outline - Math.PI * settings.lineWidth * walls) * walls;
+      plastic += (outline + settings.seamTail * line) * line * height;
+      // The layer on the bed is filled in
+      if (z <= step) plastic += group.area * A1_PROFILE.layerHeight;
+    }
   }
   return plastic;
 }
 
 /**
- * Branches are hollow, and where they overlap only the outline around the group is
- * printed. This is the share of each branch's own outline that is left.
+ * Branches are hollow, and where they touch only the outline around the whole group is
+ * printed. Returns the outline length and area of each group.
  */
-function exposedShare(branches: Branch[], diameters: number[]): number[] {
-  const BOX = 4;
+function groupTouching(branches: Branch[], diameters: number[]): { outline: number; area: number }[] {
   const POINTS = 12;
-  const boxes = new Map<number, number[]>();
-  const keyOf = (bx: number, by: number) => (bx + 5000) * 10000 + by + 5000;
+  // Reduced, not spread: a large model can have more branches than a call takes arguments
+  const box = Math.min(12, Math.max(4, diameters.reduce((most, d) => Math.max(most, d), 0)));
+  const boxes = new Map<string, number[]>();
   branches.forEach(({ x, y }, index) => {
-    const key = keyOf(Math.floor(x / BOX), Math.floor(y / BOX));
+    const key = `${Math.floor(x / box)},${Math.floor(y / box)}`;
     const list = boxes.get(key);
     if (list) list.push(index);
     else boxes.set(key, [index]);
   });
-  return branches.map(({ x, y }, index) => {
-    const bx = Math.floor(x / BOX);
-    const by = Math.floor(y / BOX);
-    const close: number[] = [];
+
+  const parent = branches.map((_, index) => index);
+  const rootOf = (index: number) => {
+    while (parent[index] !== index) index = parent[index] = parent[parent[index]];
+    return index;
+  };
+  const outline = new Float64Array(branches.length);
+  const area = new Float64Array(branches.length);
+  branches.forEach(({ x, y }, index) => {
+    const bx = Math.floor(x / box);
+    const by = Math.floor(y / box);
+    const radius = diameters[index] / 2;
+    const touching: number[] = [];
     for (let cx = bx - 1; cx <= bx + 1; cx++) {
       for (let cy = by - 1; cy <= by + 1; cy++) {
-        for (const other of boxes.get(keyOf(cx, cy)) ?? []) {
-          const gap = Math.hypot(branches[other].x - x, branches[other].y - y);
-          if (other !== index && gap < (diameters[other] + diameters[index]) / 2) close.push(other);
+        for (const other of boxes.get(`${cx},${cy}`) ?? []) {
+          if (other === index) continue;
+          if (Math.hypot(branches[other].x - x, branches[other].y - y) < radius + diameters[other] / 2) {
+            touching.push(other);
+            parent[rootOf(other)] = rootOf(index);
+          }
         }
       }
     }
-    if (close.length === 0) return 1;
+    // Sample the edge for the outline and the disc for the area, sharing what overlaps
     let open = 0;
+    let shared = 0;
     for (let k = 0; k < POINTS; k++) {
       const angle = (2 * Math.PI * k) / POINTS;
-      const px = x + (Math.cos(angle) * diameters[index]) / 2;
-      const py = y + (Math.sin(angle) * diameters[index]) / 2;
-      if (close.every((o) => Math.hypot(branches[o].x - px, branches[o].y - py) >= diameters[o] / 2)) open++;
+      const covers = (reach: number) => {
+        const px = x + Math.cos(angle) * radius * reach;
+        const py = y + Math.sin(angle) * radius * reach;
+        return touching.filter((o) => Math.hypot(branches[o].x - px, branches[o].y - py) < diameters[o] / 2).length;
+      };
+      if (covers(1) === 0) open++;
+      shared += 1 / (1 + covers(0.7));
     }
-    return open / POINTS;
+    outline[index] = 2 * Math.PI * radius * (open / POINTS);
+    area[index] = Math.PI * radius ** 2 * (shared / POINTS);
   });
+
+  const groups = new Map<number, { outline: number; area: number }>();
+  branches.forEach((_, index) => {
+    const root = rootOf(index);
+    const group = groups.get(root) ?? { outline: 0, area: 0 };
+    group.outline += outline[index];
+    group.area += area[index];
+    groups.set(root, group);
+  });
+  return [...groups.values()];
 }
 
 /** Moves each branch towards its nearest neighbour and joins the ones that meet. */
@@ -498,14 +694,17 @@ function joinNeighbours(branches: Branch[], lean: number): Branch[] {
   return moved.filter((_, index) => !gone[index]);
 }
 
-const supportCache = new WeakMap<ModelStats, Map<number, number>>();
+const cache = new WeakMap<ModelStats, Map<number, { parts: ModelParts; support: number }>>();
 
 /** Plastic in mm³. `scale` is millimetres per file unit and `infill` runs from 0 to 1. */
 export function getPrintVolume(stats: ModelStats, scale: number, infill: number): PrintVolume {
-  // Supports take the longest and do not depend on infill, so they are worked out once per size
-  let sizes = supportCache.get(stats);
-  if (!sizes) supportCache.set(stats, (sizes = new Map()));
-  let support = sizes.get(scale);
-  if (support === undefined) sizes.set(scale, (support = supportPlastic(stats, scale)));
-  return { model: modelPlastic(stats, scale, infill), support };
+  // The slow part does not depend on infill, so it is worked out once per size
+  let sizes = cache.get(stats);
+  if (!sizes) cache.set(stats, (sizes = new Map()));
+  let measured = sizes.get(scale);
+  if (!measured) {
+    measured = { parts: measureParts(stats, scale), support: supportPlastic(stats, scale) };
+    sizes.set(scale, measured);
+  }
+  return { model: modelPlastic(measured.parts, infill), support: measured.support };
 }

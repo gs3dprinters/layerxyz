@@ -116,8 +116,8 @@ export const STUDIO_INFO = {
 export const INSTANT_QUOTE = {
   /** Rate in rupees per gram, density in grams per cm³. The first one is preselected. */
   materials: {
-    "PLA+": { ratePerGram: 5, density: 1.24 },
-    PLA: { ratePerGram: 5, density: 1.24 },
+    "PLA+": { ratePerGram: 5, density: 1.26 },
+    PLA: { ratePerGram: 5, density: 1.26 },
     PETG: { ratePerGram: 5, density: 1.27 },
     ABS: { ratePerGram: 7, density: 1.04 },
   },
