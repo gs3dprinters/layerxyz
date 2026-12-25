@@ -514,13 +514,6 @@ export default function CustomStatuesClient() {
                 </p>
               </div>
 
-              {errorMsg && (
-                <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center gap-2">
-                  <AlertCircle size={16} className="flex-shrink-0" />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold mb-2">
@@ -657,6 +650,13 @@ export default function CustomStatuesClient() {
                   {STUDIO_INFO.paymentTerms.details}
                 </span>
               </div>
+
+              {errorMsg && (
+                <div role="alert" className="p-4 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center gap-2">
+                  <AlertCircle size={16} className="flex-shrink-0" />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
 
               <div className="pt-4 border-t border-[#E8DCCB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button
