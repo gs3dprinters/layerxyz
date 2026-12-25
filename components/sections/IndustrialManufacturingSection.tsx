@@ -75,13 +75,13 @@ export default function IndustrialManufacturingSection() {
 
             {/* Real Printed Industrial Examples */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3C3934] bg-[#1A1918]">
+              <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3C3934] bg-[#EDE5D8]">
                 <Image
                   src="/images/studio/industrial-vent-component.webp"
                   alt="Custom 3D printed slotted industrial vent component"
                   fill
                   sizes="(max-width: 768px) 50vw, 20vw"
-                  className="object-cover"
+                  className="object-contain p-2"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#F5F0E8]">
@@ -89,13 +89,13 @@ export default function IndustrialManufacturingSection() {
                   </span>
                 </div>
               </div>
-              <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3C3934] bg-[#1A1918]">
+              <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3C3934] bg-[#EDE5D8]">
                 <Image
                   src="/images/studio/prolet-custom-cap.webp"
                   alt="Custom multi-color branded Prolet 3D printed cap"
                   fill
                   sizes="(max-width: 768px) 50vw, 20vw"
-                  className="object-cover"
+                  className="object-contain p-2"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#F5F0E8]">

@@ -168,39 +168,39 @@ export default function HeroSection() {
             </div>
           ) : (
             <div className="relative w-full h-full p-6 grid grid-cols-2 gap-3 bg-[#FAF7F2]">
-              <div className="relative rounded-2xl overflow-hidden border border-[#E8DCCB] bg-[#F5F0E8]">
+              <div className="relative rounded-2xl overflow-hidden border border-[#E8DCCB] bg-[#EDE5D8]">
                 <Image
                   src="/images/products/kala-portrait-statue/primary.webp"
                   alt="Custom 3D printed portrait sculpture created by Layer XYZ"
                   fill
                   priority
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover"
+                  className="object-contain p-2"
                 />
                 <span className="absolute bottom-2 left-2 bg-[#242321]/85 text-[#F5F0E8] text-[9px] font-mono uppercase px-2 py-0.5 rounded-full">
                   Custom Sculpture
                 </span>
               </div>
               <div className="grid grid-rows-2 gap-3">
-                <div className="relative rounded-2xl overflow-hidden border border-[#E8DCCB] bg-[#F5F0E8]">
+                <div className="relative rounded-2xl overflow-hidden border border-[#E8DCCB] bg-[#EDE5D8]">
                   <Image
                     src="/images/products/heritage-nandi-sculpture/primary.webp"
                     alt="3D printed sacred Nandi temple idol by Layer XYZ"
                     fill
                     sizes="(max-width: 768px) 50vw, 20vw"
-                    className="object-cover"
+                    className="object-contain p-2"
                   />
                   <span className="absolute bottom-2 left-2 bg-[#242321]/85 text-[#F5F0E8] text-[9px] font-mono uppercase px-2 py-0.5 rounded-full">
                     God Idols
                   </span>
                 </div>
-                <div className="relative rounded-2xl overflow-hidden border border-[#E8DCCB] bg-[#F5F0E8]">
+                <div className="relative rounded-2xl overflow-hidden border border-[#E8DCCB] bg-[#EDE5D8]">
                   <Image
                     src="/images/studio/industrial-vent-component.webp"
                     alt="Precision 3D printed industrial component fabricated at Layer XYZ"
                     fill
                     sizes="(max-width: 768px) 50vw, 20vw"
-                    className="object-cover"
+                    className="object-contain p-2"
                   />
                   <span className="absolute bottom-2 left-2 bg-[#242321]/85 text-[#F5F0E8] text-[9px] font-mono uppercase px-2 py-0.5 rounded-full">
                     Engineering Part

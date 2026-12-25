@@ -189,27 +189,27 @@ export default function ManufacturingClient() {
 
           {/* Real Component Imagery */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#FAF7F2]">
+            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8]">
               <Image
                 src="/images/studio/industrial-vent-component.webp"
                 alt="Precision slotted functional 3D printed vent component"
                 fill
                 priority
                 sizes="(max-width: 1024px) 50vw, 22vw"
-                className="object-cover"
+                className="object-contain p-2"
               />
               <span className="absolute bottom-3 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
                 Functional Vent Part
               </span>
             </div>
-            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#FAF7F2] mt-6">
+            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8] mt-6">
               <Image
                 src="/images/studio/prolet-custom-cap.webp"
                 alt="Custom multi-color branded lid manufactured at Layer XYZ"
                 fill
                 priority
                 sizes="(max-width: 1024px) 50vw, 22vw"
-                className="object-cover"
+                className="object-contain p-2"
               />
               <span className="absolute bottom-3 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
                 Branded Enclosure Cap

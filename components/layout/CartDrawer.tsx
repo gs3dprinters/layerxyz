@@ -56,9 +56,9 @@ export function CartDrawer() {
                 <div className="space-y-6">
                   {items.map((item) => (
                     <div key={`${item.productId}-${item.variantId}`} className="flex space-x-4 border-b border-[#E8E5DE] pb-6">
-                      <div className="w-20 h-24 bg-[#FFFFFF] relative rounded-sm overflow-hidden flex-shrink-0">
+                      <div className="w-20 h-24 bg-[#EDE5D8] relative rounded-sm overflow-hidden flex-shrink-0">
                         {item.image && (
-                          <Image src={item.image} alt={item.name} fill className="object-cover" />
+                          <Image src={item.image} alt={item.name} fill className="object-contain p-1" />
                         )}
                       </div>
                       <div className="flex flex-col flex-grow text-[#181818]">

@@ -201,41 +201,41 @@ export default function CustomStatuesClient() {
 
           {/* Real Completed Works Showcase */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#FAF7F2]">
+            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8]">
               <Image
                 src="/images/products/kala-portrait-statue/primary.webp"
                 alt="Completed full-colour family children custom portrait statue by Layer XYZ"
                 fill
                 priority
                 sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover"
+                className="object-contain p-2"
               />
               <span className="absolute bottom-3 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono uppercase px-3 py-1 rounded-full">
                 Family &amp; Children Statue
               </span>
             </div>
             <div className="grid grid-rows-2 gap-4">
-              <div className="relative rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#FAF7F2]">
+              <div className="relative rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8]">
                 <Image
                   src="/images/products/custom-portrait-sculpture/gallery-02.webp"
                   alt="Seenisamy engraved portrait bust finished at Layer XYZ studio"
                   fill
                   priority
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover"
+                  className="object-contain p-2"
                 />
                 <span className="absolute bottom-2.5 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full">
                   Portrait Bust
                 </span>
               </div>
-              <div className="relative rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#FAF7F2]">
+              <div className="relative rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8]">
                 <Image
                   src="/images/products/heritage-nandi-sculpture/primary.webp"
                   alt="3D printed sacred Hindu Nandi temple idol sculpture"
                   fill
                   priority
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover"
+                  className="object-contain p-2"
                 />
                 <span className="absolute bottom-2.5 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full">
                   Religious Idol
@@ -270,13 +270,13 @@ export default function CustomStatuesClient() {
                       : 'bg-[#FAF7F2] border-[#E8DCCB] hover:border-[#A58B70]'
                   }`}
                 >
-                  <div className="relative aspect-square w-full bg-[#EFE8DC] overflow-hidden">
+                  <div className="relative aspect-square w-full bg-[#EDE5D8] overflow-hidden">
                     <Image
                       src={cat.image}
                       alt={cat.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <div className="p-4 flex flex-col flex-grow justify-between">
@@ -338,13 +338,13 @@ export default function CustomStatuesClient() {
                   }`}
                 >
                   <div>
-                    <div className="relative aspect-[4/3] w-full bg-[#EFE8DC] overflow-hidden">
+                    <div className="relative aspect-[4/3] w-full bg-[#EDE5D8] overflow-hidden">
                       <Image
                         src={tier.image}
                         alt={tier.alt}
                         fill
                         sizes="(max-width: 1024px) 100vw, 33vw"
-                        className="object-cover object-center"
+                        className="object-contain object-center p-2"
                       />
                       <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#242321]/90 text-[#F5F0E8] text-[10px] font-mono uppercase tracking-wider">
                         {tier.height} ({tier.heightMm})
@@ -449,13 +449,13 @@ export default function CustomStatuesClient() {
                   }`}
                 >
                   <div>
-                    <div className="relative aspect-[4/3] w-full bg-[#EFE8DC] overflow-hidden">
+                    <div className="relative aspect-[4/3] w-full bg-[#EDE5D8] overflow-hidden">
                       <Image
                         src={fin.image}
                         alt={fin.alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="object-contain object-center p-2 group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#F5F0E8]/95 text-[#242321] text-[10px] font-mono uppercase tracking-wider border border-[#D4C5B0]">
                         {fin.tag}

@@ -58,13 +58,13 @@ export default function FeaturedCollectionsSection() {
                 className="group bg-[#FAF7F2] rounded-3xl overflow-hidden border border-[#E8DCCB] hover:border-[#C4B7A5] hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 {/* Image Container */}
-                <div className="relative aspect-[4/3] w-full bg-[#E8DCCB]/40 overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-[#EDE5D8] overflow-hidden">
                   <Image
                     src={category.image}
                     alt={category.imageAlt || category.name}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="object-contain object-center p-3 group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute top-4 left-4 bg-[#F5F0E8]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-[#242321] font-semibold border border-[#D4C5B0]">
                     0{index + 1}

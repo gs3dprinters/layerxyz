@@ -195,13 +195,13 @@ export default function PortfolioClient() {
                 className="group bg-[#2F2D2A] rounded-2xl overflow-hidden border border-[#3E3B36] hover:border-[#A58B70] transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[4/3] w-full bg-[#1A1918] overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full bg-[#EDE5D8] overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
                     />
                     <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#242321]/90 text-[#E8DCCB] text-[9px] font-mono uppercase tracking-wider border border-[#A58B70]/30">
                       {item.category}
@@ -254,13 +254,13 @@ export default function PortfolioClient() {
               className="group bg-[#FAF7F2] rounded-3xl overflow-hidden border border-[#E8DCCB] hover:border-[#A58B70] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="relative aspect-[4/3] w-full bg-[#EFE8DC] overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-[#EDE5D8] overflow-hidden">
                   <Image
                     src={item.image}
                     alt={item.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    className="object-contain object-center p-2 group-hover:scale-105 transition-transform duration-700"
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#F5F0E8]/95 text-[10px] font-mono uppercase tracking-wider text-[#242321] border border-[#D4C5B0]">
                     {item.category}

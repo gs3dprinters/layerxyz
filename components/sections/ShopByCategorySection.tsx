@@ -90,7 +90,7 @@ export default function ShopByCategorySection() {
               }`}
             >
               <div
-                className={`relative w-full overflow-hidden bg-[#EFE8DC] ${
+                className={`relative w-full overflow-hidden bg-[#EDE5D8] ${
                   idx === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'
                 }`}
               >
@@ -99,7 +99,7 @@ export default function ShopByCategorySection() {
                   alt={cat.displayName}
                   fill
                   sizes={idx === 0 ? '(max-width: 1024px) 100vw, 50vw' : '(max-width: 1024px) 50vw, 25vw'}
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  className="object-contain object-center p-2 group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#242321]/70 via-[#242321]/10 to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between text-[#F5F0E8]">

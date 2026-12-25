@@ -33,13 +33,13 @@ export default function BusinessDivisionsSection() {
             transition={{ duration: 0.6 }}
             className="group bg-[#FAF7F2] rounded-3xl overflow-hidden border border-[#E8DCCB] hover:border-[#A58B70] hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFE8DC]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EDE5D8]">
               <Image
                 src="/images/products/heritage-nandi-sculpture/primary.webp"
                 alt="Shop Layer XYZ custom sculptures, God idols, and personalised creations"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                className="object-contain object-center p-3 group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#242321]/60 via-transparent to-transparent" />
               <div className="absolute top-5 left-5">
@@ -89,13 +89,13 @@ export default function BusinessDivisionsSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="group bg-[#FAF7F2] rounded-3xl overflow-hidden border border-[#E8DCCB] hover:border-[#A58B70] hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#242321]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EDE5D8]">
               <Image
                 src="/images/studio/industrial-vent-component.webp"
                 alt="Layer XYZ Manufacturing functional 3D printed components and enclosures"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                className="object-contain object-center p-3 group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#242321]/75 via-[#242321]/15 to-transparent" />
               <div className="absolute top-5 left-5">

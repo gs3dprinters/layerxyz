@@ -94,13 +94,13 @@ export default function PortfolioSection() {
               href={item.href}
               className="group relative rounded-3xl overflow-hidden bg-[#FAF7F2] border border-[#E8DCCB] hover:border-[#A58B70] transition-all"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFE8DC]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDE5D8]">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  className="object-contain object-center p-2 group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#242321]/75 via-[#242321]/10 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-[#F5F0E8]">
@@ -145,13 +145,13 @@ export default function PortfolioSection() {
                 className="group bg-[#F5F0E8] rounded-2xl overflow-hidden border border-[#E8DCCB] hover:border-[#A58B70] transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[4/3] w-full bg-[#EFE8DC] overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full bg-[#EDE5D8] overflow-hidden">
                     <Image
                       src={part.image}
                       alt={part.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 25vw"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="object-contain object-center p-2 group-hover:scale-105 transition-transform duration-500"
                     />
                     <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#242321]/85 text-[#F5F0E8] text-[9px] font-mono uppercase tracking-wider">
                       {part.category}
