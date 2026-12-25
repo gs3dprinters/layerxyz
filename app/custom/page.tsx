@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
-import { getCustomProjectWhatsAppUrl } from '@/lib/utils';
+import { cleanPhoneInput, getCustomProjectWhatsAppUrl } from '@/lib/utils';
 import { MessageCircle, Layers, Ruler, Sparkles, Send, FileText } from 'lucide-react';
 import { MATERIALS } from '@/data/materials';
 
@@ -439,7 +439,7 @@ export default function CustomProjectPage() {
                           <input 
                             type="tel" 
                             value={formData.phone}
-                            onChange={(e) => updateField('phone', e.target.value)}
+                            onChange={(e) => updateField('phone', cleanPhoneInput(e.target.value))}
                             className="w-full p-3.5 bg-[#FAFAF8] border border-[#E8E5DE] rounded-2xl text-sm focus:outline-none focus:border-[#181817]"
                             required
                           />

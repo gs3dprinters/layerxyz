@@ -89,7 +89,7 @@ export function getCustomStatueWhatsAppUrl(data: {
   finish?: string;
   location?: string;
   budget?: string;
-  photoNames?: string[];
+  photoLinks?: string[];
   notes?: string;
 }): string {
   const phone = BUSINESS_WHATSAPP_NUMBER;
@@ -104,12 +104,13 @@ export function getCustomStatueWhatsAppUrl(data: {
   if (data.finish) text += `• Finish Preference: ${data.finish}\n`;
   if (data.location) text += `• Delivery Location: ${data.location}\n`;
   if (data.budget) text += `• Approximate Budget: ${data.budget}\n`;
-  if (data.photoNames && data.photoNames.length > 0) {
-    text += `• Reference Photos Selected (${data.photoNames.length}): ${data.photoNames.join(", ")}\n`;
-  }
   if (data.notes) text += `• Customisation Details: ${data.notes}\n`;
-  text +=
-    "\nI have reference photographs ready to attach here. Please confirm pricing, shipping charges, and estimated timeline.";
+  if (data.photoLinks?.length) {
+    text += `\nReference photos:\n${data.photoLinks.join("\n")}\n`;
+  } else {
+    text += "\nI have reference photographs ready to attach here.";
+  }
+  text += "\nPlease confirm pricing, shipping charges, and estimated timeline.";
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 
@@ -241,4 +242,10 @@ export function getWhatsAppOrderUrl(items: any[], subtotal?: number): string {
     total
   )}\n\nPlease confirm availability, shipping charges to my address, and payment details.`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+/** Keeps what a phone number can hold: digits, spaces and a plus sign at the start. */
+export function cleanPhoneInput(value: string): string {
+  const digitsAndSpaces = value.replace(/[^\d ]/g, "").trimStart();
+  return (value.trimStart().startsWith("+") ? "+" : "") + digitsAndSpaces.slice(0, 20);
 }

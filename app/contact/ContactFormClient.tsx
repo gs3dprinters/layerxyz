@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { MessageCircle, AlertCircle } from 'lucide-react';
 import { WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
-import { getWhatsAppUrl } from '@/lib/utils';
+import { cleanPhoneInput, getWhatsAppUrl } from '@/lib/utils';
 
 export default function ContactFormClient() {
   const [name, setName] = useState('');
@@ -100,7 +100,7 @@ export default function ContactFormClient() {
             required
             placeholder="+91 ..."
             value={whatsapp}
-            onChange={(e) => setWhatsapp(e.target.value)}
+            onChange={(e) => setWhatsapp(cleanPhoneInput(e.target.value))}
             className="w-full px-4 py-3 bg-white rounded-xl border border-[#E8DCCB] text-sm focus:outline-none focus:ring-2 focus:ring-[#242321]"
           />
         </div>

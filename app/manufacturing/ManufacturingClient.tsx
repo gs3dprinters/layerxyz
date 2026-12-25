@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { STUDIO_INFO } from '@/lib/config';
 import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
-import { getManufacturingWhatsAppUrl } from '@/lib/utils';
+import { cleanPhoneInput, getManufacturingWhatsAppUrl } from '@/lib/utils';
 
 const SERVICES = [
   {
@@ -427,7 +427,7 @@ export default function ManufacturingClient() {
                     required
                     placeholder="e.g. +91 98765 43210"
                     value={formData.whatsapp}
-                    onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, whatsapp: cleanPhoneInput(e.target.value) })}
                     className="w-full px-4 py-3 bg-white rounded-xl border border-[#E8DCCB] text-sm text-[#242321] placeholder-[#A8A49C] focus:outline-none focus:ring-2 focus:ring-[#242321]"
                   />
                 </div>

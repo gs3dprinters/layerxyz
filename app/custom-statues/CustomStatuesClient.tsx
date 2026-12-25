@@ -13,8 +13,9 @@ import {
   Palette,
   Truck,
 } from 'lucide-react';
-import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
-import { getCustomStatueWhatsAppUrl, formatPrice } from '@/lib/utils';
+import { PhotoUpload, usePhotoUploads } from '@/components/ui/PhotoUpload';
+import { WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
+import { cleanPhoneInput, getCustomStatueWhatsAppUrl, formatPrice } from '@/lib/utils';
 import { STUDIO_INFO } from '@/lib/config';
 
 const STATUE_CATEGORIES = [
@@ -124,6 +125,7 @@ export default function CustomStatuesClient() {
     notes: '',
   });
 
+  const photoUploads = usePhotoUploads();
   const [isOpened, setIsOpened] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -143,6 +145,14 @@ export default function CustomStatuesClient() {
       setErrorMsg('Please enter your delivery city or pin code.');
       return;
     }
+    if (photoUploads.isUploading) {
+      setErrorMsg('Your photos are still uploading. Please wait a moment, then try again.');
+      return;
+    }
+    if (photoUploads.hasFailed) {
+      setErrorMsg('A photo did not upload. Try it again or remove it, then continue.');
+      return;
+    }
 
     openWhatsApp(whatsappUrl, 'custom-statues');
     setIsOpened(true);
@@ -160,6 +170,7 @@ export default function CustomStatuesClient() {
     finish: formData.finish,
     location: formData.location,
     budget: formData.budget,
+    photoLinks: photoUploads.links,
     notes: formData.notes,
   });
 
@@ -488,7 +499,7 @@ export default function CustomStatuesClient() {
           {isOpened ? (
             <WhatsAppNextStep
               url={whatsappUrl}
-              attach="your reference photos"
+              attach={photoUploads.links.length === 0 ? 'your reference photos' : undefined}
               onEdit={() => setIsOpened(false)}
             />
           ) : (
@@ -533,7 +544,7 @@ export default function CustomStatuesClient() {
                     required
                     placeholder="e.g. +91 98765 43210"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, phone: cleanPhoneInput(e.target.value) })}
                     className="w-full px-4 py-3 bg-white rounded-xl border border-[#E8DCCB] text-sm text-[#242321] placeholder-[#A8A49C] focus:outline-none focus:ring-2 focus:ring-[#242321]"
                   />
                 </div>
@@ -594,10 +605,7 @@ export default function CustomStatuesClient() {
                 </div>
               )}
 
-              <AttachInWhatsAppNote>
-                You attach your reference photos in WhatsApp. A clear front view, a side view and a photo of the
-                clothing give the best likeness.
-              </AttachInWhatsAppNote>
+              <PhotoUpload uploads={photoUploads} />
 
               {/* Finishing Preference Selector */}
               <div>
