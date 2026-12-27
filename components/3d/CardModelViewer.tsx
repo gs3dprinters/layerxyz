@@ -148,25 +148,31 @@ export function CardModelViewer({
           }
         });
 
-        // Compute Bounding Box and Center Model
+        // Stand the tilted personalized name keychain upright facing the camera
+        if (modelUrl.includes('personalized')) {
+          root.rotation.x = (55 * Math.PI) / 180;
+          root.rotation.y = (-10 * Math.PI) / 180;
+          root.updateMatrixWorld(true);
+        }
+
+        // Compute Bounding Box and Center Model after orientation fix
         const box = new THREE.Box3().setFromObject(root);
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
         const maxDim = Math.max(size.x, size.y, size.z);
-        const targetHeight = 1.85;
+        const targetHeight = modelUrl.includes('personalized') ? 2.15 : 1.85;
         const scale = targetHeight / (maxDim || 1);
 
         root.scale.setScalar(scale);
-        root.position.x = -center.x * scale;
-        root.position.z = -center.z * scale;
-        // Align base cleanly with the ground shadow plane
-        root.position.y = -box.min.y * scale - 0.75;
-
-        // Give custom nameplate desk sculpture a slight natural initial 3/4 tilt
-        if (modelUrl.includes('personalized')) {
-          root.rotation.x = 0.2;
-          root.position.y += 0.2;
-        }
+        root.updateMatrixWorld(true);
+        const scaledBox = new THREE.Box3().setFromObject(root);
+        const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+        root.position.x -= scaledCenter.x;
+        root.position.z -= scaledCenter.z;
+        // Align base cleanly with the ground shadow plane (centered vertically for flat keychains)
+        root.position.y += modelUrl.includes('personalized')
+          ? -scaledCenter.y
+          : -scaledBox.min.y - 0.75;
 
         pivotGroup.add(root);
         setIsLoaded(true);

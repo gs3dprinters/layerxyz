@@ -267,18 +267,29 @@ export function ProductViewer({
           if (loadTimeout) clearTimeout(loadTimeout);
           const root = gltf.scene;
 
-          // Compute bounding box & auto-scale to fit studio stage
+          // Stand the tilted personalized name keychain upright facing the camera
+          if (effectiveModelPath.includes('personalized')) {
+            root.rotation.x = (55 * Math.PI) / 180;
+            root.rotation.y = (-8 * Math.PI) / 180;
+            root.updateMatrixWorld(true);
+          }
+
+          // Compute bounding box & auto-scale to fit studio stage after orientation
           const box = new THREE.Box3().setFromObject(root);
-          const center = box.getCenter(new THREE.Vector3());
           const size = box.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z);
-          const targetHeight = 2.2;
+          const targetHeight = effectiveModelPath.includes('personalized') ? 2.4 : 2.2;
           const scale = targetHeight / (maxDim || 1);
 
           root.scale.setScalar(scale);
-          root.position.x = -center.x * scale;
-          root.position.z = -center.z * scale;
-          root.position.y = -box.min.y * scale - 1.15; // Ground alignment
+          root.updateMatrixWorld(true);
+          const scaledBox = new THREE.Box3().setFromObject(root);
+          const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+          root.position.x -= scaledCenter.x;
+          root.position.z -= scaledCenter.z;
+          root.position.y += effectiveModelPath.includes('personalized')
+            ? -scaledCenter.y
+            : -scaledBox.min.y - 1.15; // Ground alignment
 
           // Apply initial PBR material
           applyMaterialToModel(root, getMaterialPreset());
