@@ -130,14 +130,18 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <div className="mt-3 pt-2.5 flex items-center justify-between border-t border-[#E8DCCB]/70">
-            <div className="flex items-baseline gap-1.5">
+            <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
               <span className="text-sm font-semibold text-[#242321]">
                 {formattedPrice}
               </span>
               {product.unitLabel && (
                 <span className="text-[11px] font-mono text-[#6F6B63]">
-                  {' '}
                   {product.unitLabel}
+                </span>
+              )}
+              {product.minOrderQty && product.minOrderQty > 1 && (
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#49392E] bg-[#E8DCCB]/60 px-1.5 py-0.5 rounded-full">
+                  MOQ {product.minOrderQty}
                 </span>
               )}
             </div>

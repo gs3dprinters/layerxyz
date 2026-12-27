@@ -70,6 +70,7 @@ export function CartDrawer() {
                             <div className="text-xs text-[#777777] mt-1 space-y-0.5">
                               {item.size && <p>{item.size.toLowerCase().includes('piece') ? 'Option' : 'Size'}: {item.size}</p>}
                               {item.material && <p>Material: {item.material}</p>}
+                              {item.minOrderQty && item.minOrderQty > 1 && <p>MOQ: {item.minOrderQty} pieces</p>}
                             </div>
                           </div>
                           <button 
@@ -83,8 +84,9 @@ export function CartDrawer() {
                         <div className="flex justify-between items-end mt-auto pt-4">
                           <div className="flex items-center border border-[#D4D0C8] rounded-sm">
                             <button 
-                              onClick={() => updateQuantity(item.productId, item.variantId, item.quantity - 1)}
-                              className="px-2 py-1 hover:bg-[#E8E5DE] transition-colors"
+                              onClick={() => updateQuantity(item.productId, item.variantId, Math.max(item.minOrderQty || 1, item.quantity - 1))}
+                              disabled={item.quantity <= (item.minOrderQty || 1)}
+                              className="px-2 py-1 hover:bg-[#E8E5DE] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                             >
                               <Minus size={14} />
                             </button>

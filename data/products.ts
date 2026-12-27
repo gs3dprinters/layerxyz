@@ -24,6 +24,7 @@ export interface Product {
   price: number;
   pricePrefix?: string;
   unitLabel?: string;
+  minOrderQty?: number;
   sizeSelectorLabel?: string;
   comparePrice?: number;
   category: 'sculptures' | 'figurines' | 'home' | 'collectibles' | 'limited';
@@ -158,27 +159,25 @@ const BASE_PRODUCTS: Product[] = [
   {
     id: 'prod_personalized_name',
     slug: 'personalized-name-sculpture',
-    name: 'Personalized Name & Desk Sculpture',
-    categoryLabel: 'PERSONALIZED OBJECTS',
-    description: 'Custom names, desk objects, decorative pieces and personalized gifts.',
-    longDescription: 'Custom 3D typography nameplates, monogram desk sculptures, and personalized pieces. Produced to order in selected studio finishes with balanced weighted architecture for workspaces and gifting.',
-    price: 499,
+    name: 'Custom Name Keychain',
+    categoryLabel: 'CUSTOM KEYCHAINS',
+    description: 'Custom 3D printed dual-color name keychains made to order.',
+    longDescription: 'Personalized 3D printed dual-color name keychains crafted with crisp raised lettering and an integrated keyring loop. Starting at ₹50 per keychain with a minimum order quantity of 5 pieces. Made to order for gifting, events, teams, and bulk orders.',
+    price: 50,
     pricePrefix: 'From ',
-    comparePrice: 990,
+    unitLabel: 'per keychain',
+    minOrderQty: 5,
     category: 'home',
     categorySlug: 'gifts',
-    categorySlugs: ['gifts', 'home-decor', 'custom-creations'],
-    subcategorySlugs: ['name-photo-gifts', 'personalized-gifts', 'table-decor', 'personalized-designs'],
+    categorySlugs: ['gifts', 'custom-creations'],
+    subcategorySlugs: ['keychains', 'personalized-gifts', 'name-photo-gifts', 'personalized-designs'],
     isCustomizable: true,
+    dimensions: 'Custom Name · Keyring Loop',
     images: ['/images/products/personalized-name-sculpture.jpg'],
     model: '/models/personalized-name-sculpture.glb',
     modelUrl: '/models/personalized-name-sculpture.glb',
     hasModel: true,
-    sizes: [
-      { label: 'Compact / Pocket', dimensions: '90 × 30 × 15 mm', price: 499 },
-      { label: 'Executive Desk', dimensions: '180 × 55 × 25 mm', price: 1190 },
-      { label: 'Studio Statement', dimensions: '300 × 90 × 40 mm', price: 2490 },
-    ],
+    sizes: [],
     materials: [
       { label: 'PLA / PLA Pro+', slug: 'pla-pro-plus' },
       { label: 'Studio PETG', slug: 'petg' },
@@ -192,9 +191,10 @@ const BASE_PRODUCTS: Product[] = [
     madeToOrder: true,
     badge: 'CUSTOM',
     details: {
-      description: 'Personalized with your chosen name, word, initials, or brand mark. Custom 3D typography designed for desktop presence.',
-      shipping: 'Made to order. Delivery time varies by object, size, finishing requirements and destination.',
-      care: 'Wipe with damp cloth. Stable base keeps the piece standing upright.',
+      description: 'Personalized with your chosen name, word, or initials with raised dual-color lettering and a built-in keyring loop. Starting at ₹50 per keychain (MOQ: 5 pieces).',
+      shipping: 'Made to order (MOQ: 5 keychains). Final price depends on name length, size, and color finish. Delivery time varies by order quantity and destination.',
+      care: 'Wipe with a clean damp cloth. Avoid prolonged direct high heat.',
+      specifications: 'Starting Price: ₹50 per keychain · Minimum Order Quantity: 5 pieces · Production: 3D printed to order',
     },
     colors: ['#ECEAE4', '#2A2A2A', '#C4B5A0'],
     relatedSlugs: ['custom-portrait-sculpture', 'heritage-nandi-sculpture', 'nataraja-statement-sculpture'],

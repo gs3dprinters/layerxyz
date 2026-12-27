@@ -48,12 +48,15 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
 
   if (!product) return notFound();
 
+  // Minimum order quantity support
+  const minQty = product.minOrderQty && product.minOrderQty > 1 ? product.minOrderQty : 1;
+
   // State
   const [activeMediaMode, setActiveMediaMode] = useState<'3d' | number>(product.hasModel && product.modelUrl ? '3d' : 0);
   const [selectedSize, setSelectedSize] = useState<any>(product.sizes?.[0] || null);
   const [selectedFinish, setSelectedFinish] = useState<any>(product.finishes?.[0] || null);
   const [selectedMaterial, setSelectedMaterial] = useState<any>(product.materials?.[0] || null);
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(minQty);
   const [isAdded, setIsAdded] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
@@ -79,7 +82,8 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
       slug: product.slug,
       name: product.name,
       price: currentPrice,
-      quantity,
+      quantity: Math.max(minQty, quantity),
+      minOrderQty: minQty > 1 ? minQty : undefined,
       size: sizeLabel,
       material: matLabel,
       finish: finishLabel,
@@ -279,9 +283,17 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
                 </div>
               </div>
             ) : (
-              <div className="mb-8 p-4 rounded-2xl bg-[#FAFAF8] border border-[#E8E5DE] flex justify-between items-center text-xs">
-                <span className="font-mono uppercase text-[#6F6B63]">Dimensions</span>
-                <span className="font-medium text-[#171716]">Bespoke Sizing Available</span>
+              <div className="mb-8 p-4 rounded-2xl bg-[#FAFAF8] border border-[#E8E5DE] flex flex-col gap-2 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="font-mono uppercase text-[#6F6B63]">Dimensions</span>
+                  <span className="font-medium text-[#171716]">{product.dimensions || 'Bespoke Sizing Available'}</span>
+                </div>
+                {minQty > 1 && (
+                  <div className="flex justify-between items-center pt-2 border-t border-[#E8E5DE]">
+                    <span className="font-mono uppercase text-[#6F6B63]">Minimum Order Quantity</span>
+                    <span className="font-semibold text-[#171716]">MOQ: {minQty} pieces</span>
+                  </div>
+                )}
               </div>
             )}
 
@@ -325,12 +337,13 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
             )}
 
             {/* QUANTITY & ACTIONS */}
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex flex-wrap items-center gap-4 mb-6">
               <div className="inline-flex items-center border border-[#E8E5DE] rounded-full bg-white px-2 py-1 shadow-2xs">
                 <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  onClick={() => setQuantity(Math.max(minQty, quantity - 1))}
+                  disabled={quantity <= minQty}
                   aria-label="Decrease quantity"
-                  className="p-2 text-[#6F6B63] hover:text-[#171716] transition-colors rounded-full hover:bg-[#F4F1EA]"
+                  className="p-2 text-[#6F6B63] hover:text-[#171716] disabled:opacity-40 disabled:cursor-not-allowed transition-colors rounded-full hover:bg-[#F4F1EA]"
                 >
                   <Minus size={15} />
                 </button>
@@ -346,11 +359,18 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
                 </button>
               </div>
 
-              {!isQuoteOnly && (
-                <span className="text-xs text-[#6F6B63] font-mono">
-                  Subtotal: {formatPrice(currentPrice * quantity)}
-                </span>
-              )}
+              <div className="flex flex-col">
+                {!isQuoteOnly && (
+                  <span className="text-xs text-[#6F6B63] font-mono">
+                    Subtotal: {formatPrice(currentPrice * quantity)}
+                  </span>
+                )}
+                {minQty > 1 && (
+                  <span className="text-[11px] text-[#49392E] font-mono">
+                    MOQ: {minQty} pieces minimum
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* PRIMARY CTA: Dominant Add to Cart or Quote Request */}
@@ -395,7 +415,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
               {/* Direct Studio WhatsApp Inquiry Action */}
               {!isQuoteOnly && (() => {
                 const inquiryUrl = getWhatsAppUrl(
-                  `Hi Layer XYZ, I'm inquiring about ordering the "${product.name}" in ${selectedFinish?.label || 'standard finish'} (${selectedSize?.label || 'standard size'}) priced at ${formatPrice(currentPrice)}.\nLink: https://layerxyz.vercel.app/product/${product.slug}`
+                  `Hi Layer XYZ, I'm inquiring about ordering "${product.name}" in ${selectedFinish?.label || 'standard finish'} (${selectedSize?.label || product.dimensions || 'standard size'}), quantity ${quantity}${minQty > 1 ? ` (MOQ: ${minQty})` : ''}, starting at ${formatPrice(currentPrice)}${product.unitLabel ? ` ${product.unitLabel}` : ''} (subtotal: ${formatPrice(currentPrice * quantity)}).\nLink: https://layerxyz.vercel.app/product/${product.slug}`
                 );
                 return (
                   <a

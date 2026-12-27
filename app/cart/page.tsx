@@ -68,6 +68,7 @@ export default function CartPage() {
                         {item.size && <span>{item.size.toLowerCase().includes('piece') ? 'Option' : 'Size'}: <strong className="text-[#171716]">{item.size}</strong></span>}
                         {item.finish && <span>• Finish: <strong className="text-[#171716]">{item.finish}</strong></span>}
                         {item.material && <span>• Material: <strong className="text-[#171716]">{item.material}</strong></span>}
+                        {item.minOrderQty && item.minOrderQty > 1 && <span>• MOQ: <strong className="text-[#171716]">{item.minOrderQty}</strong></span>}
                       </p>
                       <div className="text-sm font-semibold text-[#171716] mt-2 sm:hidden">
                         {formatPrice(item.price * item.quantity)}
@@ -79,9 +80,9 @@ export default function CartPage() {
                     {/* Quantity controls */}
                     <div className="flex items-center border border-[#E8E5DE] rounded-full overflow-hidden bg-white px-2 py-1">
                       <button 
-                        onClick={() => updateQuantity(itemId, item.quantity - 1)}
-                        className="p-1.5 hover:bg-[#F4F1EA] transition-colors text-[#6F6B63] hover:text-[#171716] rounded-full"
-                        disabled={item.quantity <= 1}
+                        onClick={() => updateQuantity(itemId, Math.max(item.minOrderQty || 1, item.quantity - 1))}
+                        className="p-1.5 hover:bg-[#F4F1EA] disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-[#6F6B63] hover:text-[#171716] rounded-full"
+                        disabled={item.quantity <= (item.minOrderQty || 1)}
                         aria-label="Decrease quantity"
                       >
                         <Minus size={14} />

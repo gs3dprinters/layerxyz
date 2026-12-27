@@ -155,7 +155,7 @@ export default function FeaturedCollection() {
 
             {/* Bottom Secondary Grid: Name Sculpture + Nataraja */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* 3. Personalized Name & Desk Sculpture */}
+              {/* 3. Custom Name Keychain */}
               <motion.div
                 initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -182,7 +182,9 @@ export default function FeaturedCollection() {
                       {nameProduct.name}
                     </h4>
                     <span className="text-xs font-semibold text-[#171716] block mt-1">
-                      {formatPrice(nameProduct.price)}
+                      {nameProduct.pricePrefix || ''}{formatPrice(nameProduct.price)}
+                      {nameProduct.unitLabel ? ` ${nameProduct.unitLabel}` : ''}
+                      {nameProduct.minOrderQty && nameProduct.minOrderQty > 1 ? ` · MOQ ${nameProduct.minOrderQty}` : ''}
                     </span>
                   </div>
                 </Link>

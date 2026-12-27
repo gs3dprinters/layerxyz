@@ -13,6 +13,7 @@ export interface CartItem {
   material?: string;
   finish?: string;
   image?: string;
+  minOrderQty?: number;
   product?: any;
   variantId?: string;
 }
@@ -96,11 +97,11 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       }
       return {
         ...state,
-        items: state.items.map((item) =>
-          matchesItem(item, action.payload)
-            ? { ...item, quantity: action.payload.quantity }
-            : item
-        ),
+        items: state.items.map((item) => {
+          if (!matchesItem(item, action.payload)) return item;
+          const minQty = item.minOrderQty && item.minOrderQty > 1 ? item.minOrderQty : 1;
+          return { ...item, quantity: Math.max(minQty, action.payload.quantity) };
+        }),
       };
     }
 
