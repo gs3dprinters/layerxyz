@@ -39,8 +39,11 @@ export function ProductCard({ product }: ProductCardProps) {
     }
   };
 
-  const formattedPrice = `${product.pricePrefix || ''}${formatPrice(product.price)}`;
-  const viewActionLabel = modelUrl ? 'VIEW IN 3D' : 'VIEW PRODUCT';
+  const hasPrice = product.price > 0;
+  const formattedPrice = hasPrice
+    ? `${product.pricePrefix || ''}${formatPrice(product.price)}`
+    : 'Quote on Request';
+  const viewActionLabel = modelUrl ? 'VIEW IN 3D' : hasPrice ? 'VIEW PRODUCT' : 'ENQUIRE';
 
   return (
     <div
@@ -74,9 +77,9 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
           )}
 
-          {/* 3D Model / Studio Image */}
+          {/* 3D Model / Studio Image (only mount WebGL preview on hover so initial shop photos always show crisply) */}
           <div className="w-full h-full">
-            {modelUrl ? (
+            {modelUrl && isHovered ? (
               <CardModelViewer
                 modelUrl={modelUrl}
                 posterImage={posterImage}

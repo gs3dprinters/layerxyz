@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       '@type': 'Brand',
       name: 'LAYER XYZ',
     },
-    offers: {
+    offers: product.price > 0 ? {
       '@type': 'Offer',
       url: `${STUDIO_INFO.siteUrl}/product/${product.slug}`,
       priceCurrency: 'INR',
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       availability: product.available
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
-    },
+    } : undefined,
   };
 
   return (

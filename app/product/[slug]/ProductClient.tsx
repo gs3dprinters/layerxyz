@@ -63,6 +63,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
 
   // Dynamic Price calculation based on real product size data
   const currentPrice = selectedSize ? selectedSize.price : product.price;
+  const isQuoteOnly = currentPrice <= 0;
 
   // Active finish slug for live 3D Three.js PBR material updates
   const activeFinishSlug = selectedFinish?.slug || 'warm-sandstone';
@@ -214,17 +215,23 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
             <div className="flex items-baseline gap-4 mb-8 pb-8 border-b border-[#E8E5DE]">
               <div className="flex items-baseline gap-2">
                 <span className="text-3xl sm:text-4xl font-semibold text-[#171716] tracking-tight">
-                  {product.pricePrefix && !selectedSize ? product.pricePrefix : ''}
-                  {formatPrice(currentPrice)}
+                  {isQuoteOnly ? (
+                    'Quote on Request'
+                  ) : (
+                    <>
+                      {product.pricePrefix && !selectedSize ? product.pricePrefix : ''}
+                      {formatPrice(currentPrice)}
+                    </>
+                  )}
                 </span>
-                {product.unitLabel && (
+                {product.unitLabel && !isQuoteOnly && (
                   <span className="text-sm font-mono text-[#6F6B63]">
                     {selectedSize ? `(${selectedSize.label})` : product.unitLabel}
                   </span>
                 )}
               </div>
 
-              {product.comparePrice && (
+              {product.comparePrice && !isQuoteOnly && (
                 <span className="text-base font-mono text-[#8E8B83] line-through">
                   {formatPrice(product.comparePrice)}
                 </span>
@@ -264,7 +271,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
                       >
                         <span className="block text-xs font-medium">{size.label}</span>
                         <span className={`block text-[11px] mt-1 ${isSelected ? 'text-[#C8B89F]' : 'text-[#6F6B63]'}`}>
-                          {formatPrice(size.price)}
+                          {size.price > 0 ? formatPrice(size.price) : 'Custom quote'}
                         </span>
                       </button>
                     );
@@ -339,28 +346,43 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
                 </button>
               </div>
 
-              <span className="text-xs text-[#6F6B63] font-mono">
-                Subtotal: {formatPrice(currentPrice * quantity)}
-              </span>
+              {!isQuoteOnly && (
+                <span className="text-xs text-[#6F6B63] font-mono">
+                  Subtotal: {formatPrice(currentPrice * quantity)}
+                </span>
+              )}
             </div>
 
-            {/* PRIMARY CTA: Dominant Add to Cart */}
+            {/* PRIMARY CTA: Dominant Add to Cart or Quote Request */}
             <div className="flex flex-col gap-3 mb-8">
-              <button
-                onClick={handleAddToCart}
-                className="w-full py-4 px-8 rounded-full bg-[#181817] text-[#F4F1EA] font-medium text-sm tracking-wide hover:bg-[#2A2A28] transition-colors shadow-sm flex items-center justify-center gap-2"
-              >
-                {isAdded ? (
-                  <>
-                    <Check size={16} className="text-[#C8B89F]" />
-                    ADDED TO CART
-                  </>
-                ) : (
-                  <>
-                    ADD TO CART • {formatPrice(currentPrice * quantity)}
-                  </>
-                )}
-              </button>
+              {isQuoteOnly ? (
+                <a
+                  href={getWhatsAppUrl(
+                    `Hi LAYER XYZ, I'm interested in "${product.name}" (${selectedSize?.label || 'Standard'}, ${selectedFinish?.label || 'Studio Finish'}, qty ${quantity}). Please share pricing and timeline.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-4 px-8 rounded-full bg-[#181817] text-[#F4F1EA] font-medium text-sm tracking-wide hover:bg-[#2A2A28] transition-colors shadow-sm flex items-center justify-center gap-2"
+                >
+                  REQUEST QUOTE ON WHATSAPP <ArrowRight size={16} />
+                </a>
+              ) : (
+                <button
+                  onClick={handleAddToCart}
+                  className="w-full py-4 px-8 rounded-full bg-[#181817] text-[#F4F1EA] font-medium text-sm tracking-wide hover:bg-[#2A2A28] transition-colors shadow-sm flex items-center justify-center gap-2"
+                >
+                  {isAdded ? (
+                    <>
+                      <Check size={16} className="text-[#C8B89F]" />
+                      ADDED TO CART
+                    </>
+                  ) : (
+                    <>
+                      ADD TO CART • {formatPrice(currentPrice * quantity)}
+                    </>
+                  )}
+                </button>
+              )}
 
               {/* Secondary CTA: Custom Version / Commission */}
               <Link
@@ -371,7 +393,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
               </Link>
 
               {/* Direct Studio WhatsApp Inquiry Action */}
-              {(() => {
+              {!isQuoteOnly && (() => {
                 const inquiryUrl = getWhatsAppUrl(
                   `Hi Layer XYZ, I'm inquiring about ordering the "${product.name}" in ${selectedFinish?.label || 'standard finish'} (${selectedSize?.label || 'standard size'}) priced at ${formatPrice(currentPrice)}.\nLink: https://layerxyz.vercel.app/product/${product.slug}`
                 );

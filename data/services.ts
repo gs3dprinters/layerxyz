@@ -23,7 +23,7 @@ export const SERVICES: Service[] = [
     subtitle: "Precision Digital Fabrication",
     description:
       "Carefully produced printing for custom designs, components, models and one-off creations. Prepared for clean form and consistent layer quality.",
-    image: "/images/service-printing.jpg",
+    image: "/images/studio/prolet-custom-cap.webp",
     capabilities: [
       "One-off custom models & geometry",
       "Low-volume bespoke production",
@@ -46,7 +46,7 @@ export const SERVICES: Service[] = [
     subtitle: "Sculptural Scale & Figurative Craft",
     description:
       "Detailed figurines, character models and statement-scale sculptures built from digital designs. From delicate tabletop miniatures to commanding life-size centrepieces.",
-    image: "/images/service-sculptures.jpg",
+    image: "/images/instagram/lord-vishnu-statue.webp",
     capabilities: [
       "Expressive anatomy & digital characters",
       "Multi-part modular statue assembly",
@@ -69,7 +69,7 @@ export const SERVICES: Service[] = [
     subtitle: "Rapid Iteration & Physical Proofing",
     description:
       "Turn concepts into physical prototypes quickly, iterate faster and validate ideas in the real world. Test fit, feel, ergonomics, and spatial interaction before tooling.",
-    image: "/images/service-prototyping.jpg",
+    image: "/images/studio/industrial-vent-component.webp",
     capabilities: [
       "Ergonomic verification models",
       "Functional snap-fits & living hinges",
@@ -92,7 +92,7 @@ export const SERVICES: Service[] = [
     subtitle: "Large-Format Multi-Piece Engineering",
     description:
       "Complex, oversized or multi-part projects engineered, printed and assembled to specification. When standard machines hit their limits, our fabrication pipeline begins.",
-    image: "/images/service-fabrication.jpg",
+    image: "/images/studio/sectional-bust-production.webp",
     capabilities: [
       "Multi-piece algorithmic mesh slicing",
       "Keyed alignment joints & dowel pin sockets",

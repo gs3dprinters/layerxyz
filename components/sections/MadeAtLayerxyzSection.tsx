@@ -39,7 +39,7 @@ const COMPLETED_WORKS: CompletedProject[] = [
     description: 'Suspended human form balanced across tensioned horizontal filaments inside an arched cradle base for modern tabletops.',
     image: '/images/instagram/floating-figure-sculpture.webp',
     badge: 'LAYER XYZ STUDIO',
-    productSlug: 'sculptural-form-i',
+    productSlug: 'floating-figure-sculpture',
   },
   {
     title: 'Lord Vishnu Deity Statue',

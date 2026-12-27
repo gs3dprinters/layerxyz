@@ -35,11 +35,11 @@ export const PROJECTS: Project[] = [
     headline: "Multi-section organic sculpture developed for exhibition.",
     description:
       "A large-format sculptural study developed as a modular physical object, combining flowing geometry with a strong architectural presence.",
-    image: "/images/project-sculpture.jpg",
+    image: "/images/studio/sectional-bust-production.webp",
     gallery: [
-      "/images/project-sculpture.jpg",
-      "/images/project-sculpture-detail.jpg",
-      "/images/project-sculpture-joints.jpg",
+      "/images/studio/sectional-bust-production.webp",
+      "/images/instagram/seenisamy-bust.webp",
+      "/images/instagram/male-portrait-bust.webp",
     ],
     specs: {
       scale: "Statement / XL",
@@ -69,10 +69,10 @@ export const PROJECTS: Project[] = [
     headline: "Tactile ergonomics study developed for physical evaluation.",
     description:
       "A physical design study exploring tactile contours, surface ergonomics, and component fit for handheld interaction.",
-    image: "/images/project-prototype.jpg",
+    image: "/images/studio/industrial-vent-component.webp",
     gallery: [
-      "/images/project-prototype.jpg",
-      "/images/project-prototype-internal.jpg",
+      "/images/studio/industrial-vent-component.webp",
+      "/images/studio/prolet-custom-cap.webp",
     ],
     specs: {
       scale: "Desktop Study",
@@ -102,10 +102,9 @@ export const PROJECTS: Project[] = [
     headline: "Intricate architectural model with complex lattice spans.",
     description:
       "A 1:100 scale structural study displaying dual-curvature shell geometry and self-supporting columns for an architectural design presentation.",
-    image: "/images/project-pavilion.jpg",
+    image: "/images/instagram/floating-figure-sculpture.webp",
     gallery: [
-      "/images/project-pavilion.jpg",
-      "/images/project-pavilion-angle.jpg",
+      "/images/instagram/floating-figure-sculpture.webp",
     ],
     specs: {
       scale: "Scale Model",
@@ -135,10 +134,10 @@ export const PROJECTS: Project[] = [
     headline: "Detailed figurative sculpture with crisp surface definition.",
     description:
       "A 450mm collectible sculpture rendered from a digital model with detailed surface contours, mechanical forms, and a studio finish.",
-    image: "/images/project-figurine.jpg",
+    image: "/images/instagram/vijay-figurine.webp",
     gallery: [
-      "/images/project-figurine.jpg",
-      "/images/project-figurine-macro.jpg",
+      "/images/instagram/vijay-figurine.webp",
+      "/images/instagram/vijay-bust.webp",
     ],
     specs: {
       scale: "Medium / Large",
@@ -168,9 +167,9 @@ export const PROJECTS: Project[] = [
     headline: "Physical demonstration study of mechanical gear interaction.",
     description:
       "A functional gear interaction study fabricated to evaluate rotational movement and mechanical geometry.",
-    image: "/images/project-gear.jpg",
+    image: "/images/studio/prolet-custom-cap.webp",
     gallery: [
-      "/images/project-gear.jpg",
+      "/images/studio/prolet-custom-cap.webp",
     ],
     specs: {
       scale: "Desktop Mechanism",
@@ -200,9 +199,9 @@ export const PROJECTS: Project[] = [
     headline: "Sculptural wall panel designed with mathematical surface patterns.",
     description:
       "A custom wall-mounted panel based on acoustic diffusion geometry, balancing functional sound scattering with sculptural presence.",
-    image: "/images/project-diffuser.jpg",
+    image: "/images/products/toothbrush-slider-holder/primary.webp",
     gallery: [
-      "/images/project-diffuser.jpg",
+      "/images/products/toothbrush-slider-holder/primary.webp",
     ],
     specs: {
       scale: "Statement Wall Panel",

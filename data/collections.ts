@@ -15,7 +15,7 @@ export const COLLECTIONS: Collection[] = [
     name: 'Sculptures',
     tagline: 'Objects with presence.',
     description: 'Abstract and architectural forms that command attention. Each sculpture is designed to exist as a standalone statement — objects that shift perception depending on where you stand.',
-    productSlugs: ['sculptural-form-i', 'monolith-series', 'abstract-wave'],
+    productSlugs: ['custom-portrait-sculpture', 'nataraja-statement-sculpture', 'lord-vishnu-lotus-statue', 'floating-figure-sculpture'],
     color: '#181818',
   },
   {
@@ -24,7 +24,7 @@ export const COLLECTIONS: Collection[] = [
     name: 'Figurines',
     tagline: 'Characters, people and ideas made physical.',
     description: 'From mythical creatures to contemplative figures and bespoke portrait statues, our figurine collection brings digital sculptures into the physical world with extraordinary detail and craftsmanship.',
-    productSlugs: ['kala-portrait-statue', 'the-guardian', 'mythic-dragon', 'the-architect'],
+    productSlugs: ['kala-portrait-statue', 'thalapathy-vijay-figurine', 'thalapathy-vijay-bust', 'gold-silk-portrait-figurine', 'multicolor-avatar-miniature'],
     color: '#3F3D56',
   },
   {
@@ -33,7 +33,7 @@ export const COLLECTIONS: Collection[] = [
     name: 'Home Objects',
     tagline: 'Functional objects with an unusual point of view.',
     description: 'Objects designed for daily life that refuse to be ordinary. Vases, planters, organizers and acoustic panels — each one balances function with distinctive form.',
-    productSlugs: ['geometric-vessel', 'wave-diffuser', 'modular-planter', 'desk-organizer'],
+    productSlugs: ['toothbrush-slider-holder', 'personalized-name-sculpture', 'heritage-nandi-sculpture', 'floating-figure-sculpture'],
     color: '#C4B5A0',
   },
   {
@@ -42,7 +42,7 @@ export const COLLECTIONS: Collection[] = [
     name: 'Limited Objects',
     tagline: 'Small runs. Made to order.',
     description: 'Numbered editions and experimental pieces. These objects push the boundaries of what we can make and are produced in intentionally limited quantities.',
-    productSlugs: ['celestial-sphere', 'kinetic-mobile'],
+    productSlugs: ['nataraja-statement-sculpture', 'heritage-nandi-sculpture', 'floating-figure-sculpture'],
     color: '#8B4513',
   },
   {
