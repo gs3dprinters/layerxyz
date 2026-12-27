@@ -11,7 +11,10 @@ const VERIFIED_SHOWCASE_SLUGS = [
   'kala-portrait-statue',
   'toothbrush-slider-holder',
   'personalized-name-sculpture',
+  'custom-name-board',
   'nataraja-statement-sculpture',
+  'lord-vishnu-lotus-statue',
+  'thalapathy-vijay-figurine',
 ];
 
 export default function FeaturedProductsSection() {
