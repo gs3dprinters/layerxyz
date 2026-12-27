@@ -184,9 +184,9 @@ const BASE_PRODUCTS: Product[] = [
       { label: 'Studio PETG', slug: 'petg' },
     ],
     finishes: [
+      { label: 'Chalk White', slug: 'chalk-white' },
       { label: 'Brushed Graphite', slug: 'brushed-graphite' },
       { label: 'Obsidian Matte', slug: 'obsidian-matte' },
-      { label: 'Chalk White', slug: 'chalk-white' },
     ],
     available: true,
     madeToOrder: true,
@@ -196,7 +196,7 @@ const BASE_PRODUCTS: Product[] = [
       shipping: 'Made to order. Delivery time varies by object, size, finishing requirements and destination.',
       care: 'Wipe with damp cloth. Stable base keeps the piece standing upright.',
     },
-    colors: ['#2A2A2A', '#ECEAE4', '#C4B5A0'],
+    colors: ['#ECEAE4', '#2A2A2A', '#C4B5A0'],
     relatedSlugs: ['custom-portrait-sculpture', 'heritage-nandi-sculpture', 'nataraja-statement-sculpture'],
   },
   {
