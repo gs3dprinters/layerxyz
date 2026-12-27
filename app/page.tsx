@@ -4,6 +4,7 @@ import BusinessDivisionsSection from '@/components/sections/BusinessDivisionsSec
 import IndustrialManufacturingSection from '@/components/sections/IndustrialManufacturingSection';
 import ShopByCategorySection from '@/components/sections/ShopByCategorySection';
 import FeaturedProductsSection from '@/components/sections/FeaturedProductsSection';
+import CustomNameBoardSection from '@/components/sections/CustomNameBoardSection';
 import ManufacturingFacilitySection from '@/components/sections/ManufacturingFacilitySection';
 import OurProcessSection from '@/components/sections/OurProcessSection';
 import PortfolioSection from '@/components/sections/PortfolioSection';
@@ -56,6 +57,9 @@ export default function Home() {
 
       {/* 5. Featured Products */}
       <FeaturedProductsSection />
+
+      {/* 5b. Custom Name Board Spotlight */}
+      <CustomNameBoardSection />
 
       {/* 6. Our Manufacturing Facility */}
       <ManufacturingFacilitySection />

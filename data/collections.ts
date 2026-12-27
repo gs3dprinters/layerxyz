@@ -33,7 +33,7 @@ export const COLLECTIONS: Collection[] = [
     name: 'Home Objects',
     tagline: 'Functional objects with an unusual point of view.',
     description: 'Objects designed for daily life that refuse to be ordinary. Vases, planters, organizers and acoustic panels — each one balances function with distinctive form.',
-    productSlugs: ['toothbrush-slider-holder', 'personalized-name-sculpture', 'heritage-nandi-sculpture', 'floating-figure-sculpture'],
+    productSlugs: ['custom-name-board', 'toothbrush-slider-holder', 'personalized-name-sculpture', 'heritage-nandi-sculpture', 'floating-figure-sculpture'],
     color: '#C4B5A0',
   },
   {
