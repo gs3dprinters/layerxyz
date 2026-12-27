@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export interface CardModelViewerProps {
   modelUrl: string;
@@ -78,7 +79,9 @@ export function CardModelViewer({
         powerPreference: 'high-performance',
       });
       renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
       // @ts-ignore
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       container.appendChild(renderer.domElement);
@@ -89,6 +92,12 @@ export function CardModelViewer({
         observer.disconnect();
       };
     }
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.5;
+    pmrem.dispose();
 
     // Studio Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
@@ -148,19 +157,12 @@ export function CardModelViewer({
           }
         });
 
-        // Stand the tilted personalized name keychain upright facing the camera
-        if (modelUrl.includes('personalized')) {
-          root.rotation.x = (55 * Math.PI) / 180;
-          root.rotation.y = (-10 * Math.PI) / 180;
-          root.updateMatrixWorld(true);
-        }
-
-        // Compute Bounding Box and Center Model after orientation fix
+        // Compute Bounding Box and Center Model (personalized-name-sculpture.glb is upright & dual-material natively)
         const box = new THREE.Box3().setFromObject(root);
-        const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
         const maxDim = Math.max(size.x, size.y, size.z);
-        const targetHeight = modelUrl.includes('personalized') ? 2.15 : 1.85;
+        const isNameplate = modelUrl.includes('personalized');
+        const targetHeight = isNameplate ? 2.15 : 1.85;
         const scale = targetHeight / (maxDim || 1);
 
         root.scale.setScalar(scale);
@@ -169,8 +171,7 @@ export function CardModelViewer({
         const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
         root.position.x -= scaledCenter.x;
         root.position.z -= scaledCenter.z;
-        // Align base cleanly with the ground shadow plane (centered vertically for flat keychains)
-        root.position.y += modelUrl.includes('personalized')
+        root.position.y += isNameplate
           ? -scaledCenter.y
           : -scaledBox.min.y - 0.75;
 
@@ -232,6 +233,7 @@ export function CardModelViewer({
         container.removeChild(renderer.domElement);
       }
       if (renderer) renderer.dispose();
+      envTarget.dispose();
 
       shadowGeo.dispose();
       shadowMat.dispose();

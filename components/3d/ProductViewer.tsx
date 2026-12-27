@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Maximize, Minimize, RotateCcw, Play, Pause, Compass } from 'lucide-react';
 
 // Authentic Three.js PBR Finish Preset Map
@@ -56,10 +57,12 @@ export function ProductViewer({
 }: ProductViewerProps) {
   const effectiveModelPath = modelPath || modelUrl;
 
+  const isFlatNameplate = Boolean(effectiveModelPath?.includes('personalized'));
+
   const containerRef = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
-  const [autoRotate, setAutoRotate] = useState(true);
+  const [autoRotate, setAutoRotate] = useState(!isFlatNameplate);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -70,6 +73,8 @@ export function ProductViewer({
   const controlsRef = useRef<OrbitControls | null>(null);
   const modelGroupRef = useRef<THREE.Group | null>(null);
   const resumeTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const autoRotateRef = useRef<boolean>(!isFlatNameplate);
+  autoRotateRef.current = autoRotate;
 
   // Default camera target & position for reset
   const defaultCamPosRef = useRef<THREE.Vector3>(new THREE.Vector3(0, 0.4, 3.4));
@@ -91,6 +96,7 @@ export function ProductViewer({
   const applyMaterialToModel = useCallback(
     (group: THREE.Group, preset: FinishPreset) => {
       const isKalaModel = effectiveModelPath?.includes('kala-final-print');
+      const isNameModel = effectiveModelPath?.includes('personalized');
 
       const pedestalMaterial = new THREE.MeshStandardMaterial({
         color: new THREE.Color('#141414'),
@@ -104,12 +110,29 @@ export function ProductViewer({
         metalness: preset.metalness,
       });
 
+      // High-contrast accent material for raised lettering on the personalized name sculpture
+      const baseLum =
+        new THREE.Color(preset.color).r * 0.299 +
+        new THREE.Color(preset.color).g * 0.587 +
+        new THREE.Color(preset.color).b * 0.114;
+      const letterMaterial = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(baseLum > 0.55 ? '#242321' : '#EFEAE0'),
+        roughness: 0.44,
+        metalness: 0.04,
+      });
+
       group.traverse((child) => {
         if (child instanceof THREE.Mesh) {
           child.castShadow = true;
           child.receiveShadow = true;
 
-          if (isKalaModel) {
+          if (isNameModel) {
+            const isLetters =
+              child.name === 'LettersMesh' ||
+              child.parent?.name === 'RaisedLetters' ||
+              (child.material && !Array.isArray(child.material) && child.material.name === 'LetterMaterial');
+            child.material = isLetters ? letterMaterial : activeMaterial;
+          } else if (isKalaModel) {
             const isStatueBust =
               child.material?.name === 'LightBlackMaterial' ||
               child.material?.name === 'LightGreyMaterial' ||
@@ -122,7 +145,7 @@ export function ProductViewer({
               child.material = pedestalMaterial;
             }
           } else {
-            // General sculpture models (Nandi, Nataraja, Name, etc.)
+            // General sculpture models (Nandi, Nataraja, etc.)
             child.material = activeMaterial;
           }
         }
@@ -130,6 +153,11 @@ export function ProductViewer({
     },
     [effectiveModelPath]
   );
+
+  const applyMaterialRef = useRef(applyMaterialToModel);
+  applyMaterialRef.current = applyMaterialToModel;
+  const getPresetRef = useRef(getMaterialPreset);
+  getPresetRef.current = getMaterialPreset;
 
   // Initialize Three.js Scene, Camera, Controls, Lights
   useEffect(() => {
@@ -148,10 +176,12 @@ export function ProductViewer({
     scene.background = new THREE.Color('#FAFAF8');
 
     // Camera setup with constrained framing
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 50);
-    const initialCamDistance = isMobile ? 4.2 : 3.4;
-    camera.position.set(0, 0.35, initialCamDistance);
-    defaultCamPosRef.current.set(0, 0.35, initialCamDistance);
+    const camera = new THREE.PerspectiveCamera(isFlatNameplate ? 34 : 40, width / height, 0.1, 50);
+    const initialCamDistance = isFlatNameplate ? (isMobile ? 4.4 : 3.45) : isMobile ? 4.2 : 3.4;
+    const initX = isFlatNameplate ? 0.55 : 0;
+    const initY = isFlatNameplate ? 0.32 : 0.35;
+    camera.position.set(initX, initY, initialCamDistance);
+    defaultCamPosRef.current.set(initX, initY, initialCamDistance);
     cameraRef.current = camera;
 
     // Renderer setup
@@ -172,10 +202,19 @@ export function ProductViewer({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
     // @ts-ignore
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     rendererRef.current = renderer;
     container.appendChild(renderer.domElement);
+
+    // Subtle studio environment reflections for crisp metallic/graphite finishes
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.55;
+    pmrem.dispose();
 
     // OrbitControls with smooth inertia
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -183,24 +222,24 @@ export function ProductViewer({
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
     controls.enablePan = false; // Keep object always centered
-    controls.minDistance = isMobile ? 2.2 : 1.8;
+    controls.minDistance = isMobile ? 2.0 : 1.6;
     controls.maxDistance = isMobile ? 5.8 : 5.0;
-    controls.maxPolarAngle = Math.PI / 2 - 0.04; // Don't dip below studio floor
-    controls.minPolarAngle = Math.PI / 6; // Don't invert upside down
+    controls.maxPolarAngle = isFlatNameplate ? Math.PI * 0.72 : Math.PI / 2 - 0.04;
+    controls.minPolarAngle = Math.PI / 6;
     controls.target.set(0, 0, 0);
     defaultTargetRef.current.set(0, 0, 0);
 
-    // Auto-rotation handling
-    controls.autoRotate = !prefersReducedMotion;
+    // Auto-rotation handling (starts paused on flat nameplates so text stays crisp & readable)
+    controls.autoRotate = !prefersReducedMotion && autoRotateRef.current;
     controls.autoRotateSpeed = 1.0;
 
     const onUserInteraction = () => {
       setHasInteracted(true);
       controls.autoRotate = false;
       if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-      if (!prefersReducedMotion && autoRotate) {
+      if (!prefersReducedMotion && autoRotateRef.current) {
         resumeTimerRef.current = setTimeout(() => {
-          if (controlsRef.current) {
+          if (controlsRef.current && autoRotateRef.current) {
             controlsRef.current.autoRotate = true;
           }
         }, 4000);
@@ -210,31 +249,37 @@ export function ProductViewer({
     controls.addEventListener('start', onUserInteraction);
 
     // Premium Studio Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
     scene.add(ambientLight);
 
-    // Warm Soft Key Light
-    const keyLight = new THREE.DirectionalLight(0xfff8ee, 2.4);
-    keyLight.position.set(3.2, 4.2, 3.2);
+    // Warm Soft Key Light with crisp shadow frustum
+    const keyLight = new THREE.DirectionalLight(0xfff8ee, 2.2);
+    keyLight.position.set(2.8, 3.6, 3.6);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
-    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 14;
+    keyLight.shadow.camera.left = -2.8;
+    keyLight.shadow.camera.right = 2.8;
+    keyLight.shadow.camera.top = 2.8;
+    keyLight.shadow.camera.bottom = -2.8;
+    keyLight.shadow.bias = -0.0003;
     scene.add(keyLight);
 
     // Gentle Cool Fill Light
-    const fillLight = new THREE.DirectionalLight(0xe8f0fa, 1.2);
-    fillLight.position.set(-3.2, 2.0, 2.2);
+    const fillLight = new THREE.DirectionalLight(0xeaf0fa, 1.0);
+    fillLight.position.set(-3.2, 1.8, 2.6);
     scene.add(fillLight);
 
     // Rim Contour Light
-    const rimLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    rimLight.position.set(0, 3.4, -3.0);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    rimLight.position.set(0, 3.0, -3.2);
     scene.add(rimLight);
 
     // Soft eye-level frontal fill for facial/filigree contours
-    const frontLight = new THREE.DirectionalLight(0xfffcf5, 0.9);
-    frontLight.position.set(0.2, 0.5, 3.2);
+    const frontLight = new THREE.DirectionalLight(0xfffcf5, 0.75);
+    frontLight.position.set(0.2, 0.4, 3.6);
     scene.add(frontLight);
 
     // Studio Contact Shadow Ground Plane
@@ -267,18 +312,11 @@ export function ProductViewer({
           if (loadTimeout) clearTimeout(loadTimeout);
           const root = gltf.scene;
 
-          // Stand the tilted personalized name keychain upright facing the camera
-          if (effectiveModelPath.includes('personalized')) {
-            root.rotation.x = (55 * Math.PI) / 180;
-            root.rotation.y = (-8 * Math.PI) / 180;
-            root.updateMatrixWorld(true);
-          }
-
-          // Compute bounding box & auto-scale to fit studio stage after orientation
+          // Compute bounding box & auto-scale to fit studio stage
           const box = new THREE.Box3().setFromObject(root);
           const size = box.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z);
-          const targetHeight = effectiveModelPath.includes('personalized') ? 2.4 : 2.2;
+          const targetHeight = isFlatNameplate ? 2.4 : 2.2;
           const scale = targetHeight / (maxDim || 1);
 
           root.scale.setScalar(scale);
@@ -287,12 +325,12 @@ export function ProductViewer({
           const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
           root.position.x -= scaledCenter.x;
           root.position.z -= scaledCenter.z;
-          root.position.y += effectiveModelPath.includes('personalized')
+          root.position.y += isFlatNameplate
             ? -scaledCenter.y
             : -scaledBox.min.y - 1.15; // Ground alignment
 
           // Apply initial PBR material
-          applyMaterialToModel(root, getMaterialPreset());
+          applyMaterialRef.current(root, getPresetRef.current());
 
           modelGroup.add(root);
           setLoading(false);
@@ -358,6 +396,7 @@ export function ProductViewer({
         container.removeChild(renderer.domElement);
       }
       renderer.dispose();
+      envTarget.dispose();
       groundGeo.dispose();
       groundMat.dispose();
 
@@ -373,7 +412,7 @@ export function ProductViewer({
         }
       });
     };
-  }, [effectiveModelPath, applyMaterialToModel, getMaterialPreset, autoRotate]);
+  }, [effectiveModelPath, isFlatNameplate]);
 
   // Live PBR Material Update when activeFinishSlug changes
   useEffect(() => {
