@@ -15,8 +15,12 @@ function fail(message: string, status: number) {
 /** Saves one JPEG from the statue enquiry form and returns the link path that goes in the WhatsApp message. */
 export async function POST(request: NextRequest) {
   const origin = request.headers.get('origin');
-  if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get('host')) {
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
+  if (!origin || !URL.canParse(origin) || new URL(origin).host !== host) {
     return fail('Photos can only be added from our website.', 403);
+  }
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    return fail('Photo uploads are temporarily unavailable. Please attach photos directly on WhatsApp.', 503);
   }
   if (Number(request.headers.get('content-length')) > MAX_BYTES) {
     return fail('This photo is too large.', 413);

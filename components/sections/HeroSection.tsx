@@ -170,8 +170,8 @@ export default function HeroSection() {
             <div className="relative w-full h-full p-6 grid grid-cols-2 gap-3 bg-[#FAF7F2]">
               <div className="relative rounded-2xl overflow-hidden border border-[#E8DCCB] bg-[#EDE5D8]">
                 <Image
-                  src="/images/products/kala-portrait-statue/primary.webp"
-                  alt="Custom 3D printed portrait sculpture created by Layer XYZ"
+                  src="/images/instagram/seenisamy-bust.webp"
+                  alt="Custom 3D printed portrait sculpture with engraved nameplate created by Layer XYZ"
                   fill
                   priority
                   sizes="(max-width: 768px) 50vw, 25vw"
@@ -184,8 +184,8 @@ export default function HeroSection() {
               <div className="grid grid-rows-2 gap-3">
                 <div className="relative rounded-2xl overflow-hidden border border-[#E8DCCB] bg-[#EDE5D8]">
                   <Image
-                    src="/images/products/heritage-nandi-sculpture/primary.webp"
-                    alt="3D printed sacred Nandi temple idol by Layer XYZ"
+                    src="/images/instagram/lord-vishnu-statue.webp"
+                    alt="3D printed Lord Vishnu deity idol on lotus pedestal by Layer XYZ"
                     fill
                     sizes="(max-width: 768px) 50vw, 20vw"
                     className="object-contain p-2"

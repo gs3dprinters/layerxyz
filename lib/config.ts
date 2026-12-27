@@ -19,7 +19,7 @@ export const STUDIO_INFO = {
   phone: "8610549543",
   phoneDisplay: "+91 86105 49543",
   whatsappUrl: `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}`,
-  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/layer_xyz/",
   description:
     "Transforming ideas into physical products through creative design and advanced 3D printing. Custom sculptures, God idols, personalised gifts, CAD design, rapid prototyping, and industrial manufacturing in Coimbatore, Tamil Nadu, India.",
   productionStatement:

@@ -35,7 +35,7 @@ export default function BusinessDivisionsSection() {
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EDE5D8]">
               <Image
-                src="/images/products/heritage-nandi-sculpture/primary.webp"
+                src="/images/instagram/lord-nataraja-statue.webp"
                 alt="Shop Layer XYZ custom sculptures, God idols, and personalised creations"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

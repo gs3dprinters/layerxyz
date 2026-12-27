@@ -9,7 +9,17 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const { id } = await params;
   const headers = { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
 
-  const result = isStatuePhotoId(id) ? await get(statuePhotoPathname(id), { access: 'private' }) : null;
+  if (!isStatuePhotoId(id) || !process.env.BLOB_READ_WRITE_TOKEN) {
+    return new NextResponse('Photo not found', { status: 404, headers });
+  }
+
+  let result: Awaited<ReturnType<typeof get>> | null = null;
+  try {
+    result = await get(statuePhotoPathname(id), { access: 'private' });
+  } catch (error) {
+    console.error('Statue photo fetch failed', error);
+    return new NextResponse('Photo unavailable', { status: 503, headers });
+  }
   if (result?.statusCode !== 200) {
     return new NextResponse('Photo not found', { status: 404, headers });
   }

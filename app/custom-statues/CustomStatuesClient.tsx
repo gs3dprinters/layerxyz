@@ -23,7 +23,7 @@ const STATUE_CATEGORIES = [
     id: 'Custom Human Statue',
     title: 'Custom Human Statues',
     desc: 'Solo busts and standing sculptures crafted from photographs of loved ones or respected elders.',
-    image: '/images/products/custom-portrait-sculpture/gallery-02.webp',
+    image: '/images/instagram/seenisamy-bust.webp',
   },
   {
     id: 'Family Statue',
@@ -35,19 +35,19 @@ const STATUE_CATEGORIES = [
     id: 'Couple Statue',
     title: 'Couple Statues',
     desc: 'Anniversary, wedding, and commemorative two-person sculptures made from photos.',
-    image: '/images/products/custom-portrait-sculpture/primary.webp',
+    image: '/images/instagram/elder-woman-bust.webp',
   },
   {
     id: 'Personalised Gift',
     title: 'Personalised Gifts',
-    desc: 'Bespoke metallic/multi-colour figurines and signature desk keepsakes tailored for occasions.',
-    image: '/images/studio/gold-suit-figurine.webp',
+    desc: 'Bespoke collectible figurines, busts, and signature desk keepsakes tailored for occasions.',
+    image: '/images/instagram/vijay-figurine.webp',
   },
   {
     id: 'Religious Idol',
     title: 'Religious Idols',
     desc: 'Devotional Hindu deity idols and sacred temple sculptures sculpted with classical care.',
-    image: '/images/products/heritage-nandi-sculpture/primary.webp',
+    image: '/images/instagram/lord-vishnu-statue.webp',
   },
 ];
 
@@ -214,21 +214,21 @@ export default function CustomStatuesClient() {
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8]">
               <Image
-                src="/images/products/kala-portrait-statue/primary.webp"
-                alt="Completed full-colour family children custom portrait statue by Layer XYZ"
+                src="/images/instagram/lord-vishnu-statue.webp"
+                alt="3D printed Lord Vishnu deity idol on lotus pedestal by Layer XYZ"
                 fill
                 priority
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-contain p-2"
               />
               <span className="absolute bottom-3 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono uppercase px-3 py-1 rounded-full">
-                Family &amp; Children Statue
+                Sacred Deity Idol
               </span>
             </div>
             <div className="grid grid-rows-2 gap-4">
               <div className="relative rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8]">
                 <Image
-                  src="/images/products/custom-portrait-sculpture/gallery-02.webp"
+                  src="/images/instagram/seenisamy-bust.webp"
                   alt="Seenisamy engraved portrait bust finished at Layer XYZ studio"
                   fill
                   priority
@@ -241,15 +241,15 @@ export default function CustomStatuesClient() {
               </div>
               <div className="relative rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8]">
                 <Image
-                  src="/images/products/heritage-nandi-sculpture/primary.webp"
-                  alt="3D printed sacred Hindu Nandi temple idol sculpture"
+                  src="/images/instagram/vijay-bust.webp"
+                  alt="Thalapathy Vijay custom portrait bust sculpted by Layer XYZ"
                   fill
                   priority
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-contain p-2"
                 />
                 <span className="absolute bottom-2.5 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full">
-                  Religious Idol
+                  Signature Bust
                 </span>
               </div>
             </div>

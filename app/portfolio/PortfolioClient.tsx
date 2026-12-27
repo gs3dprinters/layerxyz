@@ -83,17 +83,26 @@ const ENTRIES: PortfolioEntry[] = [
     material: 'Single-Colour Studio Matte PLA+',
     description:
       'Expressive facial likeness digitally sculpted from photos with raised typography integrated directly into the base.',
-    image: '/images/products/custom-portrait-sculpture/gallery-02.webp',
+    image: '/images/instagram/seenisamy-bust.webp',
     href: '/product/custom-portrait-sculpture',
   },
   {
-    title: 'Hand-Painted Elder Tribute Bust',
+    title: 'Custom Saree Heritage Bust',
     category: 'Custom Statues',
-    material: 'Custom Painted Studio Finish',
+    material: 'Studio Matte PLA+',
     description:
-      'Polychrome custom family tribute bust preserving natural facial detail and traditional saree draping.',
-    image: '/images/products/custom-portrait-sculpture/primary.webp',
+      'Custom family tribute bust preserving natural facial detail, jewellery hints, and traditional saree draping on a carved plinth.',
+    image: '/images/instagram/elder-woman-bust.webp',
     href: '/product/custom-portrait-sculpture',
+  },
+  {
+    title: 'Sacred Lord Vishnu Lotus Statue',
+    category: 'Religious Idols',
+    material: 'Studio Matte PLA+',
+    description:
+      'Detailed devotional Lord Vishnu deity statue with sacred emblems and layered lotus pedestal.',
+    image: '/images/instagram/lord-vishnu-statue.webp',
+    href: '/categories/god-idols',
   },
   {
     title: 'Sacred Temple Nandi Sculpture',
@@ -110,26 +119,35 @@ const ENTRIES: PortfolioEntry[] = [
     material: 'Studio PLA+',
     description:
       'Detailed Chola-inspired cosmic dance sculpture with full flame circle geometry and lotus pedestal.',
-    image: '/images/products/nataraja-statement-sculpture.jpg',
+    image: '/images/instagram/lord-nataraja-statue.webp',
     href: '/product/nataraja-statement-sculpture',
   },
   {
-    title: 'Silk Gold Standing Portrait Figurine',
+    title: 'Thalapathy Vijay Full-Body Figurine',
     category: 'Personalised Gifts',
-    material: 'Silk Gold Studio PLA',
+    material: 'Matte Ivory Studio PLA+',
     description:
-      'Metallic sheen portrait figurine standing on an integrated bevelled display base.',
-    image: '/images/studio/gold-suit-figurine.webp',
+      'Full-body collectible character figurine standing in formal attire on an integrated bevelled display base.',
+    image: '/images/instagram/vijay-figurine.webp',
     href: '/custom-statues',
   },
   {
-    title: 'Multi-Colour Custom Avatar Miniature',
+    title: 'Floating Suspended Figure Sculpture',
     category: 'Personalised Gifts',
-    material: 'Multi-Colour Direct Print',
+    material: 'High-Detail Studio PLA',
     description:
-      'Custom personal character miniature produced cleanly in multi-colour filament.',
-    image: '/images/studio/multicolor-avatar-figurine.webp',
-    href: '/custom-statues',
+      'Gravity-defying suspended silhouette architectural sculpture for desks, bookshelves, and galleries.',
+    image: '/images/instagram/floating-figure-sculpture.webp',
+    href: '/categories/home-decor',
+  },
+  {
+    title: 'Thalapathy Vijay Signature Bust',
+    category: 'Personalised Gifts',
+    material: 'Matte Ivory Studio PLA+',
+    description:
+      'Collectible portrait bust capturing signature hairstyle, tailoring, and iconic hand gesture.',
+    image: '/images/instagram/vijay-bust.webp',
+    href: '/categories/leaders-icons',
   },
   ...INDUSTRIAL_HIGHLIGHTS,
 ];

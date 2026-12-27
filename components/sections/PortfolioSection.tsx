@@ -6,21 +6,21 @@ import { ArrowRight, Factory } from 'lucide-react';
 
 const CREATIVE_PORTFOLIO = [
   {
-    title: 'Family & Children Custom Portrait Statue',
+    title: 'Inscribed Custom Portrait Bust',
     discipline: 'Custom Statues',
-    image: '/images/products/kala-portrait-statue/primary.webp',
-    href: '/product/kala-portrait-statue',
+    image: '/images/instagram/seenisamy-bust.webp',
+    href: '/product/custom-portrait-sculpture',
   },
   {
-    title: 'Sacred Temple Nandi Sculpture',
+    title: 'Sacred Lord Vishnu Lotus Statue',
     discipline: 'Religious Idols',
-    image: '/images/products/heritage-nandi-sculpture/primary.webp',
-    href: '/product/heritage-nandi-sculpture',
+    image: '/images/instagram/lord-vishnu-statue.webp',
+    href: '/categories/god-idols',
   },
   {
-    title: 'Silk Gold Standing Portrait Figurine',
+    title: 'Thalapathy Vijay Collectible Figurine',
     discipline: 'Personalised Gifts',
-    image: '/images/studio/gold-suit-figurine.webp',
+    image: '/images/instagram/vijay-figurine.webp',
     href: '/custom-statues',
   },
 ];
