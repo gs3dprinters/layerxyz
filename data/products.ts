@@ -74,7 +74,6 @@ const BASE_PRODUCTS: Product[] = [
     images: [
       '/images/products/custom-portrait-sculpture/primary.webp',
       '/images/products/custom-portrait-sculpture/gallery-01.webp',
-      '/images/products/custom-portrait-sculpture/gallery-02.webp',
       '/images/products/custom-portrait-sculpture/gallery-03.webp',
     ],
     model: '/models/kala-final-print.glb',
@@ -259,7 +258,6 @@ const BASE_PRODUCTS: Product[] = [
     isCustomizable: true,
     images: [
       '/images/products/kala-portrait-statue/primary.webp',
-      '/images/products/kala-portrait-statue/gallery-01.webp',
       '/images/products/kala-statue-optimized.jpg',
     ],
     model: '/models/kala-final-print.glb',

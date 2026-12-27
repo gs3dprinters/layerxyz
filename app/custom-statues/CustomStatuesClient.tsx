@@ -35,7 +35,7 @@ const STATUE_CATEGORIES = [
     id: 'Couple Statue',
     title: 'Couple Statues',
     desc: 'Anniversary, wedding, and commemorative two-person sculptures made from photos.',
-    image: '/images/instagram/elder-woman-bust.webp',
+    image: '/images/instagram/male-portrait-bust.webp',
   },
   {
     id: 'Personalised Gift',
@@ -105,8 +105,8 @@ const FINISHING_EXAMPLES = [
     id: 'hand-painted',
     name: 'Hand-Painted & Polychrome Finish',
     tag: 'Detailed Partner Finishing',
-    image: '/images/products/custom-portrait-sculpture/primary.webp',
-    alt: 'Detailed painted portrait bust showing lifelike skin tones and attire colours',
+    image: '/images/products/kala-portrait-statue/primary.webp',
+    alt: 'Detailed painted portrait statue showing lifelike skin tones and attire colours',
     desc: 'Realistic complexion, eyes, and traditional attire colours, completed with specialist finishing partners for selected projects.',
   },
 ];

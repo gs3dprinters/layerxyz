@@ -87,12 +87,12 @@ const ENTRIES: PortfolioEntry[] = [
     href: '/product/custom-portrait-sculpture',
   },
   {
-    title: 'Custom Saree Heritage Bust',
+    title: 'Custom Portrait Bust',
     category: 'Custom Statues',
     material: 'Studio Matte PLA+',
     description:
-      'Custom family tribute bust preserving natural facial detail, jewellery hints, and traditional saree draping on a carved plinth.',
-    image: '/images/instagram/elder-woman-bust.webp',
+      'Bespoke family tribute bust preserving natural facial expression and crisp collar detailing on a stepped plinth.',
+    image: '/images/instagram/male-portrait-bust.webp',
     href: '/product/custom-portrait-sculpture',
   },
   {

@@ -16,7 +16,7 @@ const HOMEPAGE_CATEGORY_TILES: CategoryTile[] = [
     slug: 'gifts',
     displayName: 'Custom Gifts',
     subtitle: 'Personalised names, photo sculptures & meaningful keepsakes.',
-    image: '/images/instagram/elder-woman-bust.webp',
+    image: '/images/instagram/seenisamy-bust.webp',
   },
   {
     slug: 'god-idols',
@@ -46,7 +46,7 @@ const HOMEPAGE_CATEGORY_TILES: CategoryTile[] = [
     slug: 'awards-trophies',
     displayName: 'Awards & Trophies',
     subtitle: 'Bespoke recognition sculptures, inscribed bases & mementos.',
-    image: '/images/instagram/seenisamy-bust.webp',
+    image: '/images/studio/gold-suit-figurine.webp',
   },
   {
     slug: 'custom-creations',
