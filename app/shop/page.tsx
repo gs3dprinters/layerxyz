@@ -94,13 +94,14 @@ export default function ShopPage() {
                   {isActive && (
                     <motion.div
                       layoutId="activeFilter"
-                      className="absolute inset-0 bg-[#171716] rounded-full"
+                      className="absolute inset-0 bg-[#171716] rounded-full z-0"
                       transition={{ type: 'spring', stiffness: 300, damping: 30, ease: [0.16, 1, 0.3, 1] as const }}
-                      style={{ zIndex: -1 }}
                     />
                   )}
-                  {tab.label}
-                  {tab.isLink && <span className="ml-1 text-[10px] opacity-70">↗</span>}
+                  <span className="relative z-10">
+                    {tab.label}
+                    {tab.isLink && <span className="ml-1 text-[10px] opacity-70">↗</span>}
+                  </span>
                 </button>
               );
             })}

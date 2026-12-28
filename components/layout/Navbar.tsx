@@ -32,7 +32,10 @@ export function Navbar() {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    };
   }, []);
 
   const handleMouseEnterShop = () => {
@@ -51,9 +54,25 @@ export function Navbar() {
 
   return (
     <>
+      <AnimatePresence>
+        {isCategoriesMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setIsCategoriesMenuOpen(false)}
+            className="hidden lg:block fixed inset-0 z-30 bg-[#242321]/15 backdrop-blur-[2px]"
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
+
       <header
-        className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ${
-          isScrolled || isCategoriesMenuOpen
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+          isCategoriesMenuOpen
+            ? 'bg-[#F5F0E8] py-3 border-b border-[#E8DCCB]'
+            : isScrolled
             ? 'bg-[#F5F0E8]/95 backdrop-blur-xl py-3 border-b border-[#E8DCCB]'
             : 'bg-transparent py-4 sm:py-5'
         }`}
@@ -203,7 +222,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] as const }}
-              className="hidden lg:block absolute top-full left-0 right-0 bg-[#F5F0E8]/98 backdrop-blur-2xl border-b border-[#E8DCCB] shadow-xl pt-7 pb-8 px-6 lg:px-8 z-40"
+              className="hidden lg:block absolute top-full left-0 right-0 bg-[#F5F0E8] border-b border-[#E8DCCB] shadow-[0_24px_48px_rgba(36,35,33,0.12)] pt-7 pb-8 px-6 lg:px-8 z-40"
               onMouseEnter={handleMouseEnterShop}
               onMouseLeave={handleMouseLeaveShop}
             >
