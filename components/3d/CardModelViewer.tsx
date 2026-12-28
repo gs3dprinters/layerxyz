@@ -145,9 +145,21 @@ export function CardModelViewer({
       (gltf) => {
         const root = gltf.scene;
 
+        const isKalaModel = modelUrl.includes('kala-final-print');
+        const greyStatueMat = isKalaModel
+          ? new THREE.MeshStandardMaterial({
+              color: new THREE.Color('#A8A8A6'),
+              roughness: 0.72,
+              metalness: 0.02,
+              side: THREE.DoubleSide,
+            })
+          : null;
+
         root.traverse((child) => {
           if (child instanceof THREE.Mesh) {
-            if (child.material) {
+            if (greyStatueMat) {
+              child.material = greyStatueMat;
+            } else if (child.material) {
               child.material.side = THREE.DoubleSide;
               // Soften extreme roughness/metalness values for elegant lighting
               if (child.material instanceof THREE.MeshStandardMaterial) {

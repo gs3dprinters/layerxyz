@@ -90,6 +90,7 @@ const BASE_PRODUCTS: Product[] = [
       { label: 'Studio PETG', slug: 'petg' },
     ],
     finishes: [
+      { label: 'Studio Grey', slug: 'studio-grey' },
       { label: 'Warm Sandstone', slug: 'warm-sandstone' },
       { label: 'Light Black Graphite', slug: 'light-black-graphite' },
     ],
@@ -102,7 +103,7 @@ const BASE_PRODUCTS: Product[] = [
       care: 'Display on a flat, stable surface. Dust with a soft micro-fiber cloth. Avoid prolonged direct high heat.',
       specifications: 'Source: Customer Photographs · Production: 3D printed to order · Finishing: Studio hand-finished',
     },
-    colors: ['#C8B89F', '#242424'],
+    colors: ['#A8A8A6', '#C8B89F', '#242424'],
     relatedSlugs: ['heritage-nandi-sculpture', 'personalized-name-sculpture', 'nataraja-statement-sculpture'],
   },
   {
@@ -271,6 +272,7 @@ const BASE_PRODUCTS: Product[] = [
       { label: 'Studio PETG', slug: 'petg' },
     ],
     finishes: [
+      { label: 'Studio Grey', slug: 'studio-grey' },
       { label: 'Warm Sandstone', slug: 'warm-sandstone' },
       { label: 'Light Black Graphite', slug: 'light-black-graphite' },
     ],
@@ -283,7 +285,7 @@ const BASE_PRODUCTS: Product[] = [
       care: 'Display on a flat, stable surface. Dust with a soft micro-fiber cloth.',
       specifications: 'Source: Reference Photos · Production: 3D printed to order · Finishing: Studio hand-finished',
     },
-    colors: ['#C8B89F', '#242424'],
+    colors: ['#A8A8A6', '#C8B89F', '#242424'],
     relatedSlugs: ['custom-portrait-sculpture', 'thalapathy-vijay-figurine', 'thalapathy-vijay-bust'],
   },
   {

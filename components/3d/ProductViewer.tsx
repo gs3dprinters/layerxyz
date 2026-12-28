@@ -16,6 +16,7 @@ export interface FinishPreset {
 }
 
 export const FINISH_PRESETS: Record<string, FinishPreset> = {
+  'studio-grey': { color: '#A8A8A6', roughness: 0.72, metalness: 0.02 },
   'warm-sandstone': { color: '#C8B89F', roughness: 0.76, metalness: 0.0 },
   'light-black-graphite': { color: '#242424', roughness: 0.65, metalness: 0.06 },
   'studio-patina': { color: '#4A3E31', roughness: 0.55, metalness: 0.18 },
@@ -139,7 +140,7 @@ export function ProductViewer({
               child.material?.name === 'SandstoneMaterial' ||
               (child.geometry?.attributes?.position?.count && child.geometry.attributes.position.count > 10000);
 
-            if (isStatueBust) {
+            if (isStatueBust || preset.color.toUpperCase() === '#A8A8A6') {
               child.material = activeMaterial;
             } else {
               child.material = pedestalMaterial;
