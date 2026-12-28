@@ -203,9 +203,9 @@ export default function IndustrialManufacturingSection() {
             ))}
           </div>
           <p className="mt-4 text-[11px] text-[#9A9488]">
-            These four photos are open-license Wikimedia Commons reference examples illustrating what FDM 3D printing can produce — not past Layer XYZ client orders.{' '}
+            These four photos are Creative Commons-licensed MakerWorld reference prints illustrating what FDM 3D printing can produce — not past Layer XYZ client orders.{' '}
             <Link href="/manufacturing#applications" className="underline underline-offset-2 text-[#D4C5B0] hover:text-white">
-              View photo credits
+              View MakerWorld credits
             </Link>
             .
           </p>

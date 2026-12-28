@@ -9,69 +9,74 @@ export type EngineeringExampleImage = {
   license: string;
   licenseUrl: string;
   sourceUrl: string;
+  platform: 'MakerWorld';
   usage: 'example-application';
 };
 
 /**
- * Open-license Wikimedia Commons reference photographs illustrating common
- * 3D-printed engineering applications (NOT Layer XYZ completed client prints).
- * Full creator attribution and license details are kept for compliance.
+ * Commercial-safe Creative Commons (CC BY / CC BY-SA) real-print reference
+ * photographs sourced from public MakerWorld model pages (no STL/3MF files
+ * downloaded; NOT presented as Layer XYZ completed client orders).
  */
 export const ENGINEERING_EXAMPLES: EngineeringExampleImage[] = [
   {
-    id: 'eng-triple-gear',
-    title: 'Interlocking Gear Mechanism',
-    category: 'Mechanical Gears',
+    id: 'mw-geared-hinge',
+    title: 'Print-in-Place Geared Hinges',
+    category: 'Mechanisms & Hinges',
     description:
-      'Complex helical tooth profiles and multi-part interlocking geometries printed without traditional tooling.',
-    image: '/images/engineering-examples/interlocking-triple-gear.webp',
-    alt: '3D printed white interlocking helical triple gear mechanism (reference example)',
-    creator: 'Saul Schleimer and Henry Segerman',
-    license: 'CC BY-SA 3.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Triple_Gear.jpg',
-    usage: 'example-application',
-  },
-  {
-    id: 'eng-flanged-nozzle',
-    title: 'Flanged Duct & Nozzle Housing',
-    category: 'Housings & Ducts',
-    description:
-      'Mounting-flange cylinders, vents, and custom duct adapters produced for fit-checking and functional assemblies.',
-    image: '/images/engineering-examples/flanged-nozzle-housing.webp',
-    alt: '3D printed black flanged nozzle duct housing resting on a filament spool (reference example)',
-    creator: 'Svitlana Lozova',
-    license: 'CC BY-SA 4.0',
+      'Herringbone geared hinges with countersunk mounting holes printed as single articulated assemblies.',
+    image: '/images/engineering-examples/geared-hinge-assortment.webp',
+    alt: 'Three dark grey 3D printed print-in-place geared hinges with countersunk holes on a wooden bench (MakerWorld reference)',
+    creator: 'Adam L',
+    license: 'CC BY-SA',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:3D_printed_snow_machine_nozzle.jpg',
+    sourceUrl: 'https://makerworld.com/en/models/826588-mini-hinge-gear-assortment-pip-countersunk-holes#profileId-770327',
+    platform: 'MakerWorld',
     usage: 'example-application',
   },
   {
-    id: 'eng-speaker-enclosure',
-    title: 'Custom Electronics Enclosure',
-    category: 'Product Enclosures',
+    id: 'mw-ribbed-bracket',
+    title: '90° Reinforced Structural Bracket',
+    category: 'Brackets & Mounts',
     description:
-      'Faceted housings and bespoke casings designed to wrap speakers, sensors, PCBs, and handheld devices.',
-    image: '/images/engineering-examples/faceted-speaker-enclosure.webp',
-    alt: '3D printed faceted blue speaker enclosure on a wooden desk (reference example)',
-    creator: 'Leuchtender Hund',
-    license: 'CC BY-SA 4.0',
+      'M4 load-bearing L-bracket featuring a central triangular reinforcing rib and countersunk bolt holes.',
+    image: '/images/engineering-examples/reinforced-90-bracket.webp',
+    alt: 'Dark grey 3D printed 90-degree L-bracket with central reinforcing rib and M4 mounting holes (MakerWorld reference)',
+    creator: 'MMC3D',
+    license: 'CC BY-SA',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mg_4327-20171101-3d-lautsprecher.jpg',
+    sourceUrl: 'https://makerworld.com/en/models/564838-90-degree-bracket-with-reinforcing-rib-40mm-m4#profileId-484412',
+    platform: 'MakerWorld',
     usage: 'example-application',
   },
   {
-    id: 'eng-post-processing',
-    title: 'Finishing & Surface Preparation',
-    category: 'Post-Processing',
+    id: 'mw-mechanical-vise',
+    title: 'Geared Mechanical Bench Vise',
+    category: 'Jigs & Fixtures',
     description:
-      'Rotary sanding and manual cleanup of functional FDM parts prior to priming, painting, or assembly.',
-    image: '/images/engineering-examples/part-finishing-process.webp',
-    alt: 'Rotary sanding and surface finishing on a black 3D printed part (reference example)',
-    creator: 'Tanman21',
-    license: 'CC0 1.0',
-    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:3D_Print_Sanding.jpg',
+      'Dual-leadscrew geared vise with replaceable jaws demonstrating threaded functional FDM prints.',
+    image: '/images/engineering-examples/mechanical-vise.webp',
+    alt: 'Orange and light-grey 3D printed dual-leadscrew geared mechanical vise with custom jaws (MakerWorld reference)',
+    creator: 'RFSworks',
+    license: 'CC BY',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    sourceUrl: 'https://makerworld.com/en/models/1009004-fully-printable-mechanical-vise-with-custom-jaws#profileId-988174',
+    platform: 'MakerWorld',
+    usage: 'example-application',
+  },
+  {
+    id: 'mw-cycloidal-actuator',
+    title: '15:1 Cycloidal Gear Actuator',
+    category: 'Robotics & Actuators',
+    description:
+      'Compact cycloidal gearbox housings assembled with fasteners, bearings, and motor wiring for robotics.',
+    image: '/images/engineering-examples/cycloidal-gear-actuator.webp',
+    alt: 'Two white 3D printed 15:1 cycloidal gear actuators with fasteners and motor wiring (MakerWorld reference)',
+    creator: '-T.K.-',
+    license: 'CC BY',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    sourceUrl: 'https://makerworld.com/en/models/1220823-6512-cycloidal-gear-actuator#profileId-1364993',
+    platform: 'MakerWorld',
     usage: 'example-application',
   },
 ];

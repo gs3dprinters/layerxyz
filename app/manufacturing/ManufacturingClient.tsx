@@ -278,7 +278,7 @@ export default function ManufacturingClient() {
               What You Can Print With Us
             </h2>
             <p className="text-sm sm:text-base text-[#6F6B63] leading-relaxed">
-              Examples of functional engineering geometries — gears, housings, enclosures, and post-processed parts. These photographs are open-license reference examples from Wikimedia Commons, shown separately from our own studio prints above.
+              Examples of real 3D-printed engineering projects — geared hinges, structural brackets, mechanical vises, and robotics actuators. These photographs are Creative Commons-licensed MakerWorld reference examples, shown separately from our own studio prints above.
             </p>
           </div>
 
@@ -310,7 +310,7 @@ export default function ManufacturingClient() {
                     </p>
                   </div>
                   <p className="mt-4 pt-3 border-t border-[#E8DCCB] text-[10px] font-mono text-[#6F6B63]">
-                    Photo:{' '}
+                    {item.platform}:{' '}
                     <a
                       href={item.sourceUrl}
                       target="_blank"
