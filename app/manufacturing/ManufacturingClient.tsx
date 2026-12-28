@@ -191,34 +191,42 @@ export default function ManufacturingClient() {
             </div>
           </div>
 
-          {/* Real Component Imagery */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8]">
-              <Image
-                src="/images/studio/industrial-vent-component.webp"
-                alt="Precision slotted functional 3D printed vent component"
-                fill
-                priority
-                sizes="(max-width: 1024px) 50vw, 22vw"
-                className="object-contain p-2"
-              />
-              <span className="absolute bottom-3 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
-                Functional Vent Part
-              </span>
+          {/* Engineering Reference Imagery (MakerWorld CC-licensed real prints) */}
+          <div className="lg:col-span-5">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#1F1E1C] shadow-xs">
+                <Image
+                  src="/images/engineering-examples/cycloidal-gear-actuator.webp"
+                  alt="3D printed 15:1 cycloidal gear actuator housings with fasteners and motor wiring (MakerWorld reference)"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 50vw, 22vw"
+                  className="object-cover"
+                />
+                <span className="absolute bottom-3 left-3 bg-[#242321]/85 backdrop-blur-xs text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
+                  Cycloidal Actuator
+                </span>
+              </div>
+              <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#1F1E1C] shadow-xs mt-8">
+                <Image
+                  src="/images/engineering-examples/geared-hinge-assortment.webp"
+                  alt="Three dark grey 3D printed print-in-place geared hinges with countersunk holes (MakerWorld reference)"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 50vw, 22vw"
+                  className="object-cover"
+                />
+                <span className="absolute bottom-3 left-3 bg-[#242321]/85 backdrop-blur-xs text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
+                  Geared Hinges
+                </span>
+              </div>
             </div>
-            <div className="relative aspect-[3/4] rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#EDE5D8] mt-6">
-              <Image
-                src="/images/studio/prolet-custom-cap.webp"
-                alt="Custom multi-color branded lid manufactured at Layer XYZ"
-                fill
-                priority
-                sizes="(max-width: 1024px) 50vw, 22vw"
-                className="object-contain p-2"
-              />
-              <span className="absolute bottom-3 left-3 bg-[#242321]/85 text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
-                Branded Enclosure Cap
-              </span>
-            </div>
+            <p className="mt-3 text-[10px] font-mono text-[#6F6B63] text-right">
+              Illustrative MakerWorld reference prints (CC BY / CC BY-SA) ·{' '}
+              <a href="#applications" className="underline underline-offset-2 hover:text-[#242321]">
+                Credits
+              </a>
+            </p>
           </div>
         </div>
       </section>
