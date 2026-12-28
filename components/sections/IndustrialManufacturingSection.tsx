@@ -74,33 +74,33 @@ export default function IndustrialManufacturingSection() {
               </p>
             </div>
 
-            {/* Real Printed Industrial Examples */}
+            {/* Engineering Reference Thumbnails (CC0 Public Domain real prints) */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3C3934] bg-[#EDE5D8]">
+              <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3C3934] bg-[#1F1E1C]">
                 <Image
-                  src="/images/studio/industrial-vent-component.webp"
-                  alt="Custom 3D printed slotted industrial vent component"
+                  src="/images/engineering-examples/3way-structural-connector.webp"
+                  alt="White 3D printed 3-way 22mm structural corner connector with reinforcement ribs"
                   fill
                   sizes="(max-width: 768px) 50vw, 20vw"
-                  className="object-contain p-2"
+                  className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#F5F0E8]">
-                    Slotted Component Print
+                    Structural Connector
                   </span>
                 </div>
               </div>
-              <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3C3934] bg-[#EDE5D8]">
+              <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3C3934] bg-[#1F1E1C]">
                 <Image
-                  src="/images/studio/prolet-custom-cap.webp"
-                  alt="Custom multi-color branded Prolet 3D printed cap"
+                  src="/images/engineering-examples/industrial-funnel.webp"
+                  alt="Grey 3D printed wide-aperture funnel with yellow accent band"
                   fill
                   sizes="(max-width: 768px) 50vw, 20vw"
-                  className="object-contain p-2"
+                  className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/85 to-transparent">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#F5F0E8]">
-                    Custom Branded Enclosure
+                    Wide-Aperture Funnel
                   </span>
                 </div>
               </div>
