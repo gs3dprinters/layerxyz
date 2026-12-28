@@ -249,3 +249,71 @@ export function cleanPhoneInput(value: string): string {
   const digitsAndSpaces = value.replace(/[^\d ]/g, "").trimStart();
   return (value.trimStart().startsWith("+") ? "+" : "") + digitsAndSpaces.slice(0, 20);
 }
+
+const EMAIL_REGEX =
+  /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+
+const EMAIL_DOMAIN_TYPOS: Record<string, string> = {
+  "gmial.com": "gmail.com",
+  "gmai.com": "gmail.com",
+  "gamil.com": "gmail.com",
+  "gnail.com": "gmail.com",
+  "gmail.co": "gmail.com",
+  "gmail.con": "gmail.com",
+  "gmail.cm": "gmail.com",
+  "gmaill.com": "gmail.com",
+  "yaho.com": "yahoo.com",
+  "yahooo.com": "yahoo.com",
+  "yahoo.con": "yahoo.com",
+  "yahoo.co": "yahoo.com",
+  "outlok.com": "outlook.com",
+  "outllok.com": "outlook.com",
+  "outlook.con": "outlook.com",
+  "hotmial.com": "hotmail.com",
+  "hotmal.com": "hotmail.com",
+  "hotmail.con": "hotmail.com",
+  "iclould.com": "icloud.com",
+  "icoud.com": "icloud.com",
+  "rediffmial.com": "rediffmail.com",
+};
+
+/** Validates email format strictly (rejects missing TLD, bad dots, numeric/1-char TLDs, oversize addresses). */
+export function isValidEmail(raw: string): boolean {
+  const email = raw.trim();
+  if (!email || email.length > 254) return false;
+  if (!EMAIL_REGEX.test(email)) return false;
+
+  const atIndex = email.lastIndexOf("@");
+  const local = email.slice(0, atIndex);
+  const domain = email.slice(atIndex + 1).toLowerCase();
+
+  if (local.length > 64 || local.startsWith(".") || local.endsWith(".") || local.includes("..")) {
+    return false;
+  }
+
+  const labels = domain.split(".");
+  if (labels.length < 2) return false;
+  const tld = labels[labels.length - 1];
+  if (!/^[a-z]{2,24}$/.test(tld)) return false;
+
+  return true;
+}
+
+/** Returns a user-facing error message for an invalid email or common domain typo, or null when valid. */
+export function getEmailValidationError(raw: string, required = false): string | null {
+  const email = raw.trim();
+  if (!email) {
+    return required ? "Please enter your email address." : null;
+  }
+  if (!isValidEmail(email)) {
+    return "Please enter a valid email address (for example, name@example.com).";
+  }
+  const atIndex = email.lastIndexOf("@");
+  const domain = email.slice(atIndex + 1).toLowerCase();
+  const suggestedDomain = EMAIL_DOMAIN_TYPOS[domain];
+  if (suggestedDomain) {
+    const local = email.slice(0, atIndex);
+    return `Please check your email domain — did you mean ${local}@${suggestedDomain}?`;
+  }
+  return null;
+}

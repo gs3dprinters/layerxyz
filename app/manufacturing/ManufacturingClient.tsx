@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { STUDIO_INFO } from '@/lib/config';
 import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
-import { cleanPhoneInput, getManufacturingWhatsAppUrl } from '@/lib/utils';
+import { cleanPhoneInput, getEmailValidationError, getManufacturingWhatsAppUrl } from '@/lib/utils';
 
 const SERVICES = [
   {
@@ -91,6 +91,7 @@ export default function ManufacturingClient() {
   });
 
   const [formError, setFormError] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [isOpened, setIsOpened] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -101,8 +102,10 @@ export default function ManufacturingClient() {
       setFormError('Please enter your full name.');
       return;
     }
-    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      setFormError('Please enter a valid business or contact email address.');
+    const emailValidationErr = getEmailValidationError(formData.email, true);
+    if (emailValidationErr) {
+      setEmailError(emailValidationErr);
+      setFormError(emailValidationErr);
       return;
     }
     if (!formData.whatsapp.trim() || formData.whatsapp.replace(/\D/g, '').length < 8) {
@@ -410,12 +413,30 @@ export default function ManufacturingClient() {
                   <input
                     id="mfg-email"
                     type="email"
+                    inputMode="email"
+                    autoComplete="email"
                     required
                     placeholder="e.g. procurement@company.in"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-white rounded-xl border border-[#E8DCCB] text-sm text-[#242321] placeholder-[#A8A49C] focus:outline-none focus:ring-2 focus:ring-[#242321]"
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setFormData({ ...formData, email: val });
+                      if (emailError) setEmailError(getEmailValidationError(val, true));
+                    }}
+                    onBlur={() => setEmailError(getEmailValidationError(formData.email, true))}
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? 'mfg-email-error' : undefined}
+                    className={`w-full px-4 py-3 bg-white rounded-xl border text-sm text-[#242321] placeholder-[#A8A49C] focus:outline-none focus:ring-2 ${
+                      emailError
+                        ? 'border-red-400 focus:ring-red-400'
+                        : 'border-[#E8DCCB] focus:ring-[#242321]'
+                    }`}
                   />
+                  {emailError && (
+                    <p id="mfg-email-error" className="mt-1.5 text-xs text-red-600" role="alert">
+                      {emailError}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="mfg-whatsapp" className="block text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold mb-2">

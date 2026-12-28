@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import os from 'os';
 import path from 'path';
+import { isValidEmail } from '@/lib/utils';
 
 export const runtime = 'nodejs';
 
@@ -102,7 +103,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email && !isValidEmail(email)) {
       return NextResponse.json(
         { success: false, message: 'Please provide a valid email address.' },
         { status: 400 }

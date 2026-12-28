@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
-import { cleanPhoneInput, getCustomProjectWhatsAppUrl } from '@/lib/utils';
+import { cleanPhoneInput, getCustomProjectWhatsAppUrl, getEmailValidationError } from '@/lib/utils';
 import { MessageCircle, Layers, Ruler, Sparkles, Send, FileText } from 'lucide-react';
 import { MATERIALS } from '@/data/materials';
 
@@ -85,6 +85,7 @@ export default function CustomProjectPage() {
     phone: '',
   });
   const [isOpened, setIsOpened] = useState(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
 
   const totalSteps = 5;
 
@@ -98,6 +99,11 @@ export default function CustomProjectPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const err = getEmailValidationError(formData.email, true);
+    if (err) {
+      setEmailError(err);
+      return;
+    }
     openWhatsApp(whatsappUrl, 'custom-project');
     setIsOpened(true);
   };
@@ -427,12 +433,31 @@ export default function CustomProjectPage() {
                         <div>
                           <label className="block text-xs font-mono uppercase tracking-wider text-[#171716] mb-1.5">Email Address</label>
                           <input 
-                            type="email" 
+                            type="email"
+                            inputMode="email"
+                            autoComplete="email"
+                            placeholder="you@example.com"
                             value={formData.email}
-                            onChange={(e) => updateField('email', e.target.value)}
-                            className="w-full p-3.5 bg-[#FAFAF8] border border-[#E8E5DE] rounded-2xl text-sm focus:outline-none focus:border-[#181817]"
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              updateField('email', val);
+                              if (emailError) setEmailError(getEmailValidationError(val, true));
+                            }}
+                            onBlur={() => setEmailError(getEmailValidationError(formData.email, true))}
+                            aria-invalid={Boolean(emailError)}
+                            aria-describedby={emailError ? 'custom-email-error' : undefined}
+                            className={`w-full p-3.5 bg-[#FAFAF8] border rounded-2xl text-sm focus:outline-none ${
+                              emailError
+                                ? 'border-red-400 focus:border-red-500'
+                                : 'border-[#E8E5DE] focus:border-[#181817]'
+                            }`}
                             required
                           />
+                          {emailError && (
+                            <p id="custom-email-error" className="mt-1.5 text-xs text-red-600" role="alert">
+                              {emailError}
+                            </p>
+                          )}
                         </div>
                         <div>
                           <label className="block text-xs font-mono uppercase tracking-wider text-[#171716] mb-1.5">WhatsApp / Phone</label>

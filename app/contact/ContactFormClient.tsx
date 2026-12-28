@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { MessageCircle, AlertCircle } from 'lucide-react';
 import { WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
-import { cleanPhoneInput, getWhatsAppUrl } from '@/lib/utils';
+import { cleanPhoneInput, getEmailValidationError, getWhatsAppUrl } from '@/lib/utils';
 
 export default function ContactFormClient() {
   const [name, setName] = useState('');
@@ -12,6 +12,7 @@ export default function ContactFormClient() {
   const [topic, setTopic] = useState('Custom Statue / Product Enquiry');
   const [message, setMessage] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [isOpened, setIsOpened] = useState(false);
 
   const whatsappUrl = getWhatsAppUrl(
@@ -36,6 +37,12 @@ export default function ContactFormClient() {
     }
     if (!whatsapp.trim() || whatsapp.replace(/\D/g, '').length < 8) {
       setErrorMsg('Please enter a valid WhatsApp phone number.');
+      return;
+    }
+    const emailValidationErr = getEmailValidationError(email, false);
+    if (emailValidationErr) {
+      setEmailError(emailValidationErr);
+      setErrorMsg(emailValidationErr);
       return;
     }
     if (!message.trim()) {
@@ -113,11 +120,29 @@ export default function ContactFormClient() {
           </label>
           <input
             type="email"
+            inputMode="email"
+            autoComplete="email"
             placeholder="you@example.com"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 bg-white rounded-xl border border-[#E8DCCB] text-sm focus:outline-none focus:ring-2 focus:ring-[#242321]"
+            onChange={(e) => {
+              const val = e.target.value;
+              setEmail(val);
+              if (emailError) setEmailError(getEmailValidationError(val, false));
+            }}
+            onBlur={() => setEmailError(getEmailValidationError(email, false))}
+            aria-invalid={Boolean(emailError)}
+            aria-describedby={emailError ? 'contact-email-error' : undefined}
+            className={`w-full px-4 py-3 bg-white rounded-xl border text-sm focus:outline-none focus:ring-2 ${
+              emailError
+                ? 'border-red-400 focus:ring-red-400'
+                : 'border-[#E8DCCB] focus:ring-[#242321]'
+            }`}
           />
+          {emailError && (
+            <p id="contact-email-error" className="mt-1.5 text-xs text-red-600" role="alert">
+              {emailError}
+            </p>
+          )}
         </div>
         <div>
           <label className="block text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold mb-2">

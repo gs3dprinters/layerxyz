@@ -11,7 +11,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
-import { cleanPhoneInput, getPrintingQuoteWhatsAppUrl } from '@/lib/utils';
+import { cleanPhoneInput, getEmailValidationError, getPrintingQuoteWhatsAppUrl } from '@/lib/utils';
 import { STUDIO_INFO } from '@/lib/config';
 
 const VERIFIED_FDM_MATERIALS = [
@@ -61,6 +61,7 @@ export default function ThreeDPrintingClient() {
   });
 
   const [formError, setFormError] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [isOpened, setIsOpened] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -73,6 +74,12 @@ export default function ThreeDPrintingClient() {
     }
     if (!formData.phone.trim() || formData.phone.replace(/\D/g, '').length < 8) {
       setFormError('Please enter a valid WhatsApp contact number.');
+      return;
+    }
+    const emailValidationErr = getEmailValidationError(formData.email, false);
+    if (emailValidationErr) {
+      setEmailError(emailValidationErr);
+      setFormError(emailValidationErr);
       return;
     }
 
@@ -304,11 +311,29 @@ export default function ThreeDPrintingClient() {
                   </label>
                   <input
                     type="email"
+                    inputMode="email"
+                    autoComplete="email"
                     placeholder="name@company.in"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-white rounded-xl border border-[#E8DCCB] text-sm text-[#242321] placeholder-[#A8A49C] focus:outline-none focus:ring-2 focus:ring-[#242321]"
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setFormData({ ...formData, email: val });
+                      if (emailError) setEmailError(getEmailValidationError(val, false));
+                    }}
+                    onBlur={() => setEmailError(getEmailValidationError(formData.email, false))}
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={emailError ? 'printing-email-error' : undefined}
+                    className={`w-full px-4 py-3 bg-white rounded-xl border text-sm text-[#242321] placeholder-[#A8A49C] focus:outline-none focus:ring-2 ${
+                      emailError
+                        ? 'border-red-400 focus:ring-red-400'
+                        : 'border-[#E8DCCB] focus:ring-[#242321]'
+                    }`}
                   />
+                  {emailError && (
+                    <p id="printing-email-error" className="mt-1.5 text-xs text-red-600" role="alert">
+                      {emailError}
+                    </p>
+                  )}
                 </div>
               </div>
 
