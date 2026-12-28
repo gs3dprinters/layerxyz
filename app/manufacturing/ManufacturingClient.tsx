@@ -16,6 +16,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { STUDIO_INFO } from '@/lib/config';
+import { ENGINEERING_EXAMPLES } from '@/data/engineeringSources';
 import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
 import { cleanPhoneInput, getEmailValidationError, getManufacturingWhatsAppUrl } from '@/lib/utils';
 
@@ -259,6 +260,78 @@ export default function ManufacturingClient() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* EXAMPLE ENGINEERING APPLICATIONS (Open-license reference gallery) */}
+      <section
+        id="applications"
+        className="py-20 sm:py-24 px-6 sm:px-10 lg:px-16 bg-[#F5F0E8] border-b border-[#E8DCCB]"
+      >
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <span className="text-[11px] font-mono tracking-[0.25em] uppercase text-[#6F6B63] block mb-2 font-medium">
+              REFERENCE APPLICATIONS
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-sans font-semibold text-[#242321] mb-3">
+              What You Can Print With Us
+            </h2>
+            <p className="text-sm sm:text-base text-[#6F6B63] leading-relaxed">
+              Examples of functional engineering geometries — gears, housings, enclosures, and post-processed parts. These photographs are open-license reference examples from Wikimedia Commons, shown separately from our own studio prints above.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ENGINEERING_EXAMPLES.map((item) => (
+              <figure
+                key={item.id}
+                className="group rounded-3xl overflow-hidden bg-[#FAF7F2] border border-[#E8DCCB] hover:border-[#A58B70] transition-colors flex flex-col"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#242321]">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="p-5 flex flex-col flex-1 justify-between">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#A58B70] block mb-1">
+                      {item.category}
+                    </span>
+                    <h3 className="text-base font-sans font-semibold text-[#242321] mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#6F6B63] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                  <p className="mt-4 pt-3 border-t border-[#E8DCCB] text-[10px] font-mono text-[#6F6B63]">
+                    Photo:{' '}
+                    <a
+                      href={item.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-[#242321]"
+                    >
+                      {item.creator}
+                    </a>{' '}
+                    ·{' '}
+                    <a
+                      href={item.licenseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-[#242321]"
+                    >
+                      {item.license}
+                    </a>
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

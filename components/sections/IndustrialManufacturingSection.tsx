@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Layers, Cpu, Wrench, Box, Package, ShieldAlert } from 'lucide-react';
 import { STUDIO_INFO } from '@/lib/config';
+import { ENGINEERING_EXAMPLES } from '@/data/engineeringSources';
 
 const MANUFACTURING_SERVICES = [
   {
@@ -148,6 +149,66 @@ export default function IndustrialManufacturingSection() {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* Open-license engineering application examples (clearly labeled as illustrative references) */}
+        <div className="mt-16 pt-12 border-t border-[#383530]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#A58B70] block mb-2">
+                ILLUSTRATIVE REFERENCE APPLICATIONS
+              </span>
+              <h3 className="text-xl sm:text-2xl font-sans font-semibold text-white">
+                Examples of 3D-Printed Engineering Parts
+              </h3>
+            </div>
+            <Link
+              href="/manufacturing#applications"
+              className="text-xs font-mono uppercase tracking-wider text-[#D4C5B0] hover:text-white transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>View Gallery &amp; Credits</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ENGINEERING_EXAMPLES.map((item) => (
+              <div
+                key={item.id}
+                className="group rounded-2xl overflow-hidden bg-[#2D2B28] border border-[#3E3B36] hover:border-[#A58B70]/60 transition-colors flex flex-col"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1F1E1C]">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4 flex flex-col flex-1 justify-between">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#A58B70] block mb-1">
+                      {item.category}
+                    </span>
+                    <h4 className="text-sm font-sans font-semibold text-white mb-1">
+                      {item.title}
+                    </h4>
+                  </div>
+                  <span className="text-[10px] font-mono text-[#9A9488] mt-2 block">
+                    Reference · {item.license}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-[11px] text-[#9A9488]">
+            These four photos are open-license Wikimedia Commons reference examples illustrating what FDM 3D printing can produce — not past Layer XYZ client orders.{' '}
+            <Link href="/manufacturing#applications" className="underline underline-offset-2 text-[#D4C5B0] hover:text-white">
+              View photo credits
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </section>
