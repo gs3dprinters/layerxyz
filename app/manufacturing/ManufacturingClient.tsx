@@ -191,42 +191,34 @@ export default function ManufacturingClient() {
             </div>
           </div>
 
-          {/* Engineering Reference Imagery (MakerWorld CC-licensed real prints) */}
-          <div className="lg:col-span-5">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#1F1E1C] shadow-xs">
-                <Image
-                  src="/images/engineering-examples/cycloidal-gear-actuator.webp"
-                  alt="3D printed 15:1 cycloidal gear actuator housings with fasteners and motor wiring (MakerWorld reference)"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 50vw, 22vw"
-                  className="object-cover"
-                />
-                <span className="absolute bottom-3 left-3 bg-[#242321]/85 backdrop-blur-xs text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
-                  Cycloidal Actuator
-                </span>
-              </div>
-              <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#1F1E1C] shadow-xs mt-8">
-                <Image
-                  src="/images/engineering-examples/geared-hinge-assortment.webp"
-                  alt="Three dark grey 3D printed print-in-place geared hinges with countersunk holes (MakerWorld reference)"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 50vw, 22vw"
-                  className="object-cover"
-                />
-                <span className="absolute bottom-3 left-3 bg-[#242321]/85 backdrop-blur-xs text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
-                  Geared Hinges
-                </span>
-              </div>
+          {/* Engineering Reference Imagery (Public Domain CC0 real prints — no attribution required) */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#1F1E1C] shadow-xs">
+              <Image
+                src="/images/engineering-examples/planetary-gearbox.webp"
+                alt="Assembled white 3D printed miniature planetary gearbox with hand crank"
+                fill
+                priority
+                sizes="(max-width: 1024px) 50vw, 22vw"
+                className="object-cover"
+              />
+              <span className="absolute bottom-3 left-3 bg-[#242321]/85 backdrop-blur-xs text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
+                Planetary Gearbox
+              </span>
             </div>
-            <p className="mt-3 text-[10px] font-mono text-[#6F6B63] text-right">
-              Illustrative MakerWorld reference prints (CC BY / CC BY-SA) ·{' '}
-              <a href="#applications" className="underline underline-offset-2 hover:text-[#242321]">
-                Credits
-              </a>
-            </p>
+            <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#D4C5B0] bg-[#1F1E1C] shadow-xs mt-8">
+              <Image
+                src="/images/engineering-examples/quick-adjust-g-clamp.webp"
+                alt="Charcoal and red 3D printed quick-adjust G-clamp with threaded screw"
+                fill
+                priority
+                sizes="(max-width: 1024px) 50vw, 22vw"
+                className="object-cover"
+              />
+              <span className="absolute bottom-3 left-3 bg-[#242321]/85 backdrop-blur-xs text-[#F5F0E8] text-[10px] font-mono px-2.5 py-1 rounded-full">
+                Quick-Adjust Clamp
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -272,7 +264,7 @@ export default function ManufacturingClient() {
         </div>
       </section>
 
-      {/* EXAMPLE ENGINEERING APPLICATIONS (Open-license reference gallery) */}
+      {/* EXAMPLE ENGINEERING APPLICATIONS (Public Domain CC0 reference gallery) */}
       <section
         id="applications"
         className="py-20 sm:py-24 px-6 sm:px-10 lg:px-16 bg-[#F5F0E8] border-b border-[#E8DCCB]"
@@ -286,7 +278,7 @@ export default function ManufacturingClient() {
               What You Can Print With Us
             </h2>
             <p className="text-sm sm:text-base text-[#6F6B63] leading-relaxed">
-              Examples of real 3D-printed engineering projects — geared hinges, structural brackets, mechanical vises, and robotics actuators. These photographs are Creative Commons-licensed MakerWorld reference examples, shown separately from our own studio prints above.
+              Examples of functional FDM geometries — planetary gearboxes, clamps, mounting brackets, and precision hardware batches. Shown as illustrative reference applications; send your CAD file for a tailored quotation.
             </p>
           </div>
 
@@ -305,37 +297,15 @@ export default function ManufacturingClient() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <figcaption className="p-5 flex flex-col flex-1 justify-between">
-                  <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#A58B70] block mb-1">
-                      {item.category}
-                    </span>
-                    <h3 className="text-base font-sans font-semibold text-[#242321] mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-[#6F6B63] leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                  <p className="mt-4 pt-3 border-t border-[#E8DCCB] text-[10px] font-mono text-[#6F6B63]">
-                    {item.platform}:{' '}
-                    <a
-                      href={item.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-2 hover:text-[#242321]"
-                    >
-                      {item.creator}
-                    </a>{' '}
-                    ·{' '}
-                    <a
-                      href={item.licenseUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-2 hover:text-[#242321]"
-                    >
-                      {item.license}
-                    </a>
+                <figcaption className="p-5">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#A58B70] block mb-1">
+                    {item.category}
+                  </span>
+                  <h3 className="text-base font-sans font-semibold text-[#242321] mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#6F6B63] leading-relaxed">
+                    {item.description}
                   </p>
                 </figcaption>
               </figure>

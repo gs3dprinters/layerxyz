@@ -5,78 +5,63 @@ export type EngineeringExampleImage = {
   description: string;
   image: string;
   alt: string;
-  creator: string;
-  license: string;
-  licenseUrl: string;
+  license: 'CC0 1.0 Public Domain';
   sourceUrl: string;
-  platform: 'MakerWorld';
   usage: 'example-application';
 };
 
 /**
- * Commercial-safe Creative Commons (CC BY / CC BY-SA) real-print reference
- * photographs sourced from public MakerWorld model pages (no STL/3MF files
- * downloaded; NOT presented as Layer XYZ completed client orders).
+ * Public Domain (CC0) real-print photographs illustrating functional
+ * engineering applications. No attribution is required under CC0 1.0;
+ * source URLs are retained here purely for internal traceability.
  */
 export const ENGINEERING_EXAMPLES: EngineeringExampleImage[] = [
   {
-    id: 'mw-geared-hinge',
-    title: 'Print-in-Place Geared Hinges',
-    category: 'Mechanisms & Hinges',
+    id: 'cc0-planetary-gearbox',
+    title: 'Miniature Planetary Gearbox',
+    category: 'Gears & Mechanisms',
     description:
-      'Herringbone geared hinges with countersunk mounting holes printed as single articulated assemblies.',
-    image: '/images/engineering-examples/geared-hinge-assortment.webp',
-    alt: 'Three dark grey 3D printed print-in-place geared hinges with countersunk holes on a wooden bench (MakerWorld reference)',
-    creator: 'Adam L',
-    license: 'CC BY-SA',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    sourceUrl: 'https://makerworld.com/en/models/826588-mini-hinge-gear-assortment-pip-countersunk-holes#profileId-770327',
-    platform: 'MakerWorld',
+      'Assembled planetary gear train with threaded tie rods and knurled crank handle printed without tooling.',
+    image: '/images/engineering-examples/planetary-gearbox.webp',
+    alt: 'Assembled white 3D printed miniature planetary gearbox with threaded tie rods and hand crank',
+    license: 'CC0 1.0 Public Domain',
+    sourceUrl: 'https://makerworld.com/en/models/845122-miniature-planetary-gear#profileId-792097',
     usage: 'example-application',
   },
   {
-    id: 'mw-ribbed-bracket',
-    title: '90° Reinforced Structural Bracket',
-    category: 'Brackets & Mounts',
-    description:
-      'M4 load-bearing L-bracket featuring a central triangular reinforcing rib and countersunk bolt holes.',
-    image: '/images/engineering-examples/reinforced-90-bracket.webp',
-    alt: 'Dark grey 3D printed 90-degree L-bracket with central reinforcing rib and M4 mounting holes (MakerWorld reference)',
-    creator: 'MMC3D',
-    license: 'CC BY-SA',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    sourceUrl: 'https://makerworld.com/en/models/564838-90-degree-bracket-with-reinforcing-rib-40mm-m4#profileId-484412',
-    platform: 'MakerWorld',
-    usage: 'example-application',
-  },
-  {
-    id: 'mw-mechanical-vise',
-    title: 'Geared Mechanical Bench Vise',
+    id: 'cc0-g-clamp',
+    title: 'Quick-Adjust G-Clamp',
     category: 'Jigs & Fixtures',
     description:
-      'Dual-leadscrew geared vise with replaceable jaws demonstrating threaded functional FDM prints.',
-    image: '/images/engineering-examples/mechanical-vise.webp',
-    alt: 'Orange and light-grey 3D printed dual-leadscrew geared mechanical vise with custom jaws (MakerWorld reference)',
-    creator: 'RFSworks',
-    license: 'CC BY',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    sourceUrl: 'https://makerworld.com/en/models/1009004-fully-printable-mechanical-vise-with-custom-jaws#profileId-988174',
-    platform: 'MakerWorld',
+      'Heavy-duty threaded clamp featuring a quick-release cam lever and modular dovetail mounting interface.',
+    image: '/images/engineering-examples/quick-adjust-g-clamp.webp',
+    alt: 'Charcoal and red 3D printed quick-adjust G-clamp with threaded screw on a wooden workbench',
+    license: 'CC0 1.0 Public Domain',
+    sourceUrl: 'https://makerworld.com/en/models/929941-quick-adjust-g-clamp-with-universal-mount#profileId-902795',
     usage: 'example-application',
   },
   {
-    id: 'mw-cycloidal-actuator',
-    title: '15:1 Cycloidal Gear Actuator',
-    category: 'Robotics & Actuators',
+    id: 'cc0-shelf-bracket',
+    title: 'French Cleat Mounting Bracket',
+    category: 'Brackets & Mounts',
     description:
-      'Compact cycloidal gearbox housings assembled with fasteners, bearings, and motor wiring for robotics.',
-    image: '/images/engineering-examples/cycloidal-gear-actuator.webp',
-    alt: 'Two white 3D printed 15:1 cycloidal gear actuators with fasteners and motor wiring (MakerWorld reference)',
-    creator: '-T.K.-',
-    license: 'CC BY',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    sourceUrl: 'https://makerworld.com/en/models/1220823-6512-cycloidal-gear-actuator#profileId-1364993',
-    platform: 'MakerWorld',
+      'Triangular structural wall bracket paired with a slotted cleat rail for fast, repeatable mounting.',
+    image: '/images/engineering-examples/french-cleat-bracket.webp',
+    alt: 'Matte black 3D printed triangular shelf bracket and slotted French cleat mount on a wooden table',
+    license: 'CC0 1.0 Public Domain',
+    sourceUrl: 'https://makerworld.com/en/models/873280-shelf-bracket-french-cleat-mount-multiple-sizes#profileId-939562',
+    usage: 'example-application',
+  },
+  {
+    id: 'cc0-m3-spacers',
+    title: 'Precision M3 Spacer Set',
+    category: 'Batch Hardware',
+    description:
+      'Graduated cylindrical standoffs from 2 mm to 30 mm demonstrating consistent multi-part batch production.',
+    image: '/images/engineering-examples/precision-m3-spacers.webp',
+    alt: 'Fifteen white 3D printed cylindrical M3 spacers arranged by height on a dark surface',
+    license: 'CC0 1.0 Public Domain',
+    sourceUrl: 'https://makerworld.com/en/models/2458758-m3-spacer-set-2-mm-to-30-mm-15-sizes#profileId-2699635',
     usage: 'example-application',
   },
 ];

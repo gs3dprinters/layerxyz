@@ -151,12 +151,12 @@ export default function IndustrialManufacturingSection() {
           </div>
         </div>
 
-        {/* Open-license engineering application examples (clearly labeled as illustrative references) */}
+        {/* Engineering application examples */}
         <div className="mt-16 pt-12 border-t border-[#383530]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#A58B70] block mb-2">
-                ILLUSTRATIVE REFERENCE APPLICATIONS
+                FUNCTIONAL APPLICATIONS
               </span>
               <h3 className="text-xl sm:text-2xl font-sans font-semibold text-white">
                 Examples of 3D-Printed Engineering Parts
@@ -166,7 +166,7 @@ export default function IndustrialManufacturingSection() {
               href="/manufacturing#applications"
               className="text-xs font-mono uppercase tracking-wider text-[#D4C5B0] hover:text-white transition-colors inline-flex items-center gap-1.5"
             >
-              <span>View Gallery &amp; Credits</span>
+              <span>View Applications</span>
               <ArrowRight size={13} />
             </Link>
           </div>
@@ -186,28 +186,19 @@ export default function IndustrialManufacturingSection() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-4 flex flex-col flex-1 justify-between">
-                  <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#A58B70] block mb-1">
-                      {item.category}
-                    </span>
-                    <h4 className="text-sm font-sans font-semibold text-white mb-1">
-                      {item.title}
-                    </h4>
-                  </div>
-                  <span className="text-[10px] font-mono text-[#9A9488] mt-2 block">
-                    Reference · {item.license}
+                <div className="p-4">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#A58B70] block mb-1">
+                    {item.category}
                   </span>
+                  <h4 className="text-sm font-sans font-semibold text-white">
+                    {item.title}
+                  </h4>
                 </div>
               </div>
             ))}
           </div>
           <p className="mt-4 text-[11px] text-[#9A9488]">
-            These four photos are Creative Commons-licensed MakerWorld reference prints illustrating what FDM 3D printing can produce — not past Layer XYZ client orders.{' '}
-            <Link href="/manufacturing#applications" className="underline underline-offset-2 text-[#D4C5B0] hover:text-white">
-              View MakerWorld credits
-            </Link>
-            .
+            Illustrative reference examples showing functional FDM geometries — final tolerances and materials are confirmed during project review.
           </p>
         </div>
       </div>
