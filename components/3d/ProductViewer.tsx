@@ -313,6 +313,12 @@ export function ProductViewer({
           if (loadTimeout) clearTimeout(loadTimeout);
           const root = gltf.scene;
 
+          // Front ("SEENISAMY") in kala-final-print.glb faces -Z natively; rotate 180° to face camera (+Z)
+          if (effectiveModelPath.includes('kala-final-print')) {
+            root.rotation.y = Math.PI;
+            root.updateMatrixWorld(true);
+          }
+
           // Compute bounding box & auto-scale to fit studio stage
           const box = new THREE.Box3().setFromObject(root);
           const size = box.getSize(new THREE.Vector3());

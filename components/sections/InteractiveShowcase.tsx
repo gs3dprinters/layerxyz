@@ -27,7 +27,7 @@ const SHOWROOM_OBJECTS: ShowroomObject[] = [
     price: 'From ' + formatPrice(8499),
     modelUrl: '/models/kala-final-print.glb',
     slug: 'custom-portrait-sculpture',
-    material: 'Warm Sandstone & Charcoal Base',
+    material: 'Studio Grey Finish',
   },
   {
     id: 'heritage-nandi',
@@ -197,27 +197,47 @@ export default function InteractiveShowcase() {
       (gltf) => {
         const root = gltf.scene;
 
+        const isKalaModel = currentObject.modelUrl.includes('kala-final-print');
+        const greyStatueMat = isKalaModel
+          ? new THREE.MeshStandardMaterial({
+              color: new THREE.Color('#A8A8A6'),
+              roughness: 0.72,
+              metalness: 0.02,
+              side: THREE.DoubleSide,
+            })
+          : null;
+
         root.traverse((child) => {
           if (child instanceof THREE.Mesh) {
             child.castShadow = true;
             child.receiveShadow = true;
-            if (child.material) {
+            if (greyStatueMat) {
+              child.material = greyStatueMat;
+            } else if (child.material) {
               child.material.roughness = Math.max(0.4, child.material.roughness || 0.6);
             }
           }
         });
 
+        // Front ("SEENISAMY") in kala-final-print.glb faces -Z natively; rotate 180° to face camera (+Z)
+        if (isKalaModel) {
+          root.rotation.y = Math.PI;
+          root.updateMatrixWorld(true);
+        }
+
         const box = new THREE.Box3().setFromObject(root);
-        const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
         const maxDim = Math.max(size.x, size.y, size.z);
         const targetHeight = 2.2;
         const scale = targetHeight / (maxDim || 1);
 
         root.scale.setScalar(scale);
-        root.position.x = -center.x * scale;
-        root.position.z = -center.z * scale;
-        root.position.y = -box.min.y * scale - 1.15; // Ground alignment
+        root.updateMatrixWorld(true);
+        const scaledBox = new THREE.Box3().setFromObject(root);
+        const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+        root.position.x -= scaledCenter.x;
+        root.position.z -= scaledCenter.z;
+        root.position.y += -scaledBox.min.y - 1.15; // Ground alignment
 
         modelGroup.add(root);
         setLoading(false);

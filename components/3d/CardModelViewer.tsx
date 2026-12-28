@@ -169,6 +169,12 @@ export function CardModelViewer({
           }
         });
 
+        // Front ("SEENISAMY") in kala-final-print.glb faces -Z natively; rotate 180° to face camera (+Z)
+        if (isKalaModel) {
+          root.rotation.y = Math.PI;
+          root.updateMatrixWorld(true);
+        }
+
         // Compute Bounding Box and Center Model (personalized-name-sculpture.glb is upright & dual-material natively)
         const box = new THREE.Box3().setFromObject(root);
         const size = box.getSize(new THREE.Vector3());

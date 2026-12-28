@@ -102,40 +102,24 @@ export function HeroSculpture({ onUnavailable }: { onUnavailable?: () => void })
     controls.minPolarAngle = Math.PI / 6; // Don't flip upside down
     controls.target.set(0, 0.05, 0);
 
-    // Subtle auto-rotation if motion is not reduced
-    controls.autoRotate = !prefersReducedMotion;
-    controls.autoRotateSpeed = 1.0;
-
-    let resumeAutoRotateTimeout: NodeJS.Timeout | null = null;
+    // Start facing straight forward on the front of the sculpture (user can drag to rotate 360°)
+    controls.autoRotate = false;
 
     const onUserInteraction = () => {
       setHasInteracted(true);
-      controls.autoRotate = false;
-      if (resumeAutoRotateTimeout) clearTimeout(resumeAutoRotateTimeout);
-      if (!prefersReducedMotion) {
-        resumeAutoRotateTimeout = setTimeout(() => {
-          controls.autoRotate = true;
-        }, 4000); // Resume auto-rotate 4s after user stops dragging
-      }
     };
 
     controls.addEventListener('start', onUserInteraction);
 
-    // Premium Warm Sandstone Sculpture Material (#C8B89F)
+    // Matte Studio Grey Sculpture & Pedestal Material matching the Seenisamy photo
     const statueMaterial = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#C8B89F'),
-      roughness: 0.76,
-      metalness: 0.0,
-      flatShading: false,
-    });
-
-    // Deep Dark Charcoal / Black Pedestal Material (#141414)
-    const pedestalMaterial = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#141414'),
-      roughness: 0.70,
+      color: new THREE.Color('#A8A8A6'),
+      roughness: 0.72,
       metalness: 0.02,
       flatShading: false,
     });
+
+    const pedestalMaterial = statueMaterial;
 
     const statueGroup = new THREE.Group();
     scene.add(statueGroup);
@@ -166,17 +150,23 @@ export function HeroSculpture({ onUnavailable }: { onUnavailable?: () => void })
           }
         });
 
+        // Front ("SEENISAMY") in kala-final-print.glb faces -Z natively; rotate 180° to face camera (+Z)
+        root.rotation.y = Math.PI;
+        root.updateMatrixWorld(true);
+
         const box = new THREE.Box3().setFromObject(root);
-        const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
         const maxDim = Math.max(size.x, size.y, size.z);
         const targetHeight = 2.3;
         const scale = targetHeight / (maxDim || 1);
 
         root.scale.setScalar(scale);
-        root.position.x = -center.x * scale;
-        root.position.z = -center.z * scale;
-        root.position.y = -box.min.y * scale - 1.15; // Sit cleanly on ground plane
+        root.updateMatrixWorld(true);
+        const scaledBox = new THREE.Box3().setFromObject(root);
+        const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+        root.position.x -= scaledCenter.x;
+        root.position.z -= scaledCenter.z;
+        root.position.y += -scaledBox.min.y - 1.15; // Sit cleanly on ground plane
 
         statueGroup.add(root);
         setLoading(false);
@@ -218,7 +208,6 @@ export function HeroSculpture({ onUnavailable }: { onUnavailable?: () => void })
     return () => {
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('start', onUserInteraction);
-      if (resumeAutoRotateTimeout) clearTimeout(resumeAutoRotateTimeout);
       cancelAnimationFrame(animationId);
       controls.dispose();
 
@@ -227,7 +216,6 @@ export function HeroSculpture({ onUnavailable }: { onUnavailable?: () => void })
       }
       renderer.dispose();
       statueMaterial.dispose();
-      pedestalMaterial.dispose();
       groundGeo.dispose();
       groundMat.dispose();
     };
@@ -257,8 +245,8 @@ export function HeroSculpture({ onUnavailable }: { onUnavailable?: () => void })
       {hasError && (
         <div className="absolute inset-0 flex items-center justify-center p-8">
           <img 
-            src="/images/products/kala-statue-optimized.jpg" 
-            alt="Layerxyz Kala Portrait Sculpture" 
+            src="/images/instagram/seenisamy-bust.webp" 
+            alt="Seenisamy custom portrait sculpture by Layer XYZ" 
             className="max-h-[80%] max-w-[80%] object-contain drop-shadow-2xl"
           />
         </div>
