@@ -26,7 +26,7 @@ export default function ShippingPage() {
               Because our objects are made to order, delivery time varies by object, size, finishing requirements and destination. Delivery timing is confirmed directly with your project.
             </p>
             <p className="text-[#6F6B63] leading-relaxed">
-              Once studio finishing and inspection are complete, orders dispatch with tracking provided directly to your email or WhatsApp.
+              Once studio finishing and inspection are complete, orders dispatch with tracking provided directly to your WhatsApp.
             </p>
           </div>
 

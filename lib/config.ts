@@ -3,7 +3,6 @@
  * 
  * Environment variables can be supplied in .env.local:
  * - NEXT_PUBLIC_WHATSAPP_NUMBER
- * - NEXT_PUBLIC_CONTACT_EMAIL
  * - NEXT_PUBLIC_SITE_URL
  * - NEXT_PUBLIC_INSTAGRAM_URL
  */
@@ -28,7 +27,6 @@ export const STUDIO_INFO = {
   state: "Tamil Nadu",
   country: "India",
   locationDisplay: "Coimbatore, Tamil Nadu, India",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "studio@layerxyz.com",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://layerxyz.vercel.app",
   manufacturingPricing: {
     startingLabel: "3D Printing Starting at ₹5/gram",
@@ -76,7 +74,7 @@ export const STUDIO_INFO = {
     {
       height: "10 Inch",
       heightMm: "~250 mm",
-      price: 8499,
+      price: 5499,
       description: "Compact desk and shelf display scale",
       includes: [
         "3D digital portrait sculpting from your photos",

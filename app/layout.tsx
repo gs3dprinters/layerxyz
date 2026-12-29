@@ -35,7 +35,6 @@ export default function RootLayout({
     url: STUDIO_INFO.siteUrl,
     logo: `${STUDIO_INFO.siteUrl}/images/products/kala-portrait-statue/primary.webp`,
     description: STUDIO_INFO.description,
-    email: STUDIO_INFO.email,
     telephone: '+918610549543',
     address: {
       '@type': 'PostalAddress',

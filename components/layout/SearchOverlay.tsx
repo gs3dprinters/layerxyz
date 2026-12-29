@@ -6,7 +6,7 @@ import { Search, X, ArrowRight, Layers } from 'lucide-react';
 import Link from 'next/link';
 import { searchProducts, Product } from '@/data/products';
 import { CATEGORIES, Category, Subcategory } from '@/data/categories';
-import { formatPrice } from '@/lib/utils';
+import { formatProductPrice } from '@/lib/utils';
 
 interface SearchOverlayProps {
   isOpen: boolean;
@@ -198,7 +198,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                         </div>
                         <div className="mt-3 pt-2 border-t border-[#E8E5DE]/60 flex items-center justify-between text-xs">
                           <span className="font-semibold text-[#181818]">
-                            {product.pricePrefix || ''}{formatPrice(product.price)}
+                            {formatProductPrice(product)}
                           </span>
                           <span className="font-mono text-[#8E8B83] group-hover:text-[#181818] transition-colors flex items-center gap-1">
                             VIEW

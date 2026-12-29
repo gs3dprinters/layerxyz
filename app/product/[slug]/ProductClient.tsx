@@ -19,7 +19,7 @@ import {
   Compass,
 } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
-import { formatPrice, getWhatsAppUrl } from '@/lib/utils';
+import { formatPrice, formatProductPrice, getWhatsAppUrl } from '@/lib/utils';
 import { Product } from '@/data/products';
 import { FINISH_PRESETS } from '@/components/3d/ProductViewer';
 
@@ -737,7 +737,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
                   </h3>
                   <div className="mt-auto pt-4 border-t border-[#E8E5DE]/80 flex justify-between items-center text-sm">
                     <span className="font-semibold text-[#171716]">
-                      {item.pricePrefix || ''}{formatPrice(item.price)}
+                      {formatProductPrice(item)}
                     </span>
                     <span className="text-xs font-medium text-[#171716] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                       VIEW OBJECT →

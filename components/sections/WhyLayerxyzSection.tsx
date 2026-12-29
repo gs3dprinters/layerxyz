@@ -30,7 +30,7 @@ const REASONS = [
   },
   {
     title: 'Direct Customer Support',
-    desc: 'Direct communication with our Coimbatore team via WhatsApp and email throughout design, printing, and dispatch.',
+    desc: 'Direct communication with our Coimbatore team on WhatsApp throughout design, printing, and dispatch.',
     icon: MessageCircle,
   },
 ];

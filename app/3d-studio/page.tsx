@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, ShoppingBag, RotateCcw } from 'lucide-react';
 import { PRODUCTS, Product } from '@/data/products';
 import { useCart } from '@/lib/cart-context';
-import { formatPrice } from '@/lib/utils';
+import { formatPrice, formatProductPrice } from '@/lib/utils';
 import { FINISH_PRESETS } from '@/components/3d/ProductViewer';
 
 const ProductViewer = dynamic(() => import('@/3d/ProductViewer'), {
@@ -260,7 +260,7 @@ export default function Studio3DPage() {
                 </h4>
                 <div className="mt-auto pt-3 border-t border-[#E8E5DE] flex justify-between items-center text-xs">
                   <span className="font-semibold text-[#171716]">
-                    {product.pricePrefix || ''}{formatPrice(product.price)}
+                    {formatProductPrice(product)}
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[#6F6B63] group-hover:text-[#171716]">
                     {activeIndex === idx ? 'ACTIVE' : 'INSPECT →'}

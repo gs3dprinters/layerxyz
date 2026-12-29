@@ -199,14 +199,11 @@ export async function POST(request: NextRequest) {
     // 2. Email delivery via Resend API when configured
     let emailDelivered = false;
     const resendKey = process.env.RESEND_API_KEY;
-    const targetEmail =
-      process.env.ENQUIRY_NOTIFICATION_EMAIL ||
-      process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
-      'studio@layerxyz.com';
+    const targetEmail = process.env.ENQUIRY_NOTIFICATION_EMAIL;
     const fromEmail =
       process.env.ENQUIRY_FROM_EMAIL || 'Layer XYZ Enquiries <onboarding@resend.dev>';
 
-    if (resendKey) {
+    if (resendKey && targetEmail) {
       try {
         const rows = Object.entries(record)
           .filter(([, v]) => Boolean(v))

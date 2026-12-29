@@ -55,7 +55,7 @@ const SCALE_COMPARISONS = [
   {
     height: '10 Inch',
     heightMm: '~250 mm',
-    price: 8499,
+    price: 5499,
     scaleLabel: 'Desk & Shelf Scale',
     image: '/images/products/custom-portrait-sculpture/gallery-02.webp',
     alt: 'Representative compact desk portrait sculpture scale example (~10 inch class)',
@@ -567,7 +567,7 @@ export default function CustomStatuesClient() {
                       onChange={(e) => setFormData({ ...formData, height: e.target.value })}
                       className="w-full px-3 py-3 bg-white rounded-xl border border-[#E8DCCB] text-xs font-mono text-[#242321] focus:outline-none focus:ring-2 focus:ring-[#242321]"
                     >
-                      <option value="10 Inch">10 Inch (₹8,499+)</option>
+                      <option value="10 Inch">10 Inch (₹5,499+)</option>
                       <option value="15 Inch">15 Inch (₹13,999+)</option>
                       <option value="18 Inch">18 Inch (₹17,999+)</option>
                       <option value="Custom Size">Custom Size</option>

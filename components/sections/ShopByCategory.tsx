@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, Sparkles, ArrowUpRight } from 'lucide-react';
 import { CATEGORIES, Category } from '@/data/categories';
 import { getProductsByCategory, getCategoryProductCount } from '@/data/products';
-import { formatPrice } from '@/lib/utils';
+import { formatProductPrice } from '@/lib/utils';
 import { CategoryImage } from '@/components/ui/CategoryImage';
 
 export default function ShopByCategory() {
@@ -209,7 +209,7 @@ export default function ShopByCategory() {
 
                         <div className="pt-3 border-t border-[#F0ECE4] flex items-center justify-between">
                           <span className="text-sm font-semibold text-[#171716]">
-                            {product.pricePrefix || ''}{formatPrice(product.price)}
+                            {formatProductPrice(product)}
                           </span>
                           <span className="inline-flex items-center gap-1 text-xs font-mono uppercase text-[#171716] group-hover:translate-x-0.5 transition-transform">
                             VIEW OBJECT

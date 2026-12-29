@@ -15,6 +15,13 @@ export function formatPrice(price: number): string {
   }).format(price);
 }
 
+/** Price label for a product card. Products without a set price are quoted individually. */
+export function formatProductPrice(product: { price: number; pricePrefix?: string }): string {
+  return product.price > 0
+    ? `${product.pricePrefix || ""}${formatPrice(product.price)}`
+    : "Quote on Request";
+}
+
 export function formatDimension(mm: number): string {
   if (mm >= 1000) {
     return `${(mm / 1000).toFixed(1)}m`;
