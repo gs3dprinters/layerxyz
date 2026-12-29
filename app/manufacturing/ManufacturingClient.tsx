@@ -103,7 +103,7 @@ export default function ManufacturingClient() {
       setFormError('Please enter your full name.');
       return;
     }
-    const emailValidationErr = getEmailValidationError(formData.email, true);
+    const emailValidationErr = getEmailValidationError(formData.email, false);
     if (emailValidationErr) {
       setEmailError(emailValidationErr);
       setFormError(emailValidationErr);
@@ -459,22 +459,21 @@ export default function ManufacturingClient() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="mfg-email" className="block text-xs font-mono uppercase tracking-wider text-[#242321] font-semibold mb-2">
-                    Email Address *
+                    Email (Optional)
                   </label>
                   <input
                     id="mfg-email"
                     type="email"
                     inputMode="email"
                     autoComplete="email"
-                    required
                     placeholder="e.g. procurement@company.in"
                     value={formData.email}
                     onChange={(e) => {
                       const val = e.target.value;
                       setFormData({ ...formData, email: val });
-                      if (emailError) setEmailError(getEmailValidationError(val, true));
+                      if (emailError) setEmailError(getEmailValidationError(val, false));
                     }}
-                    onBlur={() => setEmailError(getEmailValidationError(formData.email, true))}
+                    onBlur={() => setEmailError(getEmailValidationError(formData.email, false))}
                     aria-invalid={Boolean(emailError)}
                     aria-describedby={emailError ? 'mfg-email-error' : undefined}
                     className={`w-full px-4 py-3 bg-white rounded-xl border text-sm text-[#242321] placeholder-[#A8A49C] focus:outline-none focus:ring-2 ${

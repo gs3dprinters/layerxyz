@@ -99,7 +99,7 @@ export default function CustomProjectPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const err = getEmailValidationError(formData.email, true);
+    const err = getEmailValidationError(formData.email, false);
     if (err) {
       setEmailError(err);
       return;
@@ -431,7 +431,7 @@ export default function CustomProjectPage() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-mono uppercase tracking-wider text-[#171716] mb-1.5">Email Address</label>
+                          <label className="block text-xs font-mono uppercase tracking-wider text-[#171716] mb-1.5">Email (Optional)</label>
                           <input 
                             type="email"
                             inputMode="email"
@@ -441,9 +441,9 @@ export default function CustomProjectPage() {
                             onChange={(e) => {
                               const val = e.target.value;
                               updateField('email', val);
-                              if (emailError) setEmailError(getEmailValidationError(val, true));
+                              if (emailError) setEmailError(getEmailValidationError(val, false));
                             }}
-                            onBlur={() => setEmailError(getEmailValidationError(formData.email, true))}
+                            onBlur={() => setEmailError(getEmailValidationError(formData.email, false))}
                             aria-invalid={Boolean(emailError)}
                             aria-describedby={emailError ? 'custom-email-error' : undefined}
                             className={`w-full p-3.5 bg-[#FAFAF8] border rounded-2xl text-sm focus:outline-none ${
@@ -451,7 +451,6 @@ export default function CustomProjectPage() {
                                 ? 'border-red-400 focus:border-red-500'
                                 : 'border-[#E8E5DE] focus:border-[#181817]'
                             }`}
-                            required
                           />
                           {emailError && (
                             <p id="custom-email-error" className="mt-1.5 text-xs text-red-600" role="alert">
@@ -514,7 +513,7 @@ export default function CustomProjectPage() {
                 <button 
                   type="button"
                   onClick={handleSubmit}
-                  disabled={!formData.name || !formData.email}
+                  disabled={!formData.name || !formData.phone}
                   className="px-8 py-3.5 bg-[#181817] text-[#F4F1EA] rounded-full text-xs font-mono uppercase tracking-wider hover:bg-[#2A2A28] transition-colors disabled:opacity-40 shadow-xs flex items-center gap-2"
                 >
                   <MessageCircle size={16} />
