@@ -7,7 +7,7 @@
   },
   "schedules": {
     "delete-old-photos": {
-      "schedule": "0 21 * * *",
+      "schedule": "15 12 * * *",
       "function": "api/delete-old-photos"
     }
   }
