@@ -10,7 +10,7 @@ import {
   AlertCircle,
   CheckCircle2,
 } from 'lucide-react';
-import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
+import { AttachInWhatsAppNote, PrivacyNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
 import { cleanPhoneInput, getEmailValidationError, getPrintingQuoteWhatsAppUrl } from '@/lib/utils';
 import { STUDIO_INFO } from '@/lib/config';
 
@@ -413,6 +413,7 @@ export default function ThreeDPrintingClient() {
                   <MessageCircle size={16} />
                   <span>Continue on WhatsApp</span>
                 </button>
+                <PrivacyNote />
               </div>
             </form>
           )}

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
+import { AttachInWhatsAppNote, PrivacyNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
 import { cleanPhoneInput, getCustomProjectWhatsAppUrl, getEmailValidationError } from '@/lib/utils';
 import { MessageCircle, Layers, Ruler, Sparkles, Send, FileText } from 'lucide-react';
 import { MATERIALS } from '@/data/materials';
@@ -521,6 +521,7 @@ export default function CustomProjectPage() {
                 </button>
               )}
             </div>
+            {step === totalSteps && <PrivacyNote className="mt-4 text-right" />}
           </div>
         </div>
       </div>

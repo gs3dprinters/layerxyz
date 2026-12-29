@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { MessageCircle, AlertCircle } from 'lucide-react';
-import { WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
+import { PrivacyNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
 import { cleanPhoneInput, getEmailValidationError, getWhatsAppUrl } from '@/lib/utils';
 
 export default function ContactFormClient() {
@@ -182,6 +182,7 @@ export default function ContactFormClient() {
         <MessageCircle size={16} />
         <span>Continue on WhatsApp</span>
       </button>
+      <PrivacyNote className="mt-4" />
     </form>
   );
 }

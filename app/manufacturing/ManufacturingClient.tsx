@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { STUDIO_INFO } from '@/lib/config';
 import { ENGINEERING_EXAMPLES } from '@/data/engineeringSources';
-import { AttachInWhatsAppNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
+import { AttachInWhatsAppNote, PrivacyNote, WhatsAppNextStep, openWhatsApp } from '@/components/ui/WhatsAppForm';
 import { cleanPhoneInput, getEmailValidationError, getManufacturingWhatsAppUrl } from '@/lib/utils';
 
 const SERVICES = [
@@ -607,6 +607,7 @@ export default function ManufacturingClient() {
                   <MessageCircle size={16} />
                   <span>Continue on WhatsApp</span>
                 </button>
+                <PrivacyNote />
               </div>
             </form>
           )}

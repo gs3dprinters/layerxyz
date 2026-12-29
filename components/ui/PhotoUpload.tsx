@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ImagePlus, Loader2, RotateCw, X } from 'lucide-react';
-import { MAX_STATUE_PHOTOS } from '@/lib/statue-photos';
+import { MAX_STATUE_PHOTOS, STATUE_PHOTO_RETENTION_DAYS } from '@/lib/statue-photos';
 
 const MAX_SIDE_PX = 2000;
 
@@ -221,6 +221,7 @@ export function PhotoUpload({ uploads }: { uploads: ReturnType<typeof usePhotoUp
 
       <p className="mt-3 text-xs text-[#6F6B63] leading-relaxed">
         Your WhatsApp message will include links to these photos. Anyone with a link can open that photo.
+        We delete uploaded photos after {STATUE_PHOTO_RETENTION_DAYS} days.
       </p>
     </div>
   );

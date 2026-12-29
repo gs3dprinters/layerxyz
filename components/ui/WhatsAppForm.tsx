@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { MessageCircle, Paperclip } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
@@ -18,6 +19,23 @@ export function AttachInWhatsAppNote({ children }: { children: React.ReactNode }
       <Paperclip size={18} className="mt-0.5 flex-shrink-0 text-[#242321]" aria-hidden="true" />
       <p>{children}</p>
     </div>
+  );
+}
+
+/** Sits beside a form's send button. Opens in a new tab so a half-filled form is not lost. */
+export function PrivacyNote({ className = '' }: { className?: string }) {
+  return (
+    <p className={`text-xs text-[#6F6B63] leading-relaxed ${className}`}>
+      See how we use your details in our{' '}
+      <Link
+        href="/privacy"
+        target="_blank"
+        className="text-[#242321] underline underline-offset-4 hover:no-underline"
+      >
+        privacy policy
+      </Link>
+      .
+    </p>
   );
 }
 

@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/faq',
     '/shipping',
     '/returns',
+    '/privacy',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

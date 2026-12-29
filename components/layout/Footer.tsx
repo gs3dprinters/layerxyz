@@ -128,6 +128,9 @@ export function Footer() {
             <Link href="/returns" className="hover:text-[#242321]">
               Returns &amp; Care
             </Link>
+            <Link href="/privacy" className="hover:text-[#242321]">
+              Privacy
+            </Link>
           </div>
         </div>
       </div>
