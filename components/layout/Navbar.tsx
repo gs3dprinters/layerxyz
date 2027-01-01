@@ -87,7 +87,7 @@ export function Navbar() {
           <nav className="hidden lg:flex items-center space-x-4 xl:space-x-6" aria-label="Primary Navigation">
             <Link
               href="/"
-              className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+              className="hidden xl:block whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
               Home
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
@@ -205,7 +205,7 @@ export function Navbar() {
             {/* Single Get a Quote button: first on mobile, last on desktop */}
             <Link
               href="/manufacturing#enquiry-form"
-              className="order-first lg:order-none inline-flex items-center gap-1.5 px-3.5 py-1.5 lg:px-5 lg:py-2.5 rounded-full bg-[#242321] text-[#F5F0E8] text-[11px] lg:text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors lg:shadow-xs font-semibold"
+              className="order-first lg:order-none whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 lg:px-5 lg:py-2.5 rounded-full bg-[#242321] text-[#F5F0E8] text-[11px] lg:text-xs font-mono uppercase tracking-wider hover:bg-[#49392E] transition-colors lg:shadow-xs font-semibold"
             >
               <span>GET A QUOTE</span>
               <ArrowRight size={13} className="hidden lg:inline" />
