@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { FREE_TOOLS } from '@/data/tools';
+import { FREE_TOOLS, type FreeTool } from '@/data/tools';
 import { STUDIO_INFO } from '@/lib/config';
 
 interface ToolPageProps {
@@ -18,6 +18,10 @@ interface ToolPageProps {
 /** Shared layout for the free tools: the tool, how to use it, and common questions. */
 export function ToolPage({ slug, title, intro, description, steps, questions, children }: ToolPageProps) {
   const url = `${STUDIO_INFO.siteUrl}/tools/${slug}`;
+  const group = FREE_TOOLS.find((tool) => tool.slug === slug)?.group;
+  const others = FREE_TOOLS.filter((tool) => tool.slug !== slug);
+  // Tools for the same kind of job first
+  const related = [...others.filter((tool) => tool.group === group), ...others.filter((tool) => tool.group !== group)].slice(0, 6);
   const structuredData = [
     {
       '@context': 'https://schema.org',
@@ -82,16 +86,20 @@ export function ToolPage({ slug, title, intro, description, steps, questions, ch
         </div>
 
         <section className="mt-20">
-          <h2 className="text-2xl font-semibold tracking-tight mb-6">More free tools</h2>
-          <ToolLinks except={slug} />
+          <div className="flex items-baseline justify-between gap-4 mb-6">
+            <h2 className="text-2xl font-semibold tracking-tight">More free tools</h2>
+            <Link href="/tools" className="text-sm font-medium underline underline-offset-4 whitespace-nowrap">
+              See all {FREE_TOOLS.length}
+            </Link>
+          </div>
+          <ToolLinks tools={related} />
         </section>
       </div>
     </div>
   );
 }
 
-export function ToolLinks({ except }: { except?: string }) {
-  const tools = FREE_TOOLS.filter((tool) => tool.slug !== except);
+export function ToolLinks({ tools }: { tools: FreeTool[] }) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {tools.map((tool) => (

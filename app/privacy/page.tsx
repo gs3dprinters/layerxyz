@@ -84,8 +84,8 @@ export default function PrivacyPage() {
           <Section title="Information we collect">
             <Rows headings={['Information', 'When we collect it', 'Where it goes']} rows={COLLECTED} />
             <p>
-              The Instant Price page and the free STL tools work on your 3D model on your own device. The file is not
-              sent to us unless you attach it on WhatsApp.
+              The Instant Price page and the free tools work on your 3D model or photo on your own device. The file is
+              not sent to us unless you attach it on WhatsApp.
             </p>
             <p>
               Your cart is saved in your own browser so that it is there when you return. Clearing your browser data

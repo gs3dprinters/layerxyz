@@ -1,4 +1,6 @@
 /** Runs the mesh tools away from the page, so the page stays responsive. */
+import { checkModel, type CheckOptions } from './printability';
+import { exportStep } from './step-export';
 import { ModelReadError, read3mfObjects, readTriangles } from './model-analysis';
 import {
   MeshToolError,
@@ -16,6 +18,8 @@ export type MeshJob =
   | { kind: 'hollow'; positions: Float32Array; mmPerUnit: number; options: HollowOptions }
   | { kind: 'compress'; positions: Float32Array; keep: number }
   | { kind: 'convert'; file: File }
+  | { kind: 'check'; positions: Float32Array; mmPerUnit: number; options: CheckOptions }
+  | { kind: 'step'; positions: Float32Array; mmPerUnit: number; name: string; maxFaces: number }
   | { kind: 'zip'; models: { name: string; positions: Float32Array }[]; notes?: string };
 
 const scope = self as unknown as {
@@ -34,6 +38,12 @@ scope.onmessage = async ({ data: job }) => {
     } else if (job.kind === 'compress') {
       const result = compressModel(job.positions, job.keep);
       scope.postMessage({ result }, [result.positions.buffer as ArrayBuffer]);
+    } else if (job.kind === 'check') {
+      const result = checkModel(job.positions, job.mmPerUnit, job.options);
+      scope.postMessage({ result }, [result.positions.buffer as ArrayBuffer]);
+    } else if (job.kind === 'step') {
+      const { step, ...about } = exportStep(job.positions, job.mmPerUnit, job.name, job.maxFaces);
+      scope.postMessage({ result: { ...about, file: new Blob([step], { type: 'model/step' }) } });
     } else if (job.kind === 'convert') {
       const result = /\.3mf$/i.test(job.file.name)
         ? await read3mfObjects(await job.file.arrayBuffer())

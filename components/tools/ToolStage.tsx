@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { AlertCircle, UploadCloud } from 'lucide-react';
 import { INSTANT_QUOTE } from '@/lib/config';
 import { PRICEABLE_FORMATS } from '@/lib/model-analysis';
+import type { ViewSide } from '@/components/3d/PartsViewer';
 import { getWhatsAppUrl } from '@/lib/utils';
 import { listFormats } from './useMeshTool';
 
@@ -15,6 +16,10 @@ interface ToolStageProps {
   formats?: string[];
   /** Lets several files be chosen at once */
   multiple?: boolean;
+  /** Shown in the empty upload box */
+  prompt?: string;
+  /** Link text once something is loaded */
+  again?: string;
   /** Shown in the bottom corner of the preview */
   caption?: string;
   /** The 3D preview */
@@ -29,6 +34,8 @@ export function ToolStage({
   onFiles,
   formats = PRICEABLE_FORMATS,
   multiple = false,
+  prompt = multiple ? 'Choose your files' : 'Choose your 3D model',
+  again = multiple ? 'Add more files' : 'Choose another model',
   caption,
   children,
 }: ToolStageProps) {
@@ -85,7 +92,7 @@ export function ToolStage({
             className="absolute inset-3 rounded-2xl border-2 border-dashed border-[#D4C5B0] hover:border-[#242321] transition-colors flex flex-col items-center justify-center text-center px-6"
           >
             <UploadCloud size={36} className="mb-4 text-[#49392E]" aria-hidden="true" />
-            <span className="text-xl font-semibold mb-1.5">{multiple ? 'Choose your files' : 'Choose your 3D model'}</span>
+            <span className="text-xl font-semibold mb-1.5">{prompt}</span>
             <span className="text-sm text-[#6F6B63]">
               <span className="hidden sm:inline">Or drop it here. </span>
               {listFormats(formats)}, up to {INSTANT_QUOTE.maxFileMb} MB{multiple && ' each'}
@@ -111,7 +118,7 @@ export function ToolStage({
             disabled={busy !== null}
             className="py-2 whitespace-nowrap font-medium underline underline-offset-4 disabled:opacity-50"
           >
-            {multiple ? 'Add more files' : 'Choose another model'}
+            {again}
           </button>
         </div>
       )}
@@ -184,6 +191,38 @@ export function Notes({ items }: { items: (string | false | null | undefined)[] 
     <div role="status" className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-900 space-y-2">
       {notes.map((note) => (
         <p key={note}>{note}</p>
+      ))}
+    </div>
+  );
+}
+
+const SIDES: { side: ViewSide; label: string }[] = [
+  { side: 'corner', label: 'Corner' },
+  { side: 'front', label: 'Front' },
+  { side: 'back', label: 'Back' },
+  { side: 'left', label: 'Left' },
+  { side: 'right', label: 'Right' },
+  { side: 'top', label: 'Top' },
+  { side: 'bottom', label: 'Bottom' },
+];
+
+export function SideButtons({ side, onPick }: { side: ViewSide; onPick: (side: ViewSide) => void }) {
+  return (
+    <div role="group" aria-label="Look from" className="mt-3 flex flex-wrap gap-2">
+      {SIDES.map((option) => (
+        <button
+          key={option.side}
+          type="button"
+          aria-pressed={side === option.side}
+          onClick={() => onPick(option.side)}
+          className={`px-3.5 py-2 rounded-full border text-sm transition-colors ${
+            side === option.side
+              ? 'bg-[#242321] border-[#242321] text-[#F5F0E8]'
+              : 'bg-white border-[#D4C5B0] hover:border-[#242321]'
+          }`}
+        >
+          {option.label}
+        </button>
       ))}
     </div>
   );

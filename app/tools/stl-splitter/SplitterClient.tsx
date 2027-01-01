@@ -7,6 +7,7 @@ import { Download, Plus, Scissors, X } from 'lucide-react';
 import { Notes, Slider, ToolStage } from '@/components/tools/ToolStage';
 import { formatSize, saveFile, sizeOf, useMeshTool, type LoadedModel } from '@/components/tools/useMeshTool';
 import { ChoiceRow, NumberField } from '@/components/ui/FormControls';
+import { PRINTERS } from '@/data/printers';
 import { trackEvent } from '@/lib/analytics';
 import { STUDIO_INFO } from '@/lib/config';
 import { makePegs, planCuts, writeStl, type Axis, type CutPlane, type PegOptions, type SplitResult } from '@/lib/mesh-tools';
@@ -14,15 +15,6 @@ import { sendModels } from '@/lib/model-handoff';
 
 const PartsViewer = dynamic(() => import('@/components/3d/PartsViewer'), { ssr: false });
 
-/** Print volume in millimetres: width, depth, height */
-const PRINTERS: { name: string; bed: [number, number, number] }[] = [
-  { name: 'Bambu Lab A1, P1S, P1P, X1C', bed: [256, 256, 256] },
-  { name: 'Bambu Lab A1 mini', bed: [180, 180, 180] },
-  { name: 'Creality Ender-3 V2, V3 SE', bed: [220, 220, 250] },
-  { name: 'Creality K1, K1C', bed: [220, 220, 250] },
-  { name: 'Prusa MK4, MK4S', bed: [250, 210, 220] },
-  { name: 'Prusa MINI', bed: [180, 180, 180] },
-];
 const OTHER = 'Other size';
 const UNITS = [
   { label: 'mm', value: 1 },

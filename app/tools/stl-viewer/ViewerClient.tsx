@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import type { ViewSide } from '@/components/3d/PartsViewer';
-import { Notes, Slider, ToolStage } from '@/components/tools/ToolStage';
+import { Notes, SideButtons, Slider, ToolStage } from '@/components/tools/ToolStage';
 import { formatSize, useMeshTool } from '@/components/tools/useMeshTool';
 import { ChoiceRow } from '@/components/ui/FormControls';
 import { trackEvent } from '@/lib/analytics';
@@ -17,15 +17,6 @@ const UNITS = [
   { label: 'mm', value: 1 },
   { label: 'cm', value: 10 },
   { label: 'inch', value: 25.4 },
-];
-const SIDES: { side: ViewSide; label: string }[] = [
-  { side: 'corner', label: 'Corner' },
-  { side: 'front', label: 'Front' },
-  { side: 'back', label: 'Back' },
-  { side: 'left', label: 'Left' },
-  { side: 'right', label: 'Right' },
-  { side: 'top', label: 'Top' },
-  { side: 'bottom', label: 'Bottom' },
 ];
 const BED: [number, number] = [256, 256];
 /** Drawing the edges of more than this stalls most phones */
@@ -91,23 +82,7 @@ export default function ViewerClient() {
           />
         </ToolStage>
         {loaded && (
-          <div role="group" aria-label="Look from" className="mt-3 flex flex-wrap gap-2">
-            {SIDES.map(({ side, label }) => (
-              <button
-                key={side}
-                type="button"
-                aria-pressed={view.side === side}
-                onClick={() => setView({ side })}
-                className={`px-3.5 py-2 rounded-full border text-sm transition-colors ${
-                  view.side === side
-                    ? 'bg-[#242321] border-[#242321] text-[#F5F0E8]'
-                    : 'bg-white border-[#D4C5B0] hover:border-[#242321]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <SideButtons side={view.side} onPick={(side) => setView({ side })} />
         )}
       </section>
 

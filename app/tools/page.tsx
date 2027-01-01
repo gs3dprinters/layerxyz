@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { ToolLinks } from '@/components/tools/ToolPage';
+import { FREE_TOOLS, TOOL_GROUPS } from '@/data/tools';
 import { STUDIO_INFO } from '@/lib/config';
 
 const title = 'Free 3D Printing Tools: STL Viewer, Converter, Splitter and More';
 const description =
-  'Free tools that run in your browser. View, compress, split and hollow STL files, convert 3MF to STL, and see what a 3D print costs. No sign-up.';
+  'Free tools that run in your browser. Check, measure, split, hollow and convert 3D models, turn photos into lithophanes, and see what a print costs. No sign-up.';
 
 export const metadata: Metadata = {
   title,
@@ -26,7 +27,14 @@ export default function ToolsPage() {
             need an account.
           </p>
         </header>
-        <ToolLinks />
+        <div className="space-y-12">
+          {TOOL_GROUPS.map((group) => (
+            <section key={group}>
+              <h2 className="text-xl font-semibold tracking-tight mb-4">{group}</h2>
+              <ToolLinks tools={FREE_TOOLS.filter((tool) => tool.group === group)} />
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );

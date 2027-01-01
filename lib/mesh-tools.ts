@@ -12,7 +12,7 @@ export type Axis = 0 | 1 | 2;
 /** A message that is safe to show to the visitor */
 export class MeshToolError extends Error {}
 
-interface Mesh {
+export interface Mesh {
   /** x, y, z per vertex */
   v: Float32Array;
   /** Three vertex numbers per triangle, counter-clockwise from outside */
@@ -72,7 +72,7 @@ export function weld(p: Float32Array): Mesh {
 }
 
 /** Back to a flat list of corners, which is what STL files and the viewer use. */
-function unweld({ v, t }: Mesh): Float32Array {
+export function unweld({ v, t }: Mesh): Float32Array {
   const out = new Float32Array(t.length * 3);
   for (let i = 0; i < t.length; i++) {
     out[i * 3] = v[t[i] * 3];
@@ -82,7 +82,7 @@ function unweld({ v, t }: Mesh): Float32Array {
   return out;
 }
 
-function bounds(v: Float32Array): { min: number[]; max: number[]; size: number[] } {
+export function bounds(v: Float32Array): { min: number[]; max: number[]; size: number[] } {
   const min = [Infinity, Infinity, Infinity];
   const max = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < v.length; i++) {
@@ -93,7 +93,7 @@ function bounds(v: Float32Array): { min: number[]; max: number[]; size: number[]
   return { min, max, size: max.map((high, axis) => high - min[axis]) };
 }
 
-function signedVolume({ v, t }: Mesh): number {
+export function signedVolume({ v, t }: Mesh): number {
   let sum = 0;
   const ox = v[0], oy = v[1], oz = v[2];
   for (let i = 0; i < t.length; i += 3) {
@@ -116,7 +116,7 @@ function flip(t: Uint32Array): Uint32Array {
 }
 
 /** Scales to millimetres and makes sure the surface faces outwards. */
-function prepare(positions: Float32Array, mmPerUnit: number): Mesh {
+export function prepare(positions: Float32Array, mmPerUnit: number): Mesh {
   const scaled = mmPerUnit === 1 ? positions : positions.map((value) => value * mmPerUnit);
   const mesh = weld(scaled);
   if (mesh.t.length === 0) throw new MeshToolError('No 3D shape was found in this file.');
@@ -308,7 +308,7 @@ function traceLoops(edges: Map<number, number[]>, v: number[], u: number, w: num
   return { loops, hadGaps };
 }
 
-function loopArea(loop: number[], v: number[], u: number, w: number): number {
+export function loopArea(loop: number[], v: number[], u: number, w: number): number {
   let sum = 0;
   const ou = v[loop[0] * 3 + u];
   const ow = v[loop[0] * 3 + w];
@@ -320,7 +320,7 @@ function loopArea(loop: number[], v: number[], u: number, w: number): number {
   return sum / 2;
 }
 
-function insideLoop(x: number, y: number, loop: number[], v: number[], u: number, w: number): boolean {
+export function insideLoop(x: number, y: number, loop: number[], v: number[], u: number, w: number): boolean {
   let inside = false;
   for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
     const xi = v[loop[i] * 3 + u], yi = v[loop[i] * 3 + w];
@@ -691,7 +691,7 @@ function findSpots(
 
 /** Squared distance from a point to a triangle, with the closest point in `hit`. */
 const hit = new Float64Array(3);
-function pointTriangle(
+export function pointTriangle(
   px: number, py: number, pz: number,
   ax: number, ay: number, az: number,
   bx: number, by: number, bz: number,
@@ -1139,7 +1139,7 @@ function measureDepth(mesh: Mesh, wall: number, step: number): Field {
  * Looks along grid lines in all three directions and counts surfaces crossed.
  * The majority wins, so small holes in a model do not spoil the result.
  */
-function findInside(
+export function findInside(
   { v, t }: Mesh,
   n: number[],
   origin: number[],
