@@ -70,7 +70,7 @@ export default function PrivacyPage() {
       <div className="max-w-3xl mx-auto">
         <header className="mb-12">
           <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-[#181818] mb-4">Privacy policy</h1>
-          <p className="text-sm text-[#6F6B63] mb-6">Last updated: 29 December 2026</p>
+          <p className="text-sm text-[#6F6B63] mb-6">Last updated: 1 January 2027</p>
           <p className="text-lg text-[#5A564E] leading-relaxed mb-4">
             Layer XYZ is a 3D printing studio in Coimbatore, Tamil Nadu, India. We use your information to answer your
             enquiry, make your order and deliver it. We do not sell it.
@@ -84,8 +84,8 @@ export default function PrivacyPage() {
           <Section title="Information we collect">
             <Rows headings={['Information', 'When we collect it', 'Where it goes']} rows={COLLECTED} />
             <p>
-              The Instant Price page measures your 3D model on your own device. The file is not sent to us unless you
-              attach it on WhatsApp.
+              The Instant Price page and the free STL tools work on your 3D model on your own device. The file is not
+              sent to us unless you attach it on WhatsApp.
             </p>
             <p>
               Your cart is saved in your own browser so that it is there when you return. Clearing your browser data

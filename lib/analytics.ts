@@ -6,7 +6,10 @@ type AnalyticsEvent =
   | "project_view"
   | "service_view"
   | "scale_interaction"
-  | "3d_viewer_interact";
+  | "3d_viewer_interact"
+  | "tool_used"
+  | "tool_download"
+  | "tool_to_quote";
 
 export function trackEvent(
   eventName: AnalyticsEvent,

@@ -83,11 +83,11 @@ export function Navbar() {
             <Logo />
           </div>
 
-          {/* Clean Responsive Desktop Nav: Home, Shop, Manufacturing, Instant Price, Portfolio, About Us, Contact */}
-          <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7" aria-label="Primary Navigation">
+          {/* Clean Responsive Desktop Nav: Home, Shop, Manufacturing, Instant Price, Free Tools, Portfolio, About Us, Contact */}
+          <nav className="hidden lg:flex items-center space-x-4 xl:space-x-6" aria-label="Primary Navigation">
             <Link
               href="/"
-              className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+              className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
               Home
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
@@ -103,7 +103,7 @@ export function Navbar() {
                 <Link
                   href="/shop"
                   onClick={() => setIsCategoriesMenuOpen(false)}
-                  className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+                  className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
                 >
                   Shop
                   <span
@@ -131,7 +131,7 @@ export function Navbar() {
 
             <Link
               href="/manufacturing"
-              className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+              className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
               Manufacturing
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
@@ -139,15 +139,23 @@ export function Navbar() {
 
             <Link
               href="/instant-quote"
-              className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+              className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
               Instant Price
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
             </Link>
 
             <Link
+              href="/tools"
+              className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+            >
+              Free Tools
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
+            </Link>
+
+            <Link
               href="/portfolio"
-              className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+              className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
               Portfolio
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
@@ -155,7 +163,7 @@ export function Navbar() {
 
             <Link
               href="/about"
-              className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+              className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
               About Us
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />
@@ -163,7 +171,7 @@ export function Navbar() {
 
             <Link
               href="/contact"
-              className="text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
+              className="whitespace-nowrap text-xs xl:text-sm font-medium tracking-wider text-[#242321] hover:text-[#49392E] transition-colors relative group py-2"
             >
               Contact
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#242321] transition-all group-hover:w-full duration-300" />

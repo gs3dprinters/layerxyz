@@ -70,6 +70,12 @@ export function Footer() {
             <Link href="/instant-quote" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
               Instant 3D Print Price
             </Link>
+            <Link href="/tools/stl-splitter" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
+              Free STL Splitter
+            </Link>
+            <Link href="/tools/stl-hollower" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
+              Free STL Hollower
+            </Link>
             <Link href="/custom-statues" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
               Custom Statues
             </Link>
