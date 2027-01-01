@@ -1,4 +1,10 @@
-export const TOOL_GROUPS = ['Check your model', 'Get it ready to print', 'Convert files', 'Make something new'] as const;
+export const TOOL_GROUPS = [
+  'Check your model',
+  'Get it ready to print',
+  'Plan and cost',
+  'Convert files',
+  'Make something new',
+] as const;
 
 export interface FreeTool {
   group: (typeof TOOL_GROUPS)[number];
@@ -46,7 +52,7 @@ export const FREE_TOOLS: FreeTool[] = [
     summary: 'Hollow a solid model to an even wall and add drain holes for resin.',
   },
   {
-    group: 'Check your model',
+    group: 'Plan and cost',
     slug: 'instant-quote',
     href: '/instant-quote',
     name: '3D Print Price Calculator',
@@ -79,5 +85,26 @@ export const FREE_TOOLS: FreeTool[] = [
     href: '/tools/lithophane-generator',
     name: 'Lithophane Generator',
     summary: 'Turn a photo into a panel that shows the picture when light shines through.',
+  },
+  {
+    group: 'Get it ready to print',
+    slug: 'stl-merger',
+    href: '/tools/stl-merger',
+    name: 'STL Merger',
+    summary: 'Combine several 3D files into one STL. Line them up, turn them or move them first.',
+  },
+  {
+    group: 'Plan and cost',
+    slug: 'filament-calculator',
+    href: '/tools/filament-calculator',
+    name: 'Filament Calculator',
+    summary: 'Turn grams into metres, work out what a print costs and see what is left on a spool.',
+  },
+  {
+    group: 'Plan and cost',
+    slug: 'infill-calculator',
+    href: '/tools/infill-calculator',
+    name: 'Infill Calculator',
+    summary: 'See how infill changes the weight, filament and cost of your own model.',
   },
 ];

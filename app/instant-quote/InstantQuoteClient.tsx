@@ -14,7 +14,7 @@ import {
   type ParsedModel,
 } from '@/lib/model-analysis';
 import { describeRates, formatRate, formatRupees, getPrintPrice, type MaterialName } from '@/lib/print-price';
-import { takeModels } from '@/lib/model-handoff';
+import { takeModels, type HandoffSettings } from '@/lib/model-handoff';
 import { getInstantQuoteWhatsAppUrl, getWhatsAppUrl } from '@/lib/utils';
 
 const UploadedModelViewer = dynamic(() => import('@/components/3d/UploadedModelViewer'), {
@@ -74,7 +74,7 @@ export default function InstantQuoteClient() {
     };
   }, []);
 
-  const addFiles = async (files: File[]) => {
+  const addFiles = async (files: File[], settings: HandoffSettings = {}) => {
     if (files.length === 0 || isReading) return;
     setIsReading(true);
     setErrors([]);
@@ -112,6 +112,7 @@ export default function InstantQuoteClient() {
             quantity: 1,
             material: MATERIALS[0],
             infill: INSTANT_QUOTE.infillOptions[0].value,
+            ...settings,
           },
         ]);
         setSelectedId(id);
@@ -126,9 +127,10 @@ export default function InstantQuoteClient() {
     setIsReading(false);
   };
 
-  // Models sent over from the STL Splitter or Hollower
+  // Models sent over from one of the free tools
   useEffect(() => {
-    void addFiles(takeModels());
+    const { files, settings } = takeModels();
+    void addFiles(files, settings);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

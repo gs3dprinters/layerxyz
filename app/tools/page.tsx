@@ -5,7 +5,7 @@ import { STUDIO_INFO } from '@/lib/config';
 
 const title = 'Free 3D Printing Tools: STL Viewer, Converter, Splitter and More';
 const description =
-  'Free tools that run in your browser. Check, measure, split, hollow and convert 3D models, turn photos into lithophanes, and see what a print costs. No sign-up.';
+  'Free tools that run in your browser. Check, measure, merge, split and convert 3D models, turn photos into lithophanes, and work out filament, infill and print costs. No sign-up.';
 
 export const metadata: Metadata = {
   title,

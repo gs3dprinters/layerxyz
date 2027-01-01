@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { PART_COLOURS } from '@/data/part-colours';
 import { sectionFace, type CutPlane } from '@/lib/mesh-tools';
 
 interface PartsViewerProps {
@@ -59,7 +60,6 @@ interface Stage {
   render: () => void;
 }
 
-const COLOURS = ['#C8B89F', '#8C7258', '#9DAA97', '#D4A181', '#8193A8', '#B9A0AE'];
 const NONE: CutPlane[] = [];
 const NO_DOTS: [number, number, number][] = [];
 const DOT_COLOURS = ['#C2410C', '#1D4ED8', '#15803D'];
@@ -203,7 +203,7 @@ export function PartsViewer({
       const painted = colours !== null && index === 0 && colours.length === positions.length;
       if (painted) geometry.setAttribute('color', new THREE.BufferAttribute(colours, 3, true));
       const look = {
-        color: painted ? '#FFFFFF' : COLOURS[index % COLOURS.length],
+        color: painted ? '#FFFFFF' : PART_COLOURS[index % PART_COLOURS.length],
         vertexColors: painted,
         side: THREE.DoubleSide,
       };
