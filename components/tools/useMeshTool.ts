@@ -3,7 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { INSTANT_QUOTE } from '@/lib/config';
 import type { MeshJob } from '@/lib/mesh-worker';
-import { ModelReadError, PRICEABLE_FORMATS, getExtension, readModelFile, type ParsedModel } from '@/lib/model-analysis';
+import {
+  ModelReadError,
+  PRICEABLE_FORMATS,
+  getExtension,
+  readModelFile,
+  type ParsedModel,
+} from '@/lib/model-analysis';
 
 export interface LoadedModel {
   /** File name without its ending, safe to reuse for downloads */
@@ -14,12 +20,29 @@ export interface LoadedModel {
 
 const FAILED = 'This model couldn’t be processed on this device. Try a smaller file, or send it to us on WhatsApp.';
 
+/** "STL, 3MF or OBJ" */
+export function listFormats(formats: string[]): string {
+  const names = formats.map((format) => format.slice(1).toUpperCase());
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}` : names[0];
+}
+
+/** Why a file can't be opened, or null when it can */
+export function fileProblem(file: File, formats: string[]): string | null {
+  if (!formats.includes(getExtension(file.name))) return `${file.name}: use ${listFormats(formats)} files here.`;
+  if (file.size > INSTANT_QUOTE.maxFileMb * 1024 * 1024) {
+    return `${file.name}: this file is over ${INSTANT_QUOTE.maxFileMb} MB. Use a smaller file.`;
+  }
+  return null;
+}
+
 /** Loads one model and runs jobs on it in a worker. Shared by the STL tools. */
-export function useMeshTool() {
+export function useMeshTool(formats: string[] = PRICEABLE_FORMATS, allowFlat = false) {
   const [loaded, setLoaded] = useState<LoadedModel | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const stopCurrent = useRef<(() => void) | null>(null);
+  /** Why the last job failed, for tools that run several in a row */
+  const lastProblem = useRef<string | null>(null);
 
   const cancel = useCallback(() => {
     stopCurrent.current?.();
@@ -41,21 +64,17 @@ export function useMeshTool() {
   const load = async (file: File | undefined): Promise<LoadedModel | null> => {
     if (!file || busy) return null;
     setError(null);
-    if (!PRICEABLE_FORMATS.includes(getExtension(file.name))) {
-      setError(`${file.name}: use an STL, 3MF or OBJ file.`);
-      return null;
-    }
-    if (file.size > INSTANT_QUOTE.maxFileMb * 1024 * 1024) {
-      setError(`${file.name}: this file is over ${INSTANT_QUOTE.maxFileMb} MB. Use a smaller file.`);
+    const problem = fileProblem(file, formats);
+    if (problem) {
+      setError(problem);
       return null;
     }
     setBusy('Reading your model…');
     // Let the message appear before the heavy work starts
     await new Promise((resolve) => setTimeout(resolve, 30));
     try {
-      const model = await readModelFile(file);
-      const name = file.name.replace(/\.[^.]*$/, '').replace(/[\\/:*?"<>|]+/g, '-').trim() || 'model';
-      const next = { name, fileName: file.name, model };
+      const model = await readModelFile(file, allowFlat);
+      const next = { name: cleanName(file.name), fileName: file.name, model };
       setLoaded(next);
       return next;
     } catch (problem) {
@@ -78,6 +97,7 @@ export function useMeshTool() {
         worker.terminate();
         stopCurrent.current = null;
         setBusy(null);
+        lastProblem.current = problem ?? null;
         if (problem) setError(problem);
         resolve(value);
       };
@@ -89,8 +109,22 @@ export function useMeshTool() {
     });
   };
 
-  return { loaded, error, busy, load, run, cancel };
+  return { loaded, error, busy, load, run, cancel, setError, lastProblem };
 }
+
+/** A file name without its ending or anything a computer won't accept */
+export function cleanName(fileName: string): string {
+  return fileName.replace(/\.(stl|3mf|obj)$/i, '').replace(/[\\/:*?"<>|]+/g, '-').trim() || 'model';
+}
+
+export function formatBytes(bytes: number): string {
+  const mb = bytes / 1024 / 1024;
+  if (mb < 0.1) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
+}
+
+/** Size of a binary STL with this many triangles */
+export const stlBytes = (triangles: number) => 84 + triangles * 50;
 
 export function saveFile(data: BlobPart, name: string, type: string): void {
   const url = URL.createObjectURL(new Blob([data], { type }));

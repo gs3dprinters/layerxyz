@@ -28,7 +28,7 @@ const BED: [number, number] = [256, 256];
 
 const volumeLabel = (cubicMm: number) => {
   const ml = cubicMm / 1000;
-  return `${ml < 10 ? ml.toFixed(1) : Math.round(ml).toLocaleString('en-IN')} ml`;
+  return `${ml < 10 ? ml.toFixed(1) : Math.round(ml).toLocaleString()} ml`;
 };
 
 /** 2 mm suits small models. Large ones need more to stay stiff. */
@@ -100,7 +100,7 @@ export default function HollowerClient() {
           fileName={loaded?.fileName ?? null}
           busy={busy}
           error={tool.error}
-          onFile={async (file) => {
+          onFiles={async ([file]) => {
             const next = await tool.load(file);
             if (!next) return;
             setFinished(null);

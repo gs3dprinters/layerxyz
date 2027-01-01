@@ -196,7 +196,7 @@ export default function SplitterClient() {
           fileName={loaded?.fileName ?? null}
           busy={busy}
           error={tool.error}
-          onFile={async (file) => {
+          onFiles={async ([file]) => {
             const next = await tool.load(file);
             if (!next) return;
             change({ file: next, unit: 1, resize: 100 });

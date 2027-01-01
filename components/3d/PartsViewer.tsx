@@ -19,8 +19,28 @@ interface PartsViewerProps {
   spread?: number;
   /** 0 to 1: slices the front away to show the inside */
   section?: number | null;
+  /** Draws the edges of every triangle */
+  wireframe?: boolean;
+  /** Looks from a set side. A new object turns the camera again, even to the same side. */
+  view?: { side: ViewSide } | null;
+  /** Lets the wheel, pinch and right button zoom and move the model */
+  freeCamera?: boolean;
   label: string;
 }
+
+export type ViewSide = 'corner' | 'front' | 'back' | 'left' | 'right' | 'top' | 'bottom';
+
+/** Camera directions with Y up. Print files have their front facing -Y, which is +Z here. */
+const VIEWS: Record<ViewSide, [number, number, number]> = {
+  corner: [0.55, 0.45, 1],
+  front: [0, 0, 1],
+  back: [0, 0, -1],
+  left: [-1, 0, 0],
+  right: [1, 0, 0],
+  // A hair off straight, so the camera knows which way is up
+  top: [0, 1, 0.001],
+  bottom: [0, -1, 0.001],
+};
 
 interface Stage {
   scene: THREE.Scene;
@@ -42,6 +62,9 @@ export function PartsViewer({
   planes = NONE,
   spread = 0,
   section = null,
+  wireframe = false,
+  view = null,
+  freeCamera = false,
   label,
 }: PartsViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -165,7 +188,13 @@ export function PartsViewer({
     };
   }, [stage, bedX, bedY]);
 
-  // Point the camera again only when the model's size changes
+  useEffect(() => {
+    if (!stage) return;
+    stage.controls.enableZoom = freeCamera;
+    stage.controls.enablePan = freeCamera;
+  }, [stage, freeCamera]);
+
+  // Point the camera again only when the model's size changes, or a side is picked
   useEffect(() => {
     if (!stage) return;
     const { camera, controls, render } = stage;
@@ -175,11 +204,11 @@ export function PartsViewer({
     camera.near = distance / 100;
     camera.far = distance * 10 + Math.max(bedX, bedY) * 2;
     controls.target.set(0, sizeZ / 2, 0);
-    camera.position.set(0.55, 0.45, 1).normalize().multiplyScalar(distance).add(controls.target);
+    camera.position.set(...VIEWS[view?.side ?? 'corner']).normalize().multiplyScalar(distance).add(controls.target);
     camera.updateProjectionMatrix();
     controls.update();
     render();
-  }, [stage, sizeX, sizeY, sizeZ, bedX, bedY]);
+  }, [stage, sizeX, sizeY, sizeZ, bedX, bedY, view]);
 
   useEffect(() => {
     if (!stage || !model) return;
@@ -193,6 +222,25 @@ export function PartsViewer({
     }
     stage.render();
   }, [stage, model, spread, mmPerUnit, minX, minY, minZ, sizeX, sizeY, sizeZ]);
+
+  useEffect(() => {
+    if (!stage || !model || !wireframe) return;
+    const material = new THREE.LineBasicMaterial({ color: '#242321', transparent: true, opacity: 0.35 });
+    const lines = (model.children as THREE.Mesh[]).map((mesh) => {
+      const edges = new THREE.LineSegments(new THREE.WireframeGeometry(mesh.geometry), material);
+      mesh.add(edges);
+      return { mesh, edges };
+    });
+    stage.render();
+    return () => {
+      for (const { mesh, edges } of lines) {
+        mesh.remove(edges);
+        edges.geometry.dispose();
+      }
+      material.dispose();
+      stage.render();
+    };
+  }, [stage, model, wireframe]);
 
   useEffect(() => {
     if (!stage || planes.length === 0) return;

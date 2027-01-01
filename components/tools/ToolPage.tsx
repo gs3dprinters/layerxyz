@@ -93,7 +93,7 @@ export function ToolPage({ slug, title, intro, description, steps, questions, ch
 export function ToolLinks({ except }: { except?: string }) {
   const tools = FREE_TOOLS.filter((tool) => tool.slug !== except);
   return (
-    <ul className={`grid gap-4 ${tools.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {tools.map((tool) => (
         <li key={tool.slug}>
           <Link

@@ -5,12 +5,16 @@ import { AlertCircle, UploadCloud } from 'lucide-react';
 import { INSTANT_QUOTE } from '@/lib/config';
 import { PRICEABLE_FORMATS } from '@/lib/model-analysis';
 import { getWhatsAppUrl } from '@/lib/utils';
+import { listFormats } from './useMeshTool';
 
 interface ToolStageProps {
   fileName: string | null;
   busy: string | null;
   error: string | null;
-  onFile: (file: File | undefined) => void;
+  onFiles: (files: File[]) => void;
+  formats?: string[];
+  /** Lets several files be chosen at once */
+  multiple?: boolean;
   /** Shown in the bottom corner of the preview */
   caption?: string;
   /** The 3D preview */
@@ -18,7 +22,16 @@ interface ToolStageProps {
 }
 
 /** Upload box that turns into the 3D preview once a model is chosen. */
-export function ToolStage({ fileName, busy, error, onFile, caption, children }: ToolStageProps) {
+export function ToolStage({
+  fileName,
+  busy,
+  error,
+  onFiles,
+  formats = PRICEABLE_FORMATS,
+  multiple = false,
+  caption,
+  children,
+}: ToolStageProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const openPicker = () => inputRef.current?.click();
@@ -28,13 +41,14 @@ export function ToolStage({ fileName, busy, error, onFile, caption, children }: 
       <input
         ref={inputRef}
         type="file"
-        accept={PRICEABLE_FORMATS.join(',')}
+        accept={formats.join(',')}
+        multiple={multiple}
         className="hidden"
         data-testid="model-input"
         onChange={(event) => {
-          const file = event.target.files?.[0];
+          const files = Array.from(event.target.files ?? []);
           event.target.value = '';
-          onFile(file);
+          onFiles(files);
         }}
       />
       <div
@@ -48,7 +62,7 @@ export function ToolStage({ fileName, busy, error, onFile, caption, children }: 
         onDrop={(event) => {
           event.preventDefault();
           setIsDragging(false);
-          onFile(event.dataTransfer.files[0]);
+          onFiles(Array.from(event.dataTransfer.files));
         }}
         className={`relative h-[340px] sm:h-[460px] lg:h-[540px] rounded-3xl overflow-hidden bg-[#FAF7F2] border transition-colors ${
           isDragging ? 'border-[#242321] ring-2 ring-[#242321]' : 'border-[#E8DCCB]'
@@ -71,10 +85,10 @@ export function ToolStage({ fileName, busy, error, onFile, caption, children }: 
             className="absolute inset-3 rounded-2xl border-2 border-dashed border-[#D4C5B0] hover:border-[#242321] transition-colors flex flex-col items-center justify-center text-center px-6"
           >
             <UploadCloud size={36} className="mb-4 text-[#49392E]" aria-hidden="true" />
-            <span className="text-xl font-semibold mb-1.5">Choose your 3D model</span>
+            <span className="text-xl font-semibold mb-1.5">{multiple ? 'Choose your files' : 'Choose your 3D model'}</span>
             <span className="text-sm text-[#6F6B63]">
               <span className="hidden sm:inline">Or drop it here. </span>
-              STL, 3MF or OBJ, up to {INSTANT_QUOTE.maxFileMb} MB
+              {listFormats(formats)}, up to {INSTANT_QUOTE.maxFileMb} MB{multiple && ' each'}
             </span>
           </button>
         )}
@@ -97,7 +111,7 @@ export function ToolStage({ fileName, busy, error, onFile, caption, children }: 
             disabled={busy !== null}
             className="py-2 whitespace-nowrap font-medium underline underline-offset-4 disabled:opacity-50"
           >
-            Choose another model
+            {multiple ? 'Add more files' : 'Choose another model'}
           </button>
         </div>
       )}

@@ -35,7 +35,14 @@ export function getExtension(fileName: string): string {
   return dot === -1 ? '' : fileName.slice(dot).toLowerCase();
 }
 
-export async function readModelFile(file: File): Promise<ParsedModel> {
+/** With `allowFlat`, a surface with no thickness opens too, with a volume of 0. */
+export async function readModelFile(file: File, allowFlat = false): Promise<ParsedModel> {
+  const positions = await readTriangles(file);
+  return { positions, stats: measure(positions, allowFlat), hasOwnUnits: getExtension(file.name) === '.3mf' };
+}
+
+/** Only the triangles, without checking that they make a solid. */
+export async function readTriangles(file: File): Promise<Float32Array> {
   const ext = getExtension(file.name);
   const buffer = await file.arrayBuffer();
   let positions: Float32Array;
@@ -52,7 +59,7 @@ export async function readModelFile(file: File): Promise<ParsedModel> {
     );
   }
 
-  return { positions, stats: measure(positions), hasOwnUnits: ext === '.3mf' };
+  return positions;
 }
 
 async function readStl(buffer: ArrayBuffer): Promise<Float32Array> {
@@ -113,6 +120,7 @@ interface PartRef {
 }
 interface MeshObject {
   type: string;
+  name: string;
   vertices: number[];
   triangles: number[];
   components: PartRef[];
@@ -131,6 +139,15 @@ function readAttributes(source: string): Record<string, string> {
     attributes[match[1].replace(/^.*:/, '')] = match[2] ?? match[3] ?? '';
   }
   return attributes;
+}
+
+function readText(value: string): string {
+  return value
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, '’')
+    .replace(/&amp;/g, '&');
 }
 
 function normalisePath(path: string): string {
@@ -161,7 +178,7 @@ export function parseModelXml(xml: string, path: string): ModelPart {
       current.triangles.push(Number(a.v1), Number(a.v2), Number(a.v3));
     } else if (tag === 'object') {
       const a = readAttributes(rawAttributes);
-      current = { type: a.type || 'model', vertices: [], triangles: [], components: [] };
+      current = { type: a.type || 'model', name: readText(a.name || ''), vertices: [], triangles: [], components: [] };
       part.objects.set(a.id, current);
     } else if (tag === 'component' && current) {
       const a = readAttributes(rawAttributes);
@@ -201,6 +218,34 @@ function combine(inner: Transform | null, outer: Transform | null): Transform | 
 }
 
 async function read3mf(buffer: ArrayBuffer): Promise<Float32Array> {
+  const { parts, rootPath } = await open3mf(buffer);
+  return flatten3mf(parts, rootPath);
+}
+
+export interface NamedModel {
+  /** As named in the file, or empty */
+  name: string;
+  positions: Float32Array;
+}
+
+/** Each object on the plate by itself, in millimetres. */
+export async function read3mfObjects(buffer: ArrayBuffer): Promise<NamedModel[]> {
+  const { parts, rootPath, names } = await open3mf(buffer);
+  const objects = flattenItems(parts, rootPath)
+    .map(({ id, positions }) => ({
+      name: names.get(id) || parts.get(rootPath)?.objects.get(id)?.name || '',
+      positions,
+    }))
+    .filter(({ positions }) => positions.length > 0);
+  if (objects.length === 0) {
+    throw new ModelReadError(
+      'This 3MF has no 3D shape in it. It may hold only sliced printer instructions. Save the project as 3MF and try that file.'
+    );
+  }
+  return objects;
+}
+
+async function open3mf(buffer: ArrayBuffer) {
   // @ts-ignore: bundled with three, but not covered by its published types
   const fflate = (await import('three/examples/jsm/libs/fflate.module.js')) as unknown as {
     unzipSync(
@@ -209,30 +254,40 @@ async function read3mf(buffer: ArrayBuffer): Promise<Float32Array> {
     ): Record<string, Uint8Array>;
   };
   const zip = fflate.unzipSync(new Uint8Array(buffer), {
-    filter: ({ name }) => /\.model$/i.test(name) || /^\/?_rels\/\.rels$/i.test(name),
+    filter: ({ name }) =>
+      /\.model$/i.test(name) || /^\/?_rels\/\.rels$/i.test(name) || /model_settings\.config$/i.test(name),
   });
 
   const decoder = new TextDecoder();
   const parts = new Map<string, ModelPart>();
+  /** Bambu Studio and Orca keep object names in a settings file */
+  const names = new Map<string, string>();
   let rootPath = '3d/3dmodel.model';
 
   for (const [name, bytes] of Object.entries(zip)) {
     if (/\.rels$/i.test(name)) {
       const target = decoder.decode(bytes).match(/Target\s*=\s*["']([^"']+\.model)["']/i);
       if (target) rootPath = normalisePath(target[1]);
+    } else if (/\.config$/i.test(name)) {
+      const objects = decoder.decode(bytes).matchAll(/<object\s+id="(\d+)"[^>]*>\s*<metadata\s+key="name"\s+value="([^"]*)"/g);
+      for (const [, id, label] of objects) names.set(id, readText(label));
     } else {
       const path = normalisePath(name);
       parts.set(path, parseModelXml(decoder.decode(bytes), path));
     }
   }
-  return flatten3mf(parts, rootPath);
+  return { parts, rootPath, names };
 }
 
 export function flatten3mf(parts: Map<string, ModelPart>, rootPath: string): Float32Array {
+  return concat(flattenItems(parts, rootPath).map(({ positions }) => positions));
+}
+
+function flattenItems(parts: Map<string, ModelPart>, rootPath: string): { id: string; positions: Float32Array }[] {
   const root = parts.get(rootPath);
   if (!root) throw new ModelReadError('This 3MF file has no model in it.');
 
-  const out: number[] = [];
+  let out: number[] = [];
   const addObject = (ref: PartRef, outer: Transform | null, depth: number) => {
     const object = parts.get(ref.path)?.objects.get(ref.id);
     // Support blockers, modifiers and similar helpers are not printed as parts
@@ -267,13 +322,16 @@ export function flatten3mf(parts: Map<string, ModelPart>, rootPath: string): Flo
     for (const component of components) addObject(component, t, depth + 1);
   };
 
-  for (const item of root.items) addObject(item, null, 0);
-  return new Float32Array(out);
+  return root.items.map((item) => {
+    out = [];
+    addObject(item, null, 0);
+    return { id: item.id, positions: new Float32Array(out) };
+  });
 }
 
 /* ------------------------------- Measuring ------------------------------- */
 
-export function measure(p: Float32Array): ModelStats {
+export function measure(p: Float32Array, allowFlat = false): ModelStats {
   const triangles = Math.floor(p.length / 9);
   if (triangles === 0) throw new ModelReadError('No 3D shape was found in this file.');
 
@@ -306,6 +364,11 @@ export function measure(p: Float32Array): ModelStats {
   area /= 2;
 
   if (!(volume > boxVolume * 1e-6)) {
+    if (allowFlat) {
+      // Nothing to weigh, so the slices that the price is worked out from stay empty
+      const none = { columns: undefined, sections: undefined } as unknown as Pick<ModelStats, 'columns' | 'sections'>;
+      return { volume: 0, area, size, min, triangles, hasGaps: true, ...none };
+    }
     throw new ModelReadError(
       'This model is a surface with no thickness, so it has no weight to price. Give it thickness and export it again.'
     );

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { ToolLinks } from '@/components/tools/ToolPage';
 import { STUDIO_INFO } from '@/lib/config';
 
-const title = 'Free 3D Printing Tools: STL Splitter, Hollower and Price Calculator';
+const title = 'Free 3D Printing Tools: STL Viewer, Converter, Splitter and More';
 const description =
-  'Free STL tools that run in your browser. Split large models to fit your printer, hollow solid models, and see what a 3D print costs. No sign-up.';
+  'Free tools that run in your browser. View, compress, split and hollow STL files, convert 3MF to STL, and see what a 3D print costs. No sign-up.';
 
 export const metadata: Metadata = {
   title,

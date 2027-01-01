@@ -1432,6 +1432,415 @@ function overlapsNear({ layers, n, origin, step }: Field, x: number, y: number, 
   return false;
 }
 
+/* ------------------------------ Compressor ------------------------------ */
+
+export interface CompressResult {
+  positions: Float32Array;
+  /** The furthest that the surface moved, in file units. 0 when nothing was simplified. */
+  shift: number;
+}
+
+/**
+ * Lowers the number of triangles to about `keep` (0 to 1) of what it was. Edges are
+ * shortened to a point one at a time, always the one that changes the shape least,
+ * so flat and smooth areas lose triangles first and sharp detail goes last.
+ */
+export function compressModel(positions: Float32Array, keep: number): CompressResult {
+  const mesh = weld(positions);
+  if (mesh.t.length === 0) throw new MeshToolError('No 3D shape was found in this file.');
+  const target = Math.max(4, Math.round((positions.length / 9) * keep));
+  // Dropping triangles with no area can already be enough
+  if (keep >= 1 || mesh.t.length / 3 <= target) return { positions: unweld(mesh), shift: 0 };
+  const simple = simplify(mesh, target);
+  return { positions: unweld(simple), shift: Math.max(furthest(mesh, simple), furthest(simple, mesh)) };
+}
+
+function simplify({ v: source, t: triangles }: Mesh, target: number): Mesh {
+  const vertices = source.length / 3;
+  const t = Int32Array.from(triangles);
+  const count = t.length / 3;
+  // Working around the middle keeps the sums accurate for models far from zero
+  const { min, size } = bounds(source);
+  const middle = min.map((low, axis) => low + size[axis] / 2);
+  const v = new Float64Array(source.length);
+  for (let i = 0; i < v.length; i++) v[i] = source[i] - middle[i % 3];
+
+  // Every vertex has a chain of the triangle corners that use it
+  const head = new Int32Array(vertices).fill(-1);
+  const tail = new Int32Array(vertices).fill(-1);
+  const chain = new Int32Array(t.length).fill(-1);
+  for (let c = 0; c < t.length; c++) {
+    const a = t[c];
+    if (head[a] === -1) head[a] = c;
+    else chain[tail[a]] = c;
+    tail[a] = c;
+  }
+  const gone = new Uint8Array(count);
+
+  // Per vertex: how far a point is from all the flat faces that met there, squared
+  const Q = new Float64Array(vertices * 10);
+  const addPlane = (a: number, nx: number, ny: number, nz: number, d: number, weight: number) => {
+    const q = a * 10;
+    Q[q] += weight * nx * nx;
+    Q[q + 1] += weight * nx * ny;
+    Q[q + 2] += weight * nx * nz;
+    Q[q + 3] += weight * nx * d;
+    Q[q + 4] += weight * ny * ny;
+    Q[q + 5] += weight * ny * nz;
+    Q[q + 6] += weight * ny * d;
+    Q[q + 7] += weight * nz * nz;
+    Q[q + 8] += weight * nz * d;
+    Q[q + 9] += weight * d * d;
+  };
+  const normal = [0, 0, 0];
+  const faceNormal = (a: number, b: number, c: number): number => {
+    const ux = v[b * 3] - v[a * 3], uy = v[b * 3 + 1] - v[a * 3 + 1], uz = v[b * 3 + 2] - v[a * 3 + 2];
+    const wx = v[c * 3] - v[a * 3], wy = v[c * 3 + 1] - v[a * 3 + 1], wz = v[c * 3 + 2] - v[a * 3 + 2];
+    normal[0] = uy * wz - uz * wy;
+    normal[1] = uz * wx - ux * wz;
+    normal[2] = ux * wy - uy * wx;
+    return Math.hypot(normal[0], normal[1], normal[2]);
+  };
+  for (let f = 0; f < count; f++) {
+    const a = t[f * 3], b = t[f * 3 + 1], c = t[f * 3 + 2];
+    const length = faceNormal(a, b, c);
+    if (length === 0) continue;
+    const nx = normal[0] / length, ny = normal[1] / length, nz = normal[2] / length;
+    const d = -(nx * v[a * 3] + ny * v[a * 3 + 1] + nz * v[a * 3 + 2]);
+    for (const id of [a, b, c]) addPlane(id, nx, ny, nz, d, length / 6);
+  }
+
+  const mark = new Int32Array(vertices).fill(-1);
+  let stamp = 0;
+  const sharedFaces = (a: number, b: number): number => {
+    let shared = 0;
+    for (let c = head[a]; c !== -1; c = chain[c]) {
+      const f = Math.floor(c / 3);
+      if (!gone[f] && (t[f * 3] === b || t[f * 3 + 1] === b || t[f * 3 + 2] === b)) shared++;
+    }
+    return shared;
+  };
+
+  // Rims of holes get an upright plane, which holds them in place
+  const rim = new Uint8Array(vertices);
+  for (let c = 0; c < t.length; c++) {
+    const f = Math.floor(c / 3);
+    const a = t[c];
+    const b = t[f * 3 + ((c + 1) % 3)];
+    if (sharedFaces(a, b) !== 1) continue;
+    rim[a] = rim[b] = 1;
+    const length = faceNormal(t[f * 3], t[f * 3 + 1], t[f * 3 + 2]);
+    const ex = v[b * 3] - v[a * 3], ey = v[b * 3 + 1] - v[a * 3 + 1], ez = v[b * 3 + 2] - v[a * 3 + 2];
+    const edge = Math.hypot(ex, ey, ez);
+    if (length === 0 || edge === 0) continue;
+    const px = (ey * normal[2] - ez * normal[1]) / (edge * length);
+    const py = (ez * normal[0] - ex * normal[2]) / (edge * length);
+    const pz = (ex * normal[1] - ey * normal[0]) / (edge * length);
+    const d = -(px * v[a * 3] + py * v[a * 3 + 1] + pz * v[a * 3 + 2]);
+    addPlane(a, px, py, pz, d, edge * edge * 10);
+    addPlane(b, px, py, pz, d, edge * edge * 10);
+  }
+
+  /** Best place for the joined point goes in `spot`. Returns what it costs. */
+  const spot = [0, 0, 0];
+  const sum = new Float64Array(10);
+  const costAt = (x: number, y: number, z: number) =>
+    sum[0] * x * x + 2 * sum[1] * x * y + 2 * sum[2] * x * z + 2 * sum[3] * x +
+    sum[4] * y * y + 2 * sum[5] * y * z + 2 * sum[6] * y +
+    sum[7] * z * z + 2 * sum[8] * z + sum[9];
+  const plan = (a: number, b: number): number => {
+    for (let k = 0; k < 10; k++) sum[k] = Q[a * 10 + k] + Q[b * 10 + k];
+    const ax = v[a * 3], ay = v[a * 3 + 1], az = v[a * 3 + 2];
+    const bx = v[b * 3], by = v[b * 3 + 1], bz = v[b * 3 + 2];
+    const mx = (ax + bx) / 2, my = (ay + by) / 2, mz = (az + bz) / 2;
+    const long = (ax - bx) ** 2 + (ay - by) ** 2 + (az - bz) ** 2;
+    spot[0] = mx;
+    spot[1] = my;
+    spot[2] = mz;
+    let best = costAt(mx, my, mz);
+    const ca = costAt(ax, ay, az);
+    const cb = costAt(bx, by, bz);
+    if (ca < best) {
+      best = ca;
+      spot[0] = ax; spot[1] = ay; spot[2] = az;
+    }
+    if (cb < best) {
+      best = cb;
+      spot[0] = bx; spot[1] = by; spot[2] = bz;
+    }
+    const c00 = sum[4] * sum[7] - sum[5] * sum[5];
+    const c01 = sum[2] * sum[5] - sum[1] * sum[7];
+    const c02 = sum[1] * sum[5] - sum[2] * sum[4];
+    const det = sum[0] * c00 + sum[1] * c01 + sum[2] * c02;
+    const scale = sum[0] + sum[4] + sum[7];
+    if (Math.abs(det) > scale ** 3 * 1e-7) {
+      const c11 = sum[0] * sum[7] - sum[2] * sum[2];
+      const c12 = sum[1] * sum[2] - sum[0] * sum[5];
+      const c22 = sum[0] * sum[4] - sum[1] * sum[1];
+      const x = -(c00 * sum[3] + c01 * sum[6] + c02 * sum[8]) / det;
+      const y = -(c01 * sum[3] + c11 * sum[6] + c12 * sum[8]) / det;
+      const z = -(c02 * sum[3] + c12 * sum[6] + c22 * sum[8]) / det;
+      if ((x - mx) ** 2 + (y - my) ** 2 + (z - mz) ** 2 < long) {
+        const c = costAt(x, y, z);
+        if (c < best) {
+          best = c;
+          spot[0] = x; spot[1] = y; spot[2] = z;
+        }
+      }
+    }
+    // The small extra favours short edges where the surface is flat
+    return Math.max(0, best) + long * scale * 1e-7;
+  };
+
+  // Smallest cost first. An entry is out of date once either end has changed.
+  const version = new Int32Array(vertices);
+  let room = Math.max(1024, t.length * 2);
+  let heapCost = new Float64Array(room);
+  let heapA = new Int32Array(room), heapB = new Int32Array(room), heapVersion = new Int32Array(room);
+  let heapSize = 0;
+  const place = (i: number, cost: number, a: number, b: number, at: number) => {
+    heapCost[i] = cost;
+    heapA[i] = a;
+    heapB[i] = b;
+    heapVersion[i] = at;
+  };
+  const push = (a: number, b: number) => {
+    if (heapSize === room) {
+      room *= 2;
+      const grow = <T extends Float64Array | Int32Array>(old: T, next: T): T => {
+        next.set(old);
+        return next;
+      };
+      heapCost = grow(heapCost, new Float64Array(room));
+      heapA = grow(heapA, new Int32Array(room));
+      heapB = grow(heapB, new Int32Array(room));
+      heapVersion = grow(heapVersion, new Int32Array(room));
+    }
+    const cost = plan(a, b);
+    let i = heapSize++;
+    while (i > 0) {
+      const up = (i - 1) >> 1;
+      if (heapCost[up] <= cost) break;
+      place(i, heapCost[up], heapA[up], heapB[up], heapVersion[up]);
+      i = up;
+    }
+    place(i, cost, a, b, version[a] + version[b]);
+  };
+  const pop = () => {
+    const last = --heapSize;
+    if (last <= 0) return;
+    const cost = heapCost[last], a = heapA[last], b = heapB[last], at = heapVersion[last];
+    let i = 0;
+    for (;;) {
+      let down = i * 2 + 1;
+      if (down >= last) break;
+      if (down + 1 < last && heapCost[down + 1] < heapCost[down]) down++;
+      if (heapCost[down] >= cost) break;
+      place(i, heapCost[down], heapA[down], heapB[down], heapVersion[down]);
+      i = down;
+    }
+    place(i, cost, a, b, at);
+  };
+
+  for (let a = 0; a < vertices; a++) {
+    stamp++;
+    for (let c = head[a]; c !== -1; c = chain[c]) {
+      const f = Math.floor(c / 3) * 3;
+      for (let k = 0; k < 3; k++) {
+        const b = t[f + k];
+        if (b <= a || mark[b] === stamp) continue;
+        mark[b] = stamp;
+        push(a, b);
+      }
+    }
+  }
+
+  const facesOf = (a: number): number[] => {
+    const list: number[] = [];
+    for (let c = head[a]; c !== -1; c = chain[c]) if (!gone[Math.floor(c / 3)]) list.push(Math.floor(c / 3));
+    return list;
+  };
+
+  /** Whether joining a and b keeps the surface in one piece and facing the right way */
+  const isSafe = (a: number, b: number, facesA: number[], facesB: number[]): boolean => {
+    const first = ++stamp;
+    for (const f of facesA) for (let k = 0; k < 3; k++) mark[t[f * 3 + k]] = first;
+    const second = ++stamp;
+    let common = 0;
+    let shared = 0;
+    for (const f of facesB) {
+      let hasA = false;
+      for (let k = 0; k < 3; k++) {
+        const id = t[f * 3 + k];
+        if (id === a) hasA = true;
+        else if (id !== b && mark[id] === first) {
+          common++;
+          mark[id] = second;
+        }
+      }
+      if (hasA) shared++;
+    }
+    // Exactly the corners opposite this edge may touch both ends
+    if (shared === 0 || shared > 2 || common !== shared) return false;
+    if (shared === 2 && rim[a] && rim[b]) return false;
+    for (const f of facesB) {
+      const ids = [t[f * 3], t[f * 3 + 1], t[f * 3 + 2]];
+      if (!ids.includes(a)) continue;
+      const opposite = ids.find((id) => id !== a && id !== b)!;
+      if (!rim[opposite] && facesOf(opposite).length <= 3) return false;
+    }
+
+    for (const [end, other, faces] of [[a, b, facesA], [b, a, facesB]] as const) {
+      const x = v[end * 3], y = v[end * 3 + 1], z = v[end * 3 + 2];
+      for (const f of faces) {
+        const p = t[f * 3], q = t[f * 3 + 1], r = t[f * 3 + 2];
+        if (p === other || q === other || r === other) continue;
+        const before = faceNormal(p, q, r);
+        const bx = normal[0], by = normal[1], bz = normal[2];
+        v[end * 3] = spot[0]; v[end * 3 + 1] = spot[1]; v[end * 3 + 2] = spot[2];
+        const after = faceNormal(p, q, r);
+        v[end * 3] = x; v[end * 3 + 1] = y; v[end * 3 + 2] = z;
+        if (before === 0) continue;
+        const along = bx * normal[0] + by * normal[1] + bz * normal[2];
+        if (along < 0.3 * before * after || after < before * 1e-4) return false;
+      }
+    }
+    return true;
+  };
+
+  // Going past this would change the shape, so the target gives way instead
+  const limit = (Math.hypot(...size) * 0.0015) ** 2;
+  let left = count;
+  while (left > target && heapSize > 0) {
+    const a = heapA[0], b = heapB[0], at = heapVersion[0];
+    pop();
+    if (version[a] < 0 || version[b] < 0 || version[a] + version[b] !== at) continue;
+    if (plan(a, b) > limit * (sum[0] + sum[4] + sum[7])) continue;
+    // Rounded the way the file will store it, so what is checked is what is saved
+    for (let k = 0; k < 3; k++) spot[k] = Math.fround(spot[k] + middle[k]) - middle[k];
+    const facesA = facesOf(a), facesB = facesOf(b);
+    if (!isSafe(a, b, facesA, facesB)) continue;
+
+    for (let k = 0; k < 3; k++) v[a * 3 + k] = spot[k];
+    for (let k = 0; k < 10; k++) Q[a * 10 + k] += Q[b * 10 + k];
+    for (const f of facesB) {
+      if (t[f * 3] === a || t[f * 3 + 1] === a || t[f * 3 + 2] === a) {
+        gone[f] = 1;
+        left--;
+      } else {
+        for (let k = 0; k < 3; k++) if (t[f * 3 + k] === b) t[f * 3 + k] = a;
+      }
+    }
+    chain[tail[a]] = head[b];
+    tail[a] = tail[b];
+    rim[a] |= rim[b];
+    version[b] = -1;
+    version[a]++;
+
+    // Drop finished triangles from the chain, then put the edges round here back in line
+    let last = -1;
+    for (let c = head[a]; c !== -1; c = chain[c]) {
+      if (gone[Math.floor(c / 3)]) continue;
+      if (last === -1) head[a] = c;
+      else chain[last] = c;
+      last = c;
+    }
+    if (last === -1) {
+      version[a] = -1;
+      continue;
+    }
+    chain[last] = -1;
+    tail[a] = last;
+    const fresh = ++stamp;
+    mark[a] = fresh;
+    const around: number[] = [];
+    for (let c = head[a]; c !== -1; c = chain[c]) {
+      const f = Math.floor(c / 3) * 3;
+      for (let k = 0; k < 3; k++) {
+        const id = t[f + k];
+        if (mark[id] === fresh) continue;
+        mark[id] = fresh;
+        around.push(id);
+      }
+    }
+    for (const id of around) push(Math.min(a, id), Math.max(a, id));
+  }
+
+  const out = new Uint32Array(left * 3);
+  let n = 0;
+  for (let f = 0; f < count; f++) {
+    if (gone[f]) continue;
+    for (let k = 0; k < 3; k++) out[n++] = t[f * 3 + k];
+  }
+  const stored = new Float32Array(v.length);
+  for (let i = 0; i < v.length; i++) stored[i] = v[i] + middle[i % 3];
+  return { v: stored, t: out };
+}
+
+/** The greatest distance from sample points on one surface to the nearest point on another. */
+function furthest(from: Mesh, to: Mesh): number {
+  const { min, size } = bounds(unweld(to));
+  const faces = to.t.length / 3;
+  const cell = Math.max(Math.max(...size) / 160, Math.cbrt((size[0] * size[1] * size[2]) / faces) || 0, 1e-6);
+  const n = size.map((side) => Math.floor(side / cell) + 1);
+  const clamp = (value: number, axis: number) =>
+    Math.max(0, Math.min(n[axis] - 1, Math.floor((value - min[axis]) / cell)));
+  const start = new Uint32Array(n[0] * n[1] * n[2] + 1);
+  const visit = (found: (box: number, face: number) => void) => {
+    for (let f = 0; f < faces; f++) {
+      const ids = [to.t[f * 3] * 3, to.t[f * 3 + 1] * 3, to.t[f * 3 + 2] * 3];
+      const lo = [0, 1, 2].map((k) => clamp(Math.min(...ids.map((id) => to.v[id + k])), k));
+      const hi = [0, 1, 2].map((k) => clamp(Math.max(...ids.map((id) => to.v[id + k])), k));
+      for (let z = lo[2]; z <= hi[2]; z++) {
+        for (let y = lo[1]; y <= hi[1]; y++) {
+          for (let x = lo[0]; x <= hi[0]; x++) found(x + n[0] * (y + n[1] * z), f);
+        }
+      }
+    }
+  };
+  visit((box) => start[box + 1]++);
+  for (let i = 1; i < start.length; i++) start[i] += start[i - 1];
+  const list = new Uint32Array(start[start.length - 1]);
+  const next = start.slice();
+  visit((box, f) => (list[next[box]++] = f));
+
+  const SAMPLES = 20000;
+  const every = Math.max(1, Math.floor(from.t.length / 3 / SAMPLES));
+  let worst = 0;
+  for (let f = 0; f < from.t.length / 3; f += every) {
+    const a = from.t[f * 3] * 3, b = from.t[f * 3 + 1] * 3, c = from.t[f * 3 + 2] * 3;
+    // One corner and the middle of each sampled triangle
+    for (const p of [
+      [from.v[a], from.v[a + 1], from.v[a + 2]],
+      [0, 1, 2].map((k) => (from.v[a + k] + from.v[b + k] + from.v[c + k]) / 3),
+    ]) {
+      const home = p.map(clamp);
+      let best = Infinity;
+      for (let ring = 0; ring <= Math.max(...n); ring++) {
+        for (let z = Math.max(0, home[2] - ring); z <= Math.min(n[2] - 1, home[2] + ring); z++) {
+          for (let y = Math.max(0, home[1] - ring); y <= Math.min(n[1] - 1, home[1] + ring); y++) {
+            const edge = Math.abs(z - home[2]) === ring || Math.abs(y - home[1]) === ring;
+            for (let x = home[0] - ring; x <= home[0] + ring; x += edge || ring === 0 ? 1 : ring * 2) {
+              if (x < 0 || x >= n[0]) continue;
+              const box = x + n[0] * (y + n[1] * z);
+              for (let k = start[box]; k < start[box + 1]; k++) {
+                const i = to.t[list[k] * 3] * 3, j = to.t[list[k] * 3 + 1] * 3, l = to.t[list[k] * 3 + 2] * 3;
+                best = Math.min(best, pointTriangle(
+                  p[0], p[1], p[2],
+                  to.v[i], to.v[i + 1], to.v[i + 2], to.v[j], to.v[j + 1], to.v[j + 2], to.v[l], to.v[l + 1], to.v[l + 2]
+                ));
+              }
+            }
+          }
+        }
+        if (best <= (ring * cell) ** 2) break;
+      }
+      if (best < Infinity) worst = Math.max(worst, best);
+    }
+  }
+  return Math.sqrt(worst);
+}
+
 /* --------------------------------- Files --------------------------------- */
 
 export function writeStl(p: Float32Array): Uint8Array<ArrayBuffer> {
