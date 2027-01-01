@@ -22,7 +22,7 @@ const FAILED = 'This model couldn’t be processed on this device. Try a smaller
 
 /** "STL, 3MF or OBJ" */
 export function listFormats(formats: string[]): string {
-  const names = formats.map((format) => format.slice(1).toUpperCase());
+  const names = formats.filter((format) => format !== '.jpeg').map((format) => format.slice(1).toUpperCase());
   return names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}` : names[0];
 }
 

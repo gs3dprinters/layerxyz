@@ -17,6 +17,9 @@ export interface LithophaneOptions {
   border: number;
 }
 
+/** How quickly white PLA swallows light, per millimetre. Rough, for the preview only. */
+const FADE = 1.3;
+
 /** A third of a full turn, which stands up by itself */
 const CURVE = (Math.PI * 2) / 3;
 
@@ -62,10 +65,10 @@ export function makeLithophane(
   const positions = new Float32Array(triangles * 9);
   const glow = new Uint8Array(triangles * 9);
   let at = 0;
-  const brightest = Math.exp(-thin * 0.9);
+  const brightest = Math.exp(-thin * FADE);
   const corner = (p: [number, number, number], depth: number | null) => {
     // Light fades with every bit of plastic it passes through
-    const shine = depth === null ? 0.25 : Math.exp(-depth * 0.9) / brightest;
+    const shine = depth === null ? 0.1 : Math.exp(-depth * FADE) / brightest;
     glow[at] = 255 * shine;
     glow[at + 1] = 232 * shine;
     glow[at + 2] = 196 * shine;

@@ -23,7 +23,7 @@ interface PartsViewerProps {
   wireframe?: boolean;
   /** Looks from a set side. A new object turns the camera again, even to the same side. */
   view?: { side: ViewSide } | null;
-  /** Red, green and blue for every corner of the first part, in place of the plain colours */
+  /** Red, green and blue light for every corner of the first part, in place of the plain colours */
   colours?: Uint8Array | null;
   /** Shows the colours as light, without shading */
   glowing?: boolean;
@@ -74,7 +74,9 @@ function nearestCorner(
   x: number,
   y: number,
   width: number,
-  height: number
+  height: number,
+  /** In screen pixels */
+  reach: number
 ): THREE.Vector3 | null {
   const mesh = hit.object as THREE.Mesh;
   const corners = mesh.geometry.getAttribute('position').array;
@@ -83,7 +85,7 @@ function nearestCorner(
     .multiply(mesh.matrixWorld).elements;
   // After projection, w is the distance in front of the camera
   const behind = hit.distance * 1.01;
-  let nearest = 10 * 10;
+  let nearest = reach * reach;
   let found = -1;
   for (let i = 0; i < corners.length; i += 3) {
     const px = corners[i], py = corners[i + 1], pz = corners[i + 2];
@@ -306,7 +308,9 @@ export function PartsViewer({
       ray.setFromCamera(new THREE.Vector2((x / frame.width) * 2 - 1, 1 - (y / frame.height) * 2), stage.camera);
       const hit = ray.intersectObjects(model.children, false)[0];
       if (!hit) return;
-      const place = nearestCorner(hit, stage.camera, x, y, frame.width, frame.height) ?? hit.point;
+      // Fingers are less exact than a mouse
+      const reach = event.pointerType === 'mouse' ? 14 : 26;
+      const place = nearestCorner(hit, stage.camera, x, y, frame.width, frame.height, reach) ?? hit.point;
       const inside = model.worldToLocal(place.clone());
       pick.current?.([inside.x, inside.y, inside.z]);
     };

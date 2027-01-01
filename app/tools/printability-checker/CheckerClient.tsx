@@ -29,6 +29,9 @@ const COLOURS = [
   [200, 30, 30],
 ];
 
+/** The same colours as amounts of light, which is what the 3D view works in */
+const LIGHT = COLOURS.map((colour) => colour.map((value) => Math.round(255 * (value / 255) ** 2.2)));
+
 type Level = 'good' | 'note' | 'problem';
 interface Finding {
   level: Level;
@@ -166,7 +169,7 @@ export default function CheckerClient() {
     if (!result) return null;
     const out = new Uint8Array(result.found.marks.length * 9);
     result.found.marks.forEach((mark, f) => {
-      for (let k = 0; k < 9; k++) out[f * 9 + k] = COLOURS[mark][k % 3];
+      for (let k = 0; k < 9; k++) out[f * 9 + k] = LIGHT[mark][k % 3];
     });
     return out;
   }, [result]);
