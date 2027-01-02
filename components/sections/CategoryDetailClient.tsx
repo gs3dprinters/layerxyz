@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { Suspense, useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -16,30 +16,25 @@ export interface CategoryDetailClientProps {
   allCategories: { slug: string; name: string }[];
 }
 
+/**
+ * Keeps the chosen subcategory in step with the address. It sits apart because reading the address
+ * leaves a component out of the page's HTML, and search engines need the products to be in there.
+ */
+function SubcategoryFromUrl({ onChange }: { onChange: (slug: string) => void }) {
+  const subcategory = useSearchParams().get('subcategory') || 'ALL';
+  useEffect(() => onChange(subcategory), [subcategory, onChange]);
+  return null;
+}
+
 export function CategoryDetailClient({
   category,
   initialProducts,
   allCategories,
 }: CategoryDetailClientProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
-  // Read subcategory from URL if present
-  const subcategoryParam = searchParams.get('subcategory');
-
-  const [activeSubcategory, setActiveSubcategory] = useState<string>(
-    subcategoryParam || 'ALL'
-  );
+  const [activeSubcategory, setActiveSubcategory] = useState<string>('ALL');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'name'>('featured');
-
-  // Sync state if URL searchParams change
-  useEffect(() => {
-    if (subcategoryParam) {
-      setActiveSubcategory(subcategoryParam);
-    } else {
-      setActiveSubcategory('ALL');
-    }
-  }, [subcategoryParam]);
 
   const handleSubcategoryChange = (subSlug: string) => {
     setActiveSubcategory(subSlug);
@@ -87,6 +82,10 @@ export function CategoryDetailClient({
 
   return (
     <div>
+      <Suspense fallback={null}>
+        <SubcategoryFromUrl onChange={setActiveSubcategory} />
+      </Suspense>
+
       {/* Category Hero Banner with Split Visual Layout */}
       <header className="mb-12 rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#E8E5DE] bg-[#FAFAF8] relative overflow-hidden shadow-xs">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -243,7 +242,7 @@ export function CategoryDetailClient({
 
       {/* Product Grid or Polished Empty State */}
       <div className="mb-20">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {filteredProducts.length > 0 ? (
             <motion.div
               key={`${activeSubcategory}-${sortBy}`}

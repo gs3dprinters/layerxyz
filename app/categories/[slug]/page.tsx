@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -74,13 +73,11 @@ export default async function CategoryPage({
         </nav>
 
         {/* Client Interactive Category Experience */}
-        <Suspense fallback={<div className="min-h-[400px] flex items-center justify-center text-xs font-mono uppercase text-[#8E8B83]">Loading Category...</div>}>
-          <CategoryDetailClient
-            category={category}
-            initialProducts={initialProducts}
-            allCategories={allCategories}
-          />
-        </Suspense>
+        <CategoryDetailClient
+          category={category}
+          initialProducts={initialProducts}
+          allCategories={allCategories}
+        />
       </div>
     </div>
   );
