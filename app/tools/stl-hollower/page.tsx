@@ -3,7 +3,7 @@ import { ToolPage } from '@/components/tools/ToolPage';
 import { STUDIO_INFO } from '@/lib/config';
 import HollowerClient from './HollowerClient';
 
-const title = 'Free STL Hollower: Hollow a Model and Add Drain Holes';
+const title = 'Hollow STL Files Online Free, with Drain Holes';
 const description =
   'Hollow STL, 3MF and OBJ models online. Set the wall thickness, add drain holes for resin and look inside before you download. Free, no sign-up, and your file stays on your device.';
 

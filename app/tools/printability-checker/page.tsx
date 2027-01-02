@@ -3,7 +3,7 @@ import { ToolPage } from '@/components/tools/ToolPage';
 import { STUDIO_INFO } from '@/lib/config';
 import CheckerClient from './CheckerClient';
 
-const title = 'Free 3D Model Printability Checker for STL, 3MF and OBJ';
+const title = 'Free STL Checker: Is Your 3D Model Printable?';
 const description =
   'Check a 3D model before you print it. Finds thin walls, overhangs, holes, loose pieces and size problems, and shows them on the model. Free, no sign-up, nothing uploaded.';
 

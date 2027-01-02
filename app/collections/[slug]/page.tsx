@@ -4,6 +4,7 @@ import { getCollection, COLLECTIONS } from '@/data/collections';
 import { PRODUCTS } from '@/data/products';
 import ProductGrid from '@/ui/ProductGrid';
 import { notFound, redirect } from 'next/navigation';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateStaticParams() {
   return COLLECTIONS.map((c) => ({
@@ -14,12 +15,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const collection = getCollection(resolvedParams.slug);
-  if (!collection) return { title: 'Collection Not Found | Layerxyz' };
+  if (!collection) return { title: 'Collection Not Found' };
   
-  return {
-    title: `${collection.name} | Layerxyz`,
+  return pageMetadata({
+    title: `${collection.name}: 3D Printed and Made to Order`,
     description: collection.description,
-  };
+    path: `/collections/${collection.slug}`,
+  });
 }
 
 export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {

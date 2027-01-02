@@ -3,7 +3,7 @@ import { ToolPage } from '@/components/tools/ToolPage';
 import { STUDIO_INFO } from '@/lib/config';
 import SplitterClient from './SplitterClient';
 
-const title = 'Free STL Splitter: Cut a Model to Fit Your Printer';
+const title = 'Free STL Splitter Online: Cut Models to Fit Your Printer';
 const description =
   'Split large STL, 3MF and OBJ files into parts that fit your 3D printer. Adds matching peg holes and closes every cut. Free, no sign-up, and your file stays on your device.';
 

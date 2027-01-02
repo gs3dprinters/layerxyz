@@ -3,7 +3,7 @@ import { ToolPage } from '@/components/tools/ToolPage';
 import { STUDIO_INFO } from '@/lib/config';
 import ConverterClient from './ConverterClient';
 
-const title = 'Free 3MF to STL Converter: Convert 3D Files Online';
+const title = 'Free 3MF to STL Converter Online, No Upload';
 const description =
   'Convert 3MF files to STL in your browser, including Bambu Studio and OrcaSlicer projects. Save each object separately if you want. Free, no sign-up, and nothing is uploaded.';
 

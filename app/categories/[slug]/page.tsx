@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CATEGORIES, getCategoryBySlug } from '@/data/categories';
 import { getProductsByCategory } from '@/data/products';
+import { pageMetadata } from '@/lib/seo';
 import { CategoryDetailClient } from '@/components/sections/CategoryDetailClient';
 
 export async function generateStaticParams() {
@@ -22,22 +23,16 @@ export async function generateMetadata({
 
   if (!category) {
     return {
-      title: 'Category Not Found | Layerxyz',
+      title: 'Category Not Found',
     };
   }
 
-  return {
-    title: `${category.name} — 3D Printed Objects & Custom Fabrication | Layerxyz`,
-    description: category.description,
-    keywords: [
-      category.name,
-      ...category.subcategories.map((s) => s.name),
-      '3D printing',
-      'custom 3D models',
-      'Layerxyz',
-      'Coimbatore',
-    ],
-  };
+  return pageMetadata({
+    title: `3D Printed ${category.name}, Made to Order`,
+    description: `${category.description} Made in Coimbatore and delivered across India.`,
+    path: `/categories/${category.slug}`,
+    image: category.image,
+  });
 }
 
 export default async function CategoryPage({

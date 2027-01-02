@@ -3,7 +3,7 @@ import { ToolPage } from '@/components/tools/ToolPage';
 import { STUDIO_INFO } from '@/lib/config';
 import StepClient from './StepClient';
 
-const title = 'Free STL to STEP Converter: Mesh to CAD Solid Online';
+const title = 'Free STL to STEP Converter Online, No Sign-Up';
 const description =
   'Convert STL, 3MF and OBJ files to STEP in your browser. Flat sides become single clean faces, ready for CAD. Free, no sign-up, and nothing is uploaded.';
 

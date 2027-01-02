@@ -1,15 +1,21 @@
+import type { Metadata } from 'next';
 import { FAQS } from '@/data/faqs';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/Accordion';
 import Link from 'next/link';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { faqJsonLd, pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Frequently Asked Questions | Layerxyz',
-  description: 'Answers about Layerxyz 3D fabrication, materials, pricing, custom statues, and shipping.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: '3D Printing Questions: Price, Files, Sizes and Statues',
+  description:
+    'Answers about 3D printing prices, file formats, large statues, finishing, single pieces and how an order works at LAYER XYZ.',
+  path: '/faq',
+});
 
 export default function FAQPage() {
   return (
     <div className="min-h-screen bg-[#F5F3EE] pt-28 pb-20 px-6 md:px-12">
+      <JsonLd data={faqJsonLd(FAQS)} />
       <div className="max-w-3xl mx-auto">
         <header className="mb-12">
           <p className="text-xs font-mono tracking-widest uppercase text-[#777777] mb-3">COMMON INQUIRIES</p>

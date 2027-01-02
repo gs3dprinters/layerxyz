@@ -1,11 +1,17 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Selected Work | Layerxyz — Studio Case Studies',
-  description: 'Physical fabrication and custom sculpture projects created by Layerxyz.',
-};
+// Out of search until the case studies match real projects and photos
+export const metadata: Metadata = pageMetadata({
+  title: 'Selected Work',
+  description:
+    '3D printing projects by LAYER XYZ.',
+  path: '/work',
+  index: false,
+});
 
 export default function WorkPage() {
   return (

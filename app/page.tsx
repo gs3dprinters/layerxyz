@@ -8,36 +8,17 @@ import ManufacturingFacilitySection from '@/components/sections/ManufacturingFac
 import OurProcessSection from '@/components/sections/OurProcessSection';
 import PortfolioSection from '@/components/sections/PortfolioSection';
 import WhyLayerxyzSection from '@/components/sections/WhyLayerxyzSection';
+import { ServicesOverviewSection } from '@/components/sections/ServicesOverviewSection';
 import ReviewsSection from '@/components/sections/ReviewsSection';
 import FinalCTASection from '@/components/sections/FinalCTASection';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'LAYER XYZ — Ideas. Designed. Manufactured. | Custom Products & 3D Printing India',
+export const metadata: Metadata = pageMetadata({
+  title: 'LAYER XYZ | 3D Printing, Custom Statues and Product Design in Coimbatore',
   description:
-    'From custom sculptures, God idols, and personalised gifts to CAD design, rapid prototyping, and industrial bulk 3D printing starting at ₹5/gram in Coimbatore, India.',
-  keywords: [
-    'LAYER XYZ',
-    'Industrial 3D printing India',
-    '3D printing services Coimbatore',
-    'Custom 3D printed statues India',
-    'Bulk 3D printing manufacturing',
-    'CAD design and 3D modelling',
-    '3D printed God idols',
-    'Personalised 3D printed gifts',
-  ],
-  alternates: {
-    canonical: 'https://layerxyz.in',
-  },
-  openGraph: {
-    title: 'LAYER XYZ — Ideas. Designed. Manufactured.',
-    description:
-      'From custom sculptures to precision-engineered components, we transform ideas into physical products through advanced 3D printing and manufacturing.',
-    url: 'https://layerxyz.in',
-    siteName: 'LAYER XYZ',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+    '3D printing studio in Coimbatore, Tamil Nadu. Printing from ₹5 per gram, custom statues from photos, CAD and product design, prototypes and batches. Delivered across India.',
+  path: '',
+});
 
 export default function Home() {
   return (
@@ -68,6 +49,9 @@ export default function Home() {
 
       {/* 9. Why Choose Layer XYZ? */}
       <WhyLayerxyzSection />
+
+      {/* Plain links to each service, the cost guide and the free tools */}
+      <ServicesOverviewSection />
 
       {/* 10. Customer feedback invitation (until real reviews are added) */}
       <ReviewsSection />

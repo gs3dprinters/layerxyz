@@ -58,14 +58,17 @@ export function Footer() {
             <h3 className="font-semibold text-xs tracking-wider uppercase text-[#8C8275] mb-1 font-mono">
               Services
             </h3>
-            <Link href="/manufacturing" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
-              3D Printing
+            <Link href="/3d-printing" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
+              3D Printing in Coimbatore
             </Link>
-            <Link href="/manufacturing#enquiry-form" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
+            <Link href="/3d-printing-tamil-nadu" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
+              3D Printing in Tamil Nadu
+            </Link>
+            <Link href="/manufacturing" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
               Bulk Manufacturing
             </Link>
-            <Link href="/manufacturing#enquiry-form" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
-              CAD Design
+            <Link href="/industrial-design" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
+              Industrial Design and CAD
             </Link>
             <Link href="/instant-quote" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
               Instant 3D Print Price
@@ -82,8 +85,8 @@ export function Footer() {
             <Link href="/custom-statues" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
               Custom Statues
             </Link>
-            <Link href="/3d-printing" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
-              Prototyping
+            <Link href="/3d-printing-cost" className="hover:text-[#242321] text-[#6F6B63] transition-colors text-sm">
+              3D Printing Cost Guide
             </Link>
           </div>
 

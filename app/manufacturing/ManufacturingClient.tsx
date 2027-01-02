@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   Factory,
   Layers,
@@ -146,7 +147,7 @@ export default function ManufacturingClient() {
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E8DCCB]/80 border border-[#D4C5B0] text-[11px] font-mono tracking-[0.2em] uppercase text-[#49392E] font-medium mb-5">
               <Factory size={12} />
-              LAYER XYZ MANUFACTURING · INDIA
+              Industrial 3D printing · Coimbatore
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-semibold tracking-tight text-[#242321] leading-[1.03] mb-6">
               Your Manufacturing Partner, From CAD to Reality.
@@ -261,6 +262,17 @@ export default function ManufacturingClient() {
               );
             })}
           </div>
+          <p className="mt-8 text-sm sm:text-base text-[#5A564E]">
+            Need the part designed first? See{' '}
+            <Link href="/industrial-design" className="font-medium text-[#242321] underline underline-offset-4">
+              industrial design and CAD
+            </Link>
+            . For prices, see the{' '}
+            <Link href="/3d-printing-cost" className="font-medium text-[#242321] underline underline-offset-4">
+              3D printing cost guide
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

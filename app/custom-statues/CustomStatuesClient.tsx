@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import {
   ArrowRight,
@@ -111,7 +111,8 @@ const FINISHING_EXAMPLES = [
   },
 ];
 
-export default function CustomStatuesClient() {
+/** The children follow the enquiry form, so their text is part of the page that search engines read. */
+export default function CustomStatuesClient({ children }: { children?: ReactNode }) {
   const [formData, setFormData] = useState({
     statueType: 'Custom Human Statue',
     name: '',
@@ -185,10 +186,10 @@ export default function CustomStatuesClient() {
               BESPOKE STATUES &amp; IDOLS
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-semibold tracking-tight text-[#242321] mb-5 leading-[1.03]">
-              Turn Your Memories Into Something Extraordinary.
+              Custom 3D Printed Statues From Your Photos.
             </h1>
             <p className="text-base sm:text-lg text-[#5A564E] leading-relaxed mb-8">
-              From family portrait sculptures, couple statues, and treasured tributes to finely sculpted religious idols — {STUDIO_INFO.productionStatement}
+              Turn your memories into something extraordinary. From family portrait sculptures, couple statues, and treasured tributes to finely sculpted religious idols — {STUDIO_INFO.productionStatement}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -671,6 +672,8 @@ export default function CustomStatuesClient() {
             </form>
           )}
         </section>
+
+        {children}
       </div>
     </div>
   );

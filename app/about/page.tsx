@@ -1,12 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Cpu, Layers, Sparkles, ShieldCheck, Truck, MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/utils';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'About Layer XYZ — 3D Printing & Custom Manufacturing Studio | Coimbatore',
+export const metadata: Metadata = pageMetadata({
+  title: 'About Our 3D Printing Studio in Coimbatore',
   description:
-    'Layer XYZ is a Coimbatore-based 3D printing and custom manufacturing studio focused on transforming ideas into physical products. Serving customers across India.',
-};
+    'LAYER XYZ designs and 3D prints statues, gifts, prototypes and working parts in Coimbatore, Tamil Nadu, and delivers across India.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   const whatsappHref = getWhatsAppUrl(

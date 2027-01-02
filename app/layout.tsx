@@ -5,7 +5,9 @@ import { Footer } from '@/components/layout/Footer';
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton';
 import { CartDrawer } from '@/components/layout/CartDrawer';
 import { CartProvider } from '@/lib/cart-context';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { STUDIO_INFO } from '@/lib/config';
+import { businessJsonLd, websiteJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO_INFO.siteUrl),
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     type: 'website',
     url: STUDIO_INFO.siteUrl,
+    images: ['/images/og/layer-xyz.png'],
   },
 };
 
@@ -28,39 +31,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const organizationJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'LAYER XYZ',
-    url: STUDIO_INFO.siteUrl,
-    logo: `${STUDIO_INFO.siteUrl}/images/products/kala-portrait-statue/primary.webp`,
-    description: STUDIO_INFO.description,
-    telephone: '+918610549543',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Coimbatore',
-      addressRegion: 'Tamil Nadu',
-      addressCountry: 'IN',
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+918610549543',
-      contactType: 'customer service',
-      areaServed: 'IN',
-      availableLanguage: ['English', 'Tamil'],
-    },
-  };
-
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
-        <meta name="robots" content="index, follow" />
+        <JsonLd data={[businessJsonLd(), websiteJsonLd()]} />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
       </head>
       <body className="min-h-screen bg-[#F5F0E8] font-sans text-[#242321] antialiased">

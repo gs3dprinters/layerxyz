@@ -1,9 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Shipping & Delivery | Layerxyz',
-  description: 'Shipping timelines, packaging standards, and delivery information for Layerxyz pieces.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Shipping and Delivery Across India',
+  description:
+    'How LAYER XYZ packs, sends and tracks 3D printed orders from Coimbatore, and what affects the delivery time.',
+  path: '/shipping',
+});
 
 export default function ShippingPage() {
   return (

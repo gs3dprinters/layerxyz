@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { PROJECTS, getProject } from '@/data/projects';
+import { pageMetadata } from '@/lib/seo';
 import Accordion from '@/ui/Accordion';
 
 export async function generateStaticParams() {
@@ -13,12 +14,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const project = getProject(resolvedParams.slug);
-  if (!project) return { title: 'Project Not Found | Layerxyz' };
+  if (!project) return { title: 'Project Not Found' };
   
-  return {
-    title: `${project.name} | Layerxyz Case Study`,
+  return pageMetadata({
+    title: project.name,
     description: project.description,
-  };
+    path: `/work/${project.slug}`,
+    index: false,
+  });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

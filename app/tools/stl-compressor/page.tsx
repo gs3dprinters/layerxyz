@@ -3,7 +3,7 @@ import { ToolPage } from '@/components/tools/ToolPage';
 import { STUDIO_INFO } from '@/lib/config';
 import CompressorClient from './CompressorClient';
 
-const title = 'Free STL File Compressor: Make STL Files Smaller';
+const title = 'Free STL Compressor: Reduce STL File Size Online';
 const description =
   'Reduce STL file size online by removing triangles you won’t miss. See how far the surface moved before you download. Free, no sign-up, and your file stays on your device.';
 

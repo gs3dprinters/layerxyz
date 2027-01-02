@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import PortfolioClient from './PortfolioClient';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Portfolio — Custom Statues, Deity Idols & 3D Printed Components',
+export const metadata: Metadata = pageMetadata({
+  title: '3D Printing Portfolio: Statues, Idols and Parts',
   description:
-    'Explore genuine custom statues, religious idols, personalised figurines, functional prototypes, and industrial components manufactured at LAYER XYZ in Coimbatore.',
-  alternates: {
-    canonical: 'https://layerxyz.in/portfolio',
-  },
-};
+    'Photos of 3D prints made by LAYER XYZ in Coimbatore: portrait statues, deity idols, figurines, name gifts and working parts.',
+  path: '/portfolio',
+});
 
 export default function PortfolioPage() {
   return <PortfolioClient />;

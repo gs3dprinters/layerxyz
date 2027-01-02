@@ -4,12 +4,14 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { CATEGORIES } from '@/data/categories';
 import { getCategoryProductCount } from '@/data/products';
 import { CategoryImage } from '@/components/ui/CategoryImage';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Shop by Category — 3D Printed Objects, Idols & Custom Gifts | Layerxyz',
+export const metadata: Metadata = pageMetadata({
+  title: '3D Printed Gifts, Idols and Decor by Category',
   description:
-    'Explore objects made for gifting, devotion, collecting, decorating and creating something completely your own across 8 specialized categories.',
-};
+    'Browse 3D printed gifts, God idols, figurines, awards, home decor and custom pieces, made to order in Coimbatore and delivered across India.',
+  path: '/categories',
+});
 
 export default function CategoriesPage() {
   const featuredCategories = CATEGORIES.slice(0, 2);

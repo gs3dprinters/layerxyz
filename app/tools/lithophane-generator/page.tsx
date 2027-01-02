@@ -3,7 +3,7 @@ import { ToolPage } from '@/components/tools/ToolPage';
 import { STUDIO_INFO } from '@/lib/config';
 import LithophaneClient from './LithophaneClient';
 
-const title = 'Free Lithophane Generator: Turn a Photo into an STL';
+const title = 'Free Lithophane Generator: Photo to STL Online';
 const description =
   'Make a flat, curved or round lamp lithophane from any photo and download the STL. See it lit up before you print. Free, no sign-up, and your photo stays on your device.';
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -48,7 +48,8 @@ const DEADLINE_OPTIONS = [
   'Scheduled Batch Production (Planned delivery dates)',
 ];
 
-export default function ThreeDPrintingClient() {
+/** The children follow the quote form, so their text is part of the page that search engines read. */
+export default function ThreeDPrintingClient({ children }: { children?: ReactNode }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -108,7 +109,7 @@ export default function ThreeDPrintingClient() {
             FDM Additive Manufacturing Services
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-semibold tracking-tight text-[#242321] uppercase mb-4 leading-[1.05]">
-            3D PRINTING SERVICES
+            3D printing services in Coimbatore
           </h1>
           <p className="text-base sm:text-lg text-[#5A564E] leading-relaxed mb-8">
             Precision FDM 3D printing designed and produced in our Coimbatore studio. Send us your 3D models or CAD files for single prototypes or scalable batch runs.
@@ -418,6 +419,8 @@ export default function ThreeDPrintingClient() {
             </form>
           )}
         </section>
+
+        {children}
       </div>
     </div>
   );

@@ -1,7 +1,10 @@
 import { getProduct, getRelatedProducts, PRODUCTS } from '@/data/products';
 import ProductClient from './ProductClient';
 import { notFound } from 'next/navigation';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { STUDIO_INFO } from '@/lib/config';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
+import { formatProductPrice } from '@/lib/utils';
 
 export async function generateStaticParams() {
   return PRODUCTS.map((product) => ({
@@ -14,23 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = getProduct(resolvedParams.slug);
   if (!product) return { title: 'Product Not Found' };
 
-  const primaryImage = product.images?.[0]
-    ? `${STUDIO_INFO.siteUrl}${product.images[0]}`
-    : undefined;
-
-  return {
-    title: `${product.name}`,
-    description: product.description,
-    alternates: {
-      canonical: `${STUDIO_INFO.siteUrl}/product/${product.slug}`,
-    },
-    openGraph: {
-      title: `${product.name} | LAYER XYZ`,
-      description: product.description,
-      url: `${STUDIO_INFO.siteUrl}/product/${product.slug}`,
-      images: primaryImage ? [{ url: primaryImage, alt: product.name }] : undefined,
-    },
-  };
+  const price = product.price > 0 ? ` ${formatProductPrice(product)}.` : '';
+  return pageMetadata({
+    title: product.name,
+    description: `${product.description}${price} Made to order in Coimbatore and delivered across India.`,
+    path: `/product/${product.slug}`,
+    image: product.images?.[0],
+  });
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -66,11 +59,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd),
-        }}
+      <JsonLd
+        data={[
+          productJsonLd,
+          breadcrumbJsonLd([
+            { name: 'Home', path: '' },
+            { name: 'Shop', path: '/shop' },
+            { name: product.name, path: `/product/${product.slug}` },
+          ]),
+        ]}
       />
       <ProductClient product={product} relatedProducts={relatedProducts} />
     </>

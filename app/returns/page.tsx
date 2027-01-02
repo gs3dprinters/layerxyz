@@ -1,9 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Returns & Care | Layerxyz',
-  description: 'Care instructions and return policies for bespoke Layerxyz sculptures and objects.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Returns and Care for 3D Printed Pieces',
+  description:
+    'How to care for a 3D printed statue or part, which orders can be returned, and what to do if something arrives damaged.',
+  path: '/returns',
+});
 
 export default function ReturnsPage() {
   return (

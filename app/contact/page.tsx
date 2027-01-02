@@ -1,17 +1,17 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MessageCircle, MapPin } from 'lucide-react';
 import { STUDIO_INFO } from '@/lib/config';
 import { getWhatsAppUrl } from '@/lib/utils';
 import ContactFormClient from './ContactFormClient';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Contact Studio — Custom Products & Manufacturing Enquiries',
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact LAYER XYZ, 3D Printing Studio in Coimbatore',
   description:
-    'Get in touch with LAYER XYZ studio in Coimbatore, Tamil Nadu for custom 3D printed statues, 3D printing quotations starting at ₹5/gram, and bulk manufacturing.',
-  alternates: {
-    canonical: 'https://layerxyz.in/contact',
-  },
-};
+    'Message our 3D printing studio in Coimbatore, Tamil Nadu, on WhatsApp for prices, custom statues, CAD design and batch orders.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   const whatsappHref = getWhatsAppUrl(
