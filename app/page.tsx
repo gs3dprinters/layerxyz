@@ -14,7 +14,7 @@ import FinalCTASection from '@/components/sections/FinalCTASection';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'LAYER XYZ | 3D Printing, Custom Statues and Product Design in Coimbatore',
+  title: 'LAYER XYZ | 3D Printing, Statues and Design in Coimbatore',
   description:
     '3D printing studio in Coimbatore, Tamil Nadu. Printing from ₹5 per gram, custom statues from photos, CAD and product design, prototypes and batches. Delivered across India.',
   path: '',

@@ -61,7 +61,7 @@ export default function PrintingCostPage() {
       path={PATH}
       name="3D printing cost"
       title="What does 3D printing cost in India?"
-      intro="Most prints are charged by weight. With us, that starts at ₹5 per gram for PLA and PETG and ₹7 for ABS. Here is what that means for real orders."
+      intro="Most prints are charged by weight. With us, that starts at ₹5 per gram for PLA and PETG and ₹7 for ABS. Here is what that comes to at different weights."
       whatsAppMessage="Hi LAYER XYZ, I'd like to know what this 3D print would cost: "
       questions={QUESTIONS}
     >
