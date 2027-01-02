@@ -9,7 +9,7 @@ export const metadata = {
   description:
     'Get in touch with LAYER XYZ studio in Coimbatore, Tamil Nadu for custom 3D printed statues, 3D printing quotations starting at ₹5/gram, and bulk manufacturing.',
   alternates: {
-    canonical: 'https://layerxyz.vercel.app/contact',
+    canonical: 'https://layerxyz.in/contact',
   },
 };
 

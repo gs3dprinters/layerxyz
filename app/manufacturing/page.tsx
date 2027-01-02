@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     'Functional PETG 3D printing',
   ],
   alternates: {
-    canonical: 'https://layerxyz.vercel.app/manufacturing',
+    canonical: 'https://layerxyz.in/manufacturing',
   },
   openGraph: {
     title: 'Your Manufacturing Partner, From CAD to Reality | LAYER XYZ',
     description:
       'Bulk FDM 3D printing, industrial components, CAD modelling, and rapid prototyping starting at ₹5/gram.',
-    url: 'https://layerxyz.vercel.app/manufacturing',
+    url: 'https://layerxyz.in/manufacturing',
   },
 };
 

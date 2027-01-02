@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     'Personalised 3D printed gifts',
   ],
   alternates: {
-    canonical: 'https://layerxyz.vercel.app',
+    canonical: 'https://layerxyz.in',
   },
   openGraph: {
     title: 'LAYER XYZ — Ideas. Designed. Manufactured.',
     description:
       'From custom sculptures to precision-engineered components, we transform ideas into physical products through advanced 3D printing and manufacturing.',
-    url: 'https://layerxyz.vercel.app',
+    url: 'https://layerxyz.in',
     siteName: 'LAYER XYZ',
     locale: 'en_IN',
     type: 'website',

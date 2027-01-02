@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     'FDM 3D printing services starting at ₹5/gram in PLA, PLA+, and PETG, plus ABS. Send us STL, 3MF, STEP, or OBJ files for prototypes and batch manufacturing at our Coimbatore studio.',
   alternates: {
-    canonical: 'https://layerxyz.vercel.app/3d-printing',
+    canonical: 'https://layerxyz.in/3d-printing',
   },
 };
 

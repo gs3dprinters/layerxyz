@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     '3D printed Hindu deity idols',
   ],
   alternates: {
-    canonical: 'https://layerxyz.vercel.app/custom-statues',
+    canonical: 'https://layerxyz.in/custom-statues',
   },
 };
 

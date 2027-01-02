@@ -415,7 +415,7 @@ export default function ProductClient({ product, relatedProducts }: ProductClien
               {/* Direct Studio WhatsApp Inquiry Action */}
               {!isQuoteOnly && (() => {
                 const inquiryUrl = getWhatsAppUrl(
-                  `Hi Layer XYZ, I'm inquiring about ordering "${product.name}" in ${selectedFinish?.label || 'standard finish'} (${selectedSize?.label || product.dimensions || 'standard size'}), quantity ${quantity}${minQty > 1 ? ` (MOQ: ${minQty})` : ''}, starting at ${formatPrice(currentPrice)}${product.unitLabel ? ` ${product.unitLabel}` : ''} (subtotal: ${formatPrice(currentPrice * quantity)}).\nLink: https://layerxyz.vercel.app/product/${product.slug}`
+                  `Hi Layer XYZ, I'm inquiring about ordering "${product.name}" in ${selectedFinish?.label || 'standard finish'} (${selectedSize?.label || product.dimensions || 'standard size'}), quantity ${quantity}${minQty > 1 ? ` (MOQ: ${minQty})` : ''}, starting at ${formatPrice(currentPrice)}${product.unitLabel ? ` ${product.unitLabel}` : ''} (subtotal: ${formatPrice(currentPrice * quantity)}).\nLink: https://layerxyz.in/product/${product.slug}`
                 );
                 return (
                   <a

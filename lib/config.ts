@@ -27,7 +27,7 @@ export const STUDIO_INFO = {
   state: "Tamil Nadu",
   country: "India",
   locationDisplay: "Coimbatore, Tamil Nadu, India",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://layerxyz.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://layerxyz.in",
   manufacturingPricing: {
     startingLabel: "3D Printing Starting at ₹5/gram",
     shortRate: "Starting at ₹5/gram",

@@ -7,7 +7,7 @@ export const metadata = {
   title: 'Privacy Policy',
   description:
     'What information Layer XYZ collects, how we use your photos and enquiry details, how long we keep them, and how to ask us to delete them.',
-  alternates: { canonical: 'https://layerxyz.vercel.app/privacy' },
+  alternates: { canonical: 'https://layerxyz.in/privacy' },
 };
 
 const COLLECTED = [
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
             enquiry, make your order and deliver it. We do not sell it.
           </p>
           <p className="text-[#5A564E] leading-relaxed">
-            This policy covers layerxyz.vercel.app, our WhatsApp chats and our advertisements.
+            This policy covers layerxyz.in, our WhatsApp chats and our advertisements.
           </p>
         </header>
 

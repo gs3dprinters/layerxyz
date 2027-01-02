@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     'Explore genuine custom statues, religious idols, personalised figurines, functional prototypes, and industrial components manufactured at LAYER XYZ in Coimbatore.',
   alternates: {
-    canonical: 'https://layerxyz.vercel.app/portfolio',
+    canonical: 'https://layerxyz.in/portfolio',
   },
 };
 
